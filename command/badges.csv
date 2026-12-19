@@ -1,0 +1,1004 @@
+badge_id,category,group,badge,description,points,awarded_by
+c-first-rep,Daily work,Group chat and firsts,First Rep,Log your first day in the coach hub,10,Coach hub
+c-first-signing,Roster growth,Sales and sign-ups,First Signing,Sign your first athlete,10,Head coach
+c-front-row,Coaching mastery,Lectures,Front Row,Attend your first weekly lecture,10,Coach hub
+c-first-pr-coached,Coaching mastery,Coaching skill,First PR Coached,Coach an athlete to a PR,10,Head coach
+c-roll-call,Athlete care,Check-ins and contact,Roll Call,Contact every athlete on your roster in one week,10,Head coach
+c-homework-in,Business and leadership,Accelerator milestones,Homework In,Turn in your first Accelerator assignment,10,Head coach
+c-offer-on-the-table,Business and leadership,Leading a team,Offer on the Table,Finish your coaching offer,10,Head coach
+c-perfect-day,Daily work,Daily minimum,Perfect Day,Complete every daily task in one day,10,Coach hub
+c-first-yes,Roster growth,Sales and sign-ups,First Yes,Book your first sales call,10,Head coach
+c-block-builder,Coaching mastery,Coaching skill,Block Builder,Write your first full training block,10,Head coach
+c-first-check-in,Athlete care,Check-ins and contact,First Check-In,Send your first full check-in reply,10,Head coach
+c-goal-setter,Athlete care,Athlete experience,Goal Setter,Have written goals on file for every athlete,10,Head coach
+c-brand-new,Business and leadership,Running the business,Brand New,Finish your visual brand,10,Head coach
+c-first-renewal,Roster growth,Sales and sign-ups,First Renewal,Have an athlete renew with you,10,Head coach
+c-rule-reader,Coaching mastery,Coaching skill,Rule Reader,Learn your federation rulebook cover to cover,10,Head coach
+c-deload-done-right,Coaching mastery,Coaching skill,Deload Done Right,Program your first planned deload,10,Head coach
+c-intake-pro,Athlete care,Athlete experience,Intake Pro,Complete a full intake for every athlete,10,Head coach
+c-welcome-kit,Athlete care,Athlete experience,Welcome Kit,Send every new athlete a welcome guide,10,Head coach
+c-good-luck-text,Athlete care,Athlete experience,Good Luck Text,Message every athlete competing that weekend,10,Head coach
+c-first-survey,Athlete care,Athlete experience,First Survey,Run an athlete satisfaction survey,10,Head coach
+c-listening-ear,Athlete care,Athlete experience,Listening Ear,Make a change from athlete feedback,10,Head coach
+c-mission-statement,Business and leadership,Leading a team,Mission Statement,Write your coaching mission,10,Head coach
+c-set-your-price,Business and leadership,Leading a team,Set Your Price,Set your coaching price and stand behind it,10,Head coach
+c-separate-accounts,Business and leadership,Running the business,Separate Accounts,Open a business bank account,10,Head coach
+c-weekend-warrior,Daily work,Daily minimum,Weekend Warrior,Hit the daily minimum on a Saturday and Sunday,10,Coach hub
+c-personal-thanks,Athlete care,Athlete experience,Personal Thanks,Send every athlete a personal thank-you,10,Head coach
+c-wrong-chat,Just for fun,,Wrong Chat,Send a message to the wrong chat,10,Head coach
+c-youre-on-mute,Just for fun,,You're on Mute,Give a full answer on mute,10,Head coach
+c-airport-programmer,Just for fun,,Airport Programmer,Write a training block in an airport,10,Head coach
+c-human-calculator,Just for fun,,Human Calculator,Convert kilos to pounds in your head on meet day,10,Head coach
+c-matching-outfits,Just for fun,,Matching Outfits,Dress like your athlete on meet day,10,Head coach
+c-hype-caption,Just for fun,,Hype Caption,Post an athlete PR in all caps,10,Head coach
+c-one-quick-question,Just for fun,,One Quick Question,Answer a quick question that had six parts,10,Head coach
+c-enrolled,First week,,Enrolled,Join the Accelerator,10,Head coach
+c-day-one-coach,First week,,Day One Coach,Attend your kickoff call,10,Head coach
+c-meet-the-class,First week,,Meet the Class,Introduce yourself in the group chat,10,Head coach
+c-profile-polish,First week,,Profile Polish,Add your photo and coaching bio,10,Head coach
+c-hub-access,First week,,Hub Access,Log in to the coach hub,10,Head coach
+c-skool-ready,First week,,Skool Ready,Log in to the course platform,10,Head coach
+c-starting-line,First week,,Starting Line,Record your starting roster and revenue,10,Head coach
+c-north-star,First week,,North Star,Write your six month goal,10,Head coach
+c-ideal-athlete,First week,,Ideal Athlete,Define the athlete you want to coach,10,Head coach
+c-first-post-up,First week,,First Post Up,Publish your first post,10,Coach hub
+c-clean-slate,First week,,Clean Slate,Clear your client inbox for the first time,10,Coach hub
+c-first-lesson,First week,,First Lesson,Log your first day of daily education,10,Coach hub
+c-calendar-set,First week,,Calendar Set,Block your coaching hours on a calendar,10,Head coach
+c-accountable,First week,,Accountable,Pair up with another coach,10,Head coach
+c-first-ask,First week,,First Ask,Ask your first question in the group chat,10,Head coach
+c-name-their-why,Athlete care,Athlete experience,Name Their Why,Know the reason behind every athlete's goal,10,Head coach
+c-cold-coffee,Just for fun,,Cold Coffee,Forget your coffee during check-ins,10,Head coach
+c-four-monitors,Just for fun,,Four Monitors,Coach from an overly serious desk setup,10,Head coach
+c-gym-floor-office,Just for fun,,Gym Floor Office,Answer check-ins between your own sets,10,Head coach
+c-voice-reply,Athlete care,Check-ins and contact,Voice Reply,Answer a check-in with a voice note,10,Head coach
+c-video-breakdown,Athlete care,Athlete experience,Video Breakdown,Send a full video breakdown to an athlete,10,Head coach
+c-travel-plan,Athlete care,Athlete experience,Travel Plan,Write a training plan for an athlete on the road,10,Head coach
+c-quiet-athlete,Athlete care,Athlete experience,Quiet Athlete,Reach out to the athlete who never complains,10,Head coach
+c-first-referral,Roster growth,Sales and sign-ups,First Referral,Sign your first athlete through a referral,10,Head coach
+c-first-invoice,Business and leadership,Running the business,First Invoice,Get paid by your first client through your own system,10,Head coach
+c-refund-ready,Business and leadership,Running the business,Refund Ready,Write a clear refund policy,10,Head coach
+c-niche-down,Business and leadership,Leading a team,Niche Down,Pick the kind of lifter you coach best,10,Head coach
+c-accidental-emoji,Just for fun,,Accidental Emoji,Send a heart to the wrong athlete,10,Head coach
+c-three-am-idea,Just for fun,,Three AM Idea,Change a program in the middle of the night,10,Head coach
+c-camera-roll,Just for fun,,Camera Roll,Have more lifting videos than personal photos,10,Head coach
+c-spell-check,Just for fun,,Spell Check,Misspell deadlift in an official post,10,Head coach
+c-chalk-on-the-laptop,Just for fun,,Chalk on the Laptop,Coach with chalk still on your hands,10,Head coach
+c-wrong-platform,Just for fun,,Wrong Platform,Cheer for a lifter you don't coach,10,Head coach
+c-stay-in-scope,Coaching track,Foundations,Stay in Scope,Learn what you coach and what you refer out,10,Head coach
+c-red-flag-reader,Coaching track,Foundations,Red Flag Reader,Learn the intake answers that need a referral,10,Head coach
+c-training-age-detective,Coaching track,Foundations,Training Age Detective,Learn to judge a lifter's training age,10,Head coach
+c-squat-standards,Coaching track,Foundations,Squat Standards,Learn legal squat depth and setup,10,Head coach
+c-squat-faults,Coaching track,Foundations,Squat Faults,Learn to spot the five most common squat faults,10,Head coach
+c-bench-standards,Coaching track,Foundations,Bench Standards,Learn legal bench position and pause,10,Head coach
+c-bench-faults,Coaching track,Foundations,Bench Faults,Learn to spot the five most common bench faults,10,Head coach
+c-deadlift-standards,Coaching track,Foundations,Deadlift Standards,Learn legal deadlift lockout and setup,10,Head coach
+c-deadlift-faults,Coaching track,Foundations,Deadlift Faults,Learn to spot the five most common deadlift faults,10,Head coach
+c-one-cue-at-a-time,Coaching track,Foundations,One Cue at a Time,Fix a lift using a single cue,10,Head coach
+c-video-analyst,Coaching track,Foundations,Video Analyst,Set up a video review workflow,10,Head coach
+c-feedback-that-lands,Coaching track,Foundations,Feedback That Lands,Give feedback the lifter can use that day,10,Head coach
+c-specificity,Coaching track,Programming,Specificity,Learn the principle of specificity,10,Head coach
+c-progressive-overload,Coaching track,Programming,Progressive Overload,Learn the principle of overload,10,Head coach
+c-fatigue-management,Coaching track,Programming,Fatigue Management,Learn how fatigue hides fitness,10,Head coach
+c-volume-landmarks,Coaching track,Programming,Volume Landmarks,Learn how to set weekly volume,10,Head coach
+c-intensity-zones,Coaching track,Programming,Intensity Zones,Learn what each intensity range builds,10,Head coach
+c-frequency-planning,Coaching track,Programming,Frequency Planning,Learn how often to train each lift,10,Head coach
+c-rpe-expert,Coaching track,Programming,RPE Expert,Learn to load by RPE,10,Head coach
+c-rir-ready,Coaching track,Programming,RIR Ready,Learn to load by reps in reserve,10,Head coach
+c-block-periodization,Coaching track,Programming,Block Periodization,Learn block periodization,10,Head coach
+c-dup-decoded,Coaching track,Programming,DUP Decoded,Learn daily undulating periodization,10,Head coach
+c-conjugate-style,Coaching track,Programming,Conjugate Style,Learn conjugate style training,10,Head coach
+c-autoregulation,Coaching track,Programming,Autoregulation,Learn to adjust training on the day,10,Head coach
+c-exercise-selection,Coaching track,Programming,Exercise Selection,Choose accessories with a reason for each,10,Head coach
+c-pivot-week,Coaching track,Programming,Pivot Week,Plan a pivot block between preps,10,Head coach
+c-nutrition-in-scope,Coaching track,Nutrition,Nutrition in Scope,Learn what nutrition advice a coach can give,10,Head coach
+c-energy-balance,Coaching track,Nutrition,Energy Balance,Learn how energy balance works,10,Head coach
+c-protein-basics,Coaching track,Nutrition,Protein Basics,Learn how much protein lifters need,10,Head coach
+c-protein-timing,Coaching track,Nutrition,Protein Timing,Learn when protein timing matters,10,Head coach
+c-carbs-for-performance,Coaching track,Nutrition,Carbs for Performance,Learn how carbs fuel hard sessions,10,Head coach
+c-fats-and-health,Coaching track,Nutrition,Fats and Health,Learn why lifters need enough fat,10,Head coach
+c-fiber-and-gut-health,Coaching track,Nutrition,Fiber and Gut Health,Learn how fiber helps lifters,10,Head coach
+c-hydration-and-electrolytes,Coaching track,Nutrition,Hydration and Electrolytes,Learn how fluids and sodium affect training,10,Head coach
+c-micronutrient-map,Coaching track,Nutrition,Micronutrient Map,Learn the vitamins and minerals lifters miss most,10,Head coach
+c-maintenance-matters,Coaching track,Nutrition,Maintenance Matters,Teach a lifter to hold their weight,10,Head coach
+c-reading-food-logs,Coaching track,Nutrition,Reading Food Logs,Find the pattern in a food log,10,Head coach
+c-habit-first,Coaching track,Nutrition,Habit First,Coach one nutrition habit at a time,10,Head coach
+c-eating-on-the-road,Coaching track,Nutrition,Eating on the Road,Plan food for a traveling lifter,10,Head coach
+c-budget-fuel,Coaching track,Nutrition,Budget Fuel,Build a high protein plan on a tight budget,10,Head coach
+c-creatine-coach,Coaching track,Nutrition,Creatine Coach,Explain creatine in two sentences,10,Head coach
+c-caffeine-coach,Coaching track,Nutrition,Caffeine Coach,Plan safe caffeine use for meet day,10,Head coach
+c-pre-workout-fuel,Coaching track,Nutrition,Pre-Workout Fuel,Plan a pre-training meal,10,Head coach
+c-recovery-meal,Coaching track,Nutrition,Recovery Meal,Plan a post-training meal,10,Head coach
+c-between-attempts,Coaching track,Nutrition,Between Attempts,Plan what a lifter eats between lifts,10,Head coach
+c-taper-timing,Coaching track,Meet prep and meet day,Taper Timing,Learn when to drop volume and when to drop load,10,Head coach
+c-opener-picker,Coaching track,Meet prep and meet day,Opener Picker,Pick an opener a lifter can triple,10,Head coach
+c-second-attempt-logic,Coaching track,Meet prep and meet day,Second Attempt Logic,Learn how to choose a second attempt,10,Head coach
+c-command-expert,Coaching track,Meet prep and meet day,Command Expert,Know every command in two federations,10,Head coach
+c-rules-exam-ready,Coaching track,Meet prep and meet day,Rules Exam Ready,"Learn weight classes, divisions and entries",10,Head coach
+c-motivation-map,Coaching track,People,Motivation Map,Learn what drives each of your lifters,10,Head coach
+c-missed-session-talk,Coaching track,People,Missed Session Talk,Handle missed sessions without guilt,10,Head coach
+c-regress-to-progress,Coaching track,People,Regress to Progress,Build an exercise regression ladder,10,Head coach
+c-first-reel,Marketing,Content,First Reel,Post your first reel,10,Head coach
+c-first-carousel,Marketing,Content,First Carousel,Post your first carousel,10,Head coach
+c-form-breakdown,Marketing,Content,Form Breakdown,Post a form breakdown,10,Head coach
+c-client-win-post,Marketing,Content,Client Win Post,Post an athlete's PR with their story,10,Head coach
+c-meet-recap-post,Marketing,Content,Meet Recap Post,Post a recap of a meet you coached,10,Head coach
+c-behind-the-scenes,Marketing,Content,Behind the Scenes,Show a day of real coaching,10,Head coach
+c-strong-opinion,Marketing,Content,Strong Opinion,Post an opinion you can defend,10,Head coach
+c-myth-buster,Marketing,Content,Myth Buster,Correct a lifting myth kindly,10,Head coach
+c-three-pillars,Marketing,Content,Three Pillars,Post from three content pillars in one week,10,Head coach
+c-posting-comeback,Marketing,Content,Posting Comeback,Get back to posting after a quiet week,10,Head coach
+c-analytics-check,Marketing,Content,Analytics Check,"Review saves, shares and visits for a month",10,Head coach
+c-first-newsletter,Marketing,Audience,First Newsletter,Send your first newsletter,10,Head coach
+c-bio-fixed,Marketing,Audience,Bio Fixed,Write a bio that says who you help,10,Head coach
+c-pinned-proof,Marketing,Audience,Pinned Proof,Pin your best client result,10,Head coach
+c-first-google-review,Marketing,Reviews and testimonials,First Google Review,Get your first Google review,10,Head coach
+c-review-responder,Marketing,Reviews and testimonials,Review Responder,Reply to every review you get,10,Head coach
+c-review-others,Marketing,Reviews and testimonials,Review Others,Leave an honest review for another coach,10,Head coach
+c-two-pitches,Marketing,Reach,Two Pitches,Send two partnership pitches,10,Head coach
+c-coach-collab,Marketing,Reach,Coach Collab,Make content with another coach,10,Head coach
+c-warm-up-room-pass,Federation,,Warm-Up Room Pass,Earn your first coach pass,10,Head coach
+c-sign-them-up,Federation,,Sign Them Up,Help an athlete register for a meet,10,Head coach
+c-first-win-posted,Community,Academy community,First Win Posted,Post your first win in the wins feed,10,Head coach
+c-guest-session,Community,Academy community,Guest Session,Attend a guest expert session,10,Head coach
+c-friday-check-in,Community,Academy community,Friday Check-In,Submit your Friday accountability check-in,10,Head coach
+c-peer-reviewer,Community,Academy community,Peer Reviewer,Review another coach's program,10,Head coach
+c-ceo-switch,Business track,Prelaunch,CEO Switch,Learn the difference between a coach and a CEO,10,Head coach
+c-block-breaker,Business track,Prelaunch,Block Breaker,Name the block that holds you back from selling,10,Head coach
+c-business-overload,Business track,Prelaunch,Business Overload,Treat your business like a training block,10,Head coach
+c-monthly-number,Business track,Prelaunch,Monthly Number,Work out what you need to earn each month,10,Head coach
+c-honest-snapshot,Business track,Prelaunch,Honest Snapshot,"Take a snapshot of clients, price, revenue and costs",10,Head coach
+c-target-math,Business track,Prelaunch,Target Math,Work out how many clients hit your income target,10,Head coach
+c-map-reader,Business track,Prelaunch,Map Reader,"Find every module, deliverable and call",10,Head coach
+c-feedback-loop,Business track,Prelaunch,Feedback Loop,Submit a deliverable and get feedback,10,Head coach
+c-non-negotiables,Business track,Prelaunch,Non-Negotiables,Learn your daily non-negotiables,10,Head coach
+c-time-blocker,Business track,Prelaunch,Time Blocker,Time block business work around coaching,10,Head coach
+c-weekly-reviewer,Business track,Prelaunch,Weekly Reviewer,Run a weekly review,10,Head coach
+c-journey-mapper,Business track,Stage 1: Service,Journey Mapper,Map the client journey from inquiry to post-meet,10,Head coach
+c-standard-setter,Business track,Stage 1: Service,Standard Setter,Set written service standards,10,Head coach
+c-wow-maker,Business track,Stage 1: Service,Wow Maker,Design three wow moments,10,Head coach
+c-kickoff-script,Business track,Stage 1: Service,Kickoff Script,Write a kickoff call script,10,Head coach
+c-welcome-sequence,Business track,Stage 1: Service,Welcome Sequence,"Write welcome messages for day 0, 3 and 7",10,Head coach
+c-plan-explainer,Business track,Stage 1: Service,Plan Explainer,Explain a first program so it sticks,10,Head coach
+c-check-in-template,Business track,Stage 1: Service,Check-In Template,Build a weekly check-in template,10,Head coach
+c-fast-feedback,Business track,Stage 1: Service,Fast Feedback,Set a video feedback turnaround time,10,Head coach
+c-workflow-builder,Business track,Stage 1: Service,Workflow Builder,Build a programming workflow,10,Head coach
+c-outcome-tracker,Business track,Stage 1: Service,Outcome Tracker,"Track PRs, totals, placings and adherence",10,Head coach
+c-right-moment,Business track,Stage 1: Service,Right Moment,Ask for testimonials at the right moment,10,Head coach
+c-lane-chosen,Business track,Stage 2: Offer,Lane Chosen,Choose your lane,10,Head coach
+c-client-profile,Business track,Stage 2: Offer,Client Profile,Build an ideal client profile,10,Head coach
+c-value-equation,Business track,Stage 2: Offer,Value Equation,Learn the value equation,10,Head coach
+c-problem-solver,Business track,Stage 2: Offer,Problem Solver,Turn every client problem into a solution,10,Head coach
+c-bonus-and-guarantee,Business track,Stage 2: Offer,Bonus and Guarantee,Add a bonus and an honest guarantee,10,Head coach
+c-capacity-math,Business track,Stage 2: Offer,Capacity Math,Price from your goal and capacity,10,Head coach
+c-tier-designer,Business track,Stage 2: Offer,Tier Designer,Design what changes between tiers,10,Head coach
+c-pay-in-full,Business track,Stage 2: Offer,Pay in Full,Build a pay in full option,10,Head coach
+c-waiver-ready,Business track,Stage 2: Offer,Waiver Ready,Get your agreement and waiver in place,10,Head coach
+c-billing-built,Business track,Stage 2: Offer,Billing Built,Set up recurring billing and failed payment steps,10,Head coach
+c-bookkeeping-basics,Business track,Stage 2: Offer,Bookkeeping Basics,Learn bookkeeping basics,10,Head coach
+c-profile-cleanup,Business track,Stage 3: Content,Profile Cleanup,Fix every profile and link,10,Head coach
+c-origin-story,Business track,Stage 3: Content,Origin Story,Write why you coach,10,Head coach
+c-proof-up-front,Business track,Stage 3: Content,Proof Up Front,Put your proof where people see it first,10,Head coach
+c-pillar-picker,Business track,Stage 3: Content,Pillar Picker,Choose three to five content pillars,10,Head coach
+c-format-finder,Business track,Stage 3: Content,Format Finder,Learn the formats that work for lifting,10,Head coach
+c-buyers-journey,Business track,Stage 3: Content,Buyer's Journey,Match content to the buyer's journey,10,Head coach
+c-gym-cinematographer,Business track,Stage 3: Content,Gym Cinematographer,Learn gym filming angles and audio,10,Head coach
+c-edit-workflow,Business track,Stage 3: Content,Edit Workflow,Build an editing workflow,10,Head coach
+c-metrics-that-matter,Business track,Stage 3: Content,Metrics That Matter,Learn which analytics matter,10,Head coach
+c-magnet-picked,Business track,Stage 3: Content,Magnet Picked,Choose a lead magnet lifters want,10,Head coach
+c-clear-call,Business track,Stage 3: Content,Clear Call,Write a clear call to action,10,Head coach
+c-nurture-sequence,Business track,Stage 3: Content,Nurture Sequence,Build a short nurture sequence,10,Head coach
+c-warm-outreach,Business track,Stage 4: Sales,Warm Outreach,Reach out to warm leads first,10,Head coach
+c-open-and-qualify,Business track,Stage 4: Sales,Open and Qualify,"Learn to open, qualify and invite",10,Head coach
+c-outreach-target,Business track,Stage 4: Sales,Outreach Target,Set a daily outreach target,10,Head coach
+c-call-structure,Business track,Stage 4: Sales,Call Structure,Learn the six parts of a sales call,10,Head coach
+c-objection-handler,Business track,Stage 4: Sales,Objection Handler,Handle the top four objections,10,Head coach
+c-follow-up-habit,Business track,Stage 4: Sales,Follow-Up Habit,Follow up with people who said not yet,10,Head coach
+c-pipeline-stages,Business track,Stage 4: Sales,Pipeline Stages,Set up six pipeline stages,10,Head coach
+c-no-show-fix,Business track,Stage 4: Sales,No-Show Fix,Set up booking links and reminders,10,Head coach
+c-conversion-review,Business track,Stage 4: Sales,Conversion Review,Review conversion rates every week,10,Head coach
+c-referral-timing,Business track,Stage 4: Sales,Referral Timing,Learn when to ask for a referral,10,Head coach
+c-partner-pitch,Business track,Stage 4: Sales,Partner Pitch,Pitch a gym or meet director,10,Head coach
+c-meet-presence,Business track,Stage 4: Sales,Meet Presence,Be visible at a meet,10,Head coach
+c-why-they-leave,Business track,Stage 5: Retention and growth,Why They Leave,Learn why lifters cancel,10,Head coach
+c-next-goal-set,Business track,Stage 5: Retention and growth,Next Goal Set,Set the next goal before this one ends,10,Head coach
+c-win-back,Business track,Stage 5: Retention and growth,Win-Back,Win back a paused client,10,Head coach
+c-rituals-set,Business track,Stage 5: Retention and growth,Rituals Set,Set your community rules and rituals,10,Head coach
+c-upgrade-path,Business track,Stage 5: Retention and growth,Upgrade Path,Build an upgrade path between tiers,10,Head coach
+c-result-to-story,Business track,Stage 5: Retention and growth,Result to Story,Turn a result into a case study,10,Head coach
+c-five-metrics,Business track,Stage 5: Retention and growth,Five Metrics,Learn your five core metrics,10,Head coach
+c-then-and-now,Business track,Stage 5: Retention and growth,Then and Now,Compare today with your first snapshot,10,Head coach
+c-sop-writer,Business track,Stage 5: Retention and growth,SOP Writer,Write an SOP for every repeat task,10,Head coach
+c-automator,Business track,Stage 5: Retention and growth,Automator,"Automate forms, reminders and billing",10,Head coach
+c-time-audit,Business track,Stage 5: Retention and growth,Time Audit,Run a time audit,10,Head coach
+c-month-one,Business and leadership,Accelerator milestones,Month One,Finish month 1 of the Accelerator,10,Head coach
+c-percent-power,Coaching track,Programming,Percent Power,Learn to load by percentage of 1 rep max,10,Head coach
+c-max-estimator,Coaching track,Programming,Max Estimator,Learn to track estimated 1 rep max,10,Head coach
+c-call-ready,Business track,Prelaunch,Call Ready,Prepare for a 1-1 call with a clear question,10,Head coach
+c-month-two,Business and leadership,Accelerator milestones,Month Two,Finish month 2 of the Accelerator,10,Head coach
+c-two-lectures,Coaching mastery,Lectures,Two Lectures,Attend 2 weekly lectures,10,Coach hub
+c-a-pair,Roster growth,Roster size,A Pair,Coach 2 athletes at once,10,Head coach
+c-two-hour-weigh-in,Coaching track,Nutrition,Two Hour Weigh-In,Plan around a 2 hour weigh-in,10,Head coach
+c-2-week-dm-streak,Daily work,Weekly streaks,2 Week DM Streak,Hit your weekly DM goal 2 weeks in a row,10,Coach hub
+c-liftoff,Daily work,3-2-1s,Liftoff,Send your first 3-2-1,10,Coach hub
+c-birthday-club,Athlete care,Athlete experience,Birthday Club,Remember every athlete birthday for 3 months,10,Head coach
+c-trio,Roster growth,Roster size,Trio,Coach 3 athletes at once,10,Head coach
+c-ten-liftoffs,Daily work,3-2-1s,Ten Liftoffs,Send ten 3-2-1s,10,Coach hub
+c-three-straight,Daily work,Daily minimum,Three Straight,Hit the daily minimum 3 days in a row,10,Coach hub
+c-third-lecture,Coaching mastery,Lectures,Third Lecture,Attend 3 weekly lectures,10,Coach hub
+c-clean-start,Athlete care,Client inbox,Clean Start,Clear your client inbox 3 days in a row,10,Coach hub
+c-five-liftoffs,Daily work,3-2-1s,Five Liftoffs,Send five 3-2-1s,10,Coach hub
+c-four-lectures-deep,Coaching mastery,Lectures,Four Lectures Deep,Attend 4 weekly lectures,10,Coach hub
+c-week-four-check,Business track,Stage 1: Service,Week Four Check,Run a satisfaction check after week 4,10,Head coach
+c-4-day-run,Daily work,Daily minimum,4 Day Run,Hit the daily minimum 4 days in a row,10,Coach hub
+c-five-lectures,Coaching mastery,Lectures,Five Lectures,Attend 5 weekly lectures,10,Coach hub
+c-first-five,Collection,Badges,First Five,Unlock 5 badges,10,Coach hub
+c-voice-note-podcast,Just for fun,,Voice Note Podcast,Send a voice note longer than 5 minutes,10,Head coach
+c-typo-program,Just for fun,,Typo Program,Program 5 sets of 500 by accident,10,Head coach
+c-five-posts,Daily work,Posts,Five Posts,Publish 5 posts,10,Coach hub
+c-five-straight-days,Daily work,Daily minimum,Five Straight Days,Hit the daily minimum 5 days in a row,10,Coach hub
+c-five-clean-days,Athlete care,Client inbox,Five Clean Days,Clear your client inbox 5 days in a row,10,Coach hub
+c-new-coach-welcome,Community,Academy community,New Coach Welcome,Welcome 5 new coaches,10,Head coach
+c-five-interviews,Business track,Stage 2: Offer,Five Interviews,Interview 5 clients for their exact words,10,Head coach
+c-2-week-content-streak,Daily work,Weekly streaks,2 Week Content Streak,Post 5 times a week for 2 weeks in a row,10,Coach hub
+c-5-perfect-days,Daily work,Perfect days,5 Perfect Days,Complete every daily task on 5 days,10,Coach hub
+c-5-sales-calls,Roster growth,Sales and sign-ups,5 Sales Calls,Take 5 sales calls,10,Head coach
+c-six-lectures-deep,Coaching mastery,Lectures,Six Lectures Deep,Attend 6 weekly lectures,10,Coach hub
+c-6-day-run,Daily work,Daily minimum,6 Day Run,Hit the daily minimum 6 days in a row,10,Coach hub
+c-zeroed-out,Athlete care,Client inbox,Zeroed Out,Clear your client inbox 7 days in a row,10,Coach hub
+c-study-week,Coaching mastery,Daily education,Study Week,Log daily education 7 days in a row,10,Coach hub
+c-seven-strong,Roster growth,Roster size,Seven Strong,Coach 7 athletes at once,10,Head coach
+c-seven-lectures-deep,Coaching mastery,Lectures,Seven Lectures Deep,Attend 7 weekly lectures,10,Coach hub
+c-inbox-zero-7,Athlete care,Client inbox,Inbox Zero 7,Clear your client inbox on 7 days,10,Coach hub
+c-eight-lectures,Coaching mastery,Lectures,Eight Lectures,Attend 8 weekly lectures,10,Coach hub
+c-ten-posts,Daily work,Posts,Ten Posts,Publish 10 posts,10,Coach hub
+c-ten-in-a-day,Daily work,DMs,Ten in a Day,Send 10 DMs in one day,10,Coach hub
+c-spreadsheet-goblin,Just for fun,,Spreadsheet Goblin,Build a spreadsheet with 10 tabs,10,Head coach
+c-depth-police,Just for fun,,Depth Police,Call out 10 high squats on video,10,Head coach
+c-first-ten-dms,First week,,First Ten DMs,Send your first 10 DMs,10,Coach hub
+c-ten-clean-days,Athlete care,Client inbox,Ten Clean Days,Clear your client inbox 10 days in a row,10,Coach hub
+c-ten-coach-badges,Collection,Badges,Ten Coach Badges,Unlock 10 badges,10,Coach hub
+c-10-days-of-learning,Coaching mastery,Daily education,10 Days of Learning,Log daily education on 10 days,10,Coach hub
+c-fifteen-posts,Daily work,Posts,Fifteen Posts,Publish 15 posts,10,Coach hub
+c-fifteen-3-2-1s,Daily work,3-2-1s,Fifteen 3-2-1s,Send 15 3-2-1s,10,Coach hub
+c-fifteen-coach-badges,Collection,Badges,Fifteen Coach Badges,Unlock 15 badges,10,Coach hub
+c-twenty-posts,Daily work,Posts,Twenty Posts,Publish 20 posts,10,Coach hub
+c-shirt-collection,Just for fun,,Shirt Collection,Own 20 powerlifting shirts,10,Head coach
+c-20-badge-coach,Collection,Badges,20 Badge Coach,Unlock 20 badges,10,Coach hub
+c-twenty-four-hour-weigh-in,Coaching track,Nutrition,Twenty-Four Hour Weigh-In,Plan around a 24 hour weigh-in,10,Head coach
+c-door-opener,Daily work,DMs,Door Opener,Send 25 DMs in one day,10,Coach hub
+c-chat-starter,Daily work,Group chat and firsts,Chat Starter,Log 25 group chat interactions,10,Coach hub
+c-25-days-of-learning,Coaching mastery,Daily education,25 Days of Learning,Log daily education on 25 days,10,Coach hub
+c-content-calendar,Business and leadership,Running the business,Content Calendar,Plan 30 days of content ahead,10,Head coach
+c-lead-tracker,Business and leadership,Running the business,Lead Tracker,Track every lead for 30 days,10,Head coach
+c-ceo-review,Business track,Stage 5: Retention and growth,CEO Review,Run a weekly 30 minute CEO review,10,Head coach
+c-thirty-five-posts,Daily work,Posts,Thirty-Five Posts,Publish 35 posts,10,Coach hub
+c-thirty-five-3-2-1s,Daily work,3-2-1s,Thirty-Five 3-2-1s,Send 35 3-2-1s,10,Coach hub
+c-inbox-slayer,Just for fun,,Inbox Slayer,Clear 50 unread messages in one day,10,Head coach
+c-fifty-dms,Daily work,DMs,Fifty DMs,Send 50 DMs,10,Coach hub
+c-century-of-dms,Daily work,DMs,Century of DMs,Send 100 DMs,10,Coach hub
+c-regular,Daily work,Group chat and firsts,Regular,Log 100 group chat interactions,10,Coach hub
+c-said-it-twice,Just for fun,,Said It Twice,Give the same cue 100 times,10,Head coach
+c-hundred-point-week,Daily work,Points and rankings,Hundred Point Week,Score 100 points in one week,10,Coach hub
+c-one-fifty-dms,Daily work,DMs,One Fifty DMs,Send 150 DMs,10,Coach hub
+c-two-hundred-point-week,Daily work,Points and rankings,Two Hundred Point Week,Score 200 points in one week,10,Coach hub
+c-quarter-thousand,Daily work,DMs,Quarter Thousand,Send 250 DMs,10,Coach hub
+c-250-points-earned,Collection,Points,250 Points Earned,Earn 250 points,10,Coach hub
+c-three-hundred-week,Daily work,Points and rankings,Three Hundred Week,Score 300 points in one week,10,Coach hub
+c-three-fifty-dms,Daily work,DMs,Three Fifty DMs,Send 350 DMs,10,Coach hub
+c-four-hundred-point-week,Daily work,Points and rankings,Four Hundred Point Week,Score 400 points in one week,10,Coach hub
+c-point-getter,Collection,Points,Point Getter,Earn 500 points,10,Coach hub
+c-five-hundred-followers,Marketing,Audience,Five Hundred Followers,Reach 500 followers,10,Head coach
+c-first-thousand,Roster growth,Revenue,First Thousand,"Reach $1,000 in monthly coaching revenue",10,Head coach
+c-one-thousand-points,Daily work,Points and rankings,One Thousand Points,"Earn 1,000 lifetime points on the coach board",10,Coach hub
+c-twenty-five-hundred-on-the-board,Daily work,Points and rankings,Twenty-Five Hundred on the Board,"Earn 2,500 lifetime points on the coach board",10,Coach hub
+c-peer-reviewed,Coaching mastery,Coaching skill,Peer Reviewed,Have a program reviewed by the group,25,Head coach
+c-meet-day-debut,Coaching mastery,Meet coaching,Meet Day Debut,Handle an athlete at a meet,25,Head coach
+c-word-of-mouth,Athlete care,Retention and proof,Word of Mouth,Collect your first athlete testimonial,25,Head coach
+c-front-door,Business and leadership,Running the business,Front Door,Launch your landing page and application,25,Head coach
+c-smooth-start,Business and leadership,Running the business,Smooth Start,Put a written onboarding system in place,25,Head coach
+c-meet-prep-pro,Coaching mastery,Meet coaching,Meet Prep Pro,Take an athlete through a full meet prep,25,Head coach
+c-meet-week-planner,Coaching mastery,Meet coaching,Meet Week Planner,Build a complete meet week plan,25,Head coach
+c-case-study,Coaching mastery,Coaching skill,Case Study,Present an athlete case study to the group,25,Head coach
+c-free-value,Business and leadership,Running the business,Free Value,Launch a free lead magnet,25,Head coach
+c-weekend-off,Business and leadership,Running the business,Weekend Off,Take a full weekend off with every athlete covered,25,Head coach
+c-found-you-online,Roster growth,Sales and sign-ups,Found You Online,Sign an athlete who found you through your content,25,Head coach
+c-passport,Roster growth,Sales and sign-ups,Passport,Sign an athlete from another country,25,Head coach
+c-rpe-whisperer,Coaching mastery,Coaching skill,RPE Whisperer,Teach an athlete to rate effort accurately,25,Head coach
+c-squat-doctor,Coaching mastery,Coaching skill,Squat Doctor,Fix an athlete's squat technique,25,Head coach
+c-bench-doctor,Coaching mastery,Coaching skill,Bench Doctor,Fix an athlete's bench technique,25,Head coach
+c-deadlift-doctor,Coaching mastery,Coaching skill,Deadlift Doctor,Fix an athlete's deadlift technique,25,Head coach
+c-first-total-coached,Coaching mastery,Meet coaching,First Total Coached,Take an athlete through their first meet,25,Head coach
+c-masters-class,Coaching mastery,Meet coaching,Masters Class,Coach a masters lifter at a meet,25,Head coach
+c-next-generation,Coaching mastery,Meet coaching,Next Generation,Coach a junior lifter at a meet,25,Head coach
+c-safe-hands,Athlete care,Athlete experience,Safe Hands,Refer an athlete to a medical professional when they need one,25,Head coach
+c-fuel-guide,Athlete care,Athlete experience,Fuel Guide,Give every athlete a nutrition guide,25,Head coach
+c-signed-and-sealed,Business and leadership,Running the business,Signed and Sealed,Have a signed agreement with every athlete,25,Head coach
+c-auto-pay,Business and leadership,Running the business,Auto Pay,Put your whole roster on recurring billing,25,Head coach
+c-first-product,Business and leadership,Running the business,First Product,Sell your first training program,25,Head coach
+c-merch-drop,Business and leadership,Leading a team,Merch Drop,Launch your own team gear,25,Head coach
+c-give-back,Business and leadership,Running the business,Give Back,Run a free session for new lifters,25,Head coach
+c-weekly-podium,Daily work,Points and rankings,Weekly Podium,Finish a week in the top three,25,Coach hub
+c-boomerang,Roster growth,Sales and sign-ups,Boomerang,Bring back a former athlete,25,Head coach
+c-business-review,Business and leadership,Running the business,Business Review,Complete a quarterly business review,25,Head coach
+c-team-up,Business and leadership,Leading a team,Team Up,Run a project with another coach,25,Head coach
+c-voice-gone,Just for fun,,Voice Gone,Lose your voice handling on meet day,25,Head coach
+c-roster-review,First week,,Roster Review,Review every current athlete with your mentor,25,Head coach
+c-accessory-expert,Coaching mastery,Coaching skill,Accessory Expert,Write an accessory plan for each main lift,25,Head coach
+c-milestone-maker,Athlete care,Retention and proof,Milestone Maker,Celebrate an athlete's one year anniversary,25,Head coach
+c-exit-interview,Athlete care,Athlete experience,Exit Interview,Ask a departing athlete for honest feedback,25,Head coach
+c-pre-meet-call,Athlete care,Check-ins and contact,Pre-Meet Call,Call every athlete before their meet,25,Head coach
+c-hard-conversation,Athlete care,Athlete experience,Hard Conversation,Tell an athlete the truth they needed to hear,25,Head coach
+c-testimonial-page,Business and leadership,Running the business,Testimonial Page,Put athlete results on your website,25,Head coach
+c-raise-the-floor,Business and leadership,Running the business,Raise the Floor,Set a minimum service standard for every athlete,25,Head coach
+c-weekly-huddle,Business and leadership,Leading a team,Weekly Huddle,Run a team meeting every week for a block,25,Head coach
+c-delegator,Business and leadership,Leading a team,Delegator,Hand off a task and never take it back,25,Head coach
+c-intake-expert,Coaching track,Foundations,Intake Expert,"Build an intake form that covers goals, history and gear",25,Head coach
+c-right-model-right-lifter,Coaching track,Programming,Right Model Right Lifter,Pick a periodization model and defend it,25,Head coach
+c-weak-point-analysis,Coaching track,Programming,Weak Point Analysis,Find what limits a lifter's total,25,Head coach
+c-minimum-effective-dose,Coaching track,Programming,Minimum Effective Dose,Get results with less work,25,Head coach
+c-off-season-architect,Coaching track,Programming,Off-Season Architect,Plan a full off-season,25,Head coach
+c-program-audit,Coaching track,Programming,Program Audit,Audit another coach's program,25,Head coach
+c-data-driven,Coaching track,Programming,Data Driven,Use training data to change a program,25,Head coach
+c-macro-math,Coaching track,Nutrition,Macro Math,Set macros for a lifter from scratch,25,Head coach
+c-gaining-phase,Coaching track,Nutrition,Gaining Phase,"Plan a slow, useful gaining phase",25,Head coach
+c-losing-phase,Coaching track,Nutrition,Losing Phase,"Plan a slow, safe weight loss phase",25,Head coach
+c-plant-based-lifter,Coaching track,Nutrition,Plant Based Lifter,Plan protein for a plant based lifter,25,Head coach
+c-supplement-evidence,Coaching track,Nutrition,Supplement Evidence,Learn which supplements have real evidence,25,Head coach
+c-meet-week-food,Coaching track,Nutrition,Meet Week Food,Plan meet week eating,25,Head coach
+c-water-cut-basics,Coaching track,Nutrition,Water Cut Basics,Learn water cut basics and safe limits,25,Head coach
+c-when-not-to-cut,Coaching track,Nutrition,When Not to Cut,Know when a lifter should not cut,25,Head coach
+c-rehydration-plan,Coaching track,Nutrition,Rehydration Plan,Write a rehydration plan for after weigh-ins,25,Head coach
+c-body-image-aware,Coaching track,Nutrition,Body Image Aware,Learn how to talk about weight with care,25,Head coach
+c-know-when-to-refer,Coaching track,Nutrition,Know When to Refer,Refer a lifter to a dietitian,25,Head coach
+c-back-from-meet-day,Coaching track,Meet prep and meet day,Back From Meet Day,Plan a prep backward from the platform,25,Head coach
+c-third-attempt-nerve,Coaching track,Meet prep and meet day,Third Attempt Nerve,Call a smart third attempt under pressure,25,Head coach
+c-warm-up-room-boss,Coaching track,Meet prep and meet day,Warm-Up Room Boss,Time a warm-up room for two lifters,25,Head coach
+c-reading-the-board,Coaching track,Meet prep and meet day,Reading the Board,Read the scoreboard to win a placing,25,Head coach
+c-red-light-recovery,Coaching track,Meet prep and meet day,Red Light Recovery,Reset a lifter after a missed attempt,25,Head coach
+c-meet-calendar,Coaching track,Meet prep and meet day,Meet Calendar,Plan a full team meet calendar,25,Head coach
+c-full-meet-log,Coaching track,Meet prep and meet day,Full Meet Log,Submit a full meet day log,25,Head coach
+c-equipped-basics,Coaching track,Meet prep and meet day,Equipped Basics,Learn the basics of equipped lifting,25,Head coach
+c-confidence-builder,Coaching track,People,Confidence Builder,Help a nervous lifter hit the platform,25,Head coach
+c-bomb-out-plan,Coaching track,People,Bomb Out Plan,Support a lifter through a bomb out,25,Head coach
+c-quit-talk,Coaching track,People,Quit Talk,Handle a lifter who wants to quit,25,Head coach
+c-training-around-pain,Coaching track,People,Training Around Pain,Modify training without chasing pain,25,Head coach
+c-referral-network,Coaching track,People,Referral Network,List three professionals you refer to,25,Head coach
+c-coaching-women,Coaching track,People,Coaching Women,Learn the evidence on training and the cycle,25,Head coach
+c-adaptive-lifters,Coaching track,People,Adaptive Lifters,Learn how to coach adaptive lifters,25,Head coach
+c-team-culture,Coaching track,People,Team Culture,Write the values your team lives by,25,Head coach
+c-first-long-video,Marketing,Content,First Long Video,Publish your first long video,25,Head coach
+c-one-into-five,Marketing,Content,One Into Five,Turn one video into five pieces,25,Head coach
+c-first-video-testimonial,Marketing,Reviews and testimonials,First Video Testimonial,Record your first video testimonial,25,Head coach
+c-first-case-study,Marketing,Reviews and testimonials,First Case Study,Publish your first case study,25,Head coach
+c-academy-testimonial,Marketing,Reviews and testimonials,Academy Testimonial,Write a testimonial for the Academy,25,Head coach
+c-guest-post,Marketing,Reach,Guest Post,Write for someone else's audience,25,Head coach
+c-coach-card,Federation,,Coach Card,Get a federation coaching membership,25,Head coach
+c-meet-volunteer,Federation,,Meet Volunteer,Volunteer at a meet,25,Head coach
+c-know-the-director,Federation,,Know the Director,Build a relationship with a meet director,25,Head coach
+c-state-chair-chat,Federation,,State Chair Chat,Meet your state chair,25,Head coach
+c-hot-seat,Community,Academy community,Hot Seat,Take a hot seat on a live call,25,Head coach
+c-good-question-award,Community,Academy community,Good Question Award,Ask the question of the week,25,Head coach
+c-study-group,Community,Academy community,Study Group,Start a study group,25,Head coach
+c-goal-and-reason,Business track,Prelaunch,Goal and Reason,Write your six month goal and the reason behind it,25,Head coach
+c-finance-snapshot,Business track,Prelaunch,Finance Snapshot,Submit your one page finance snapshot,25,Head coach
+c-experience-map,Business track,Stage 1: Service,Experience Map,Submit your Client Experience Map,25,Head coach
+c-onboarding-packet,Business track,Stage 1: Service,Onboarding Packet,Submit your full onboarding packet,25,Head coach
+c-weekly-sop,Business track,Stage 1: Service,Weekly SOP,Submit your weekly coaching SOP,25,Head coach
+c-positioning-statement,Business track,Stage 2: Offer,Positioning Statement,Submit your positioning statement,25,Head coach
+c-offer-stack,Business track,Stage 2: Offer,Offer Stack,Submit your written offer stack,25,Head coach
+c-pricing-sheet,Business track,Stage 2: Offer,Pricing Sheet,Submit your pricing sheet and capacity math,25,Head coach
+c-checkout-live,Business track,Stage 2: Offer,Checkout Live,Submit your agreement and a live checkout,25,Head coach
+c-landing-page-live,Business track,Stage 3: Content,Landing Page Live,Submit your profiles and live landing page,25,Head coach
+c-batch-submitted,Business track,Stage 3: Content,Batch Submitted,Submit a batch day worth two weeks of content,25,Head coach
+c-funnel-live,Business track,Stage 3: Content,Funnel Live,Submit your live lead magnet and funnel,25,Head coach
+c-dm-scripts,Business track,Stage 4: Sales,DM Scripts,Submit your DM scripts and tracker,25,Head coach
+c-practice-call,Business track,Stage 4: Sales,Practice Call,Submit your script and a recorded practice call,25,Head coach
+c-pipeline-live,Business track,Stage 4: Sales,Pipeline Live,Submit a pipeline with every lead in it,25,Head coach
+c-retention-playbook,Business track,Stage 5: Retention and growth,Retention Playbook,Submit your retention playbook,25,Head coach
+c-community-calendar,Business track,Stage 5: Retention and growth,Community Calendar,Submit your community calendar,25,Head coach
+c-growth-plan,Business track,Stage 5: Retention and growth,Growth Plan,Submit your SOP library and growth plan,25,Head coach
+c-alabama,Map,US states,Alabama,Coach an athlete at a meet in Alabama,25,Head coach
+c-alaska,Map,US states,Alaska,Coach an athlete at a meet in Alaska,25,Head coach
+c-arizona,Map,US states,Arizona,Coach an athlete at a meet in Arizona,25,Head coach
+c-arkansas,Map,US states,Arkansas,Coach an athlete at a meet in Arkansas,25,Head coach
+c-california,Map,US states,California,Coach an athlete at a meet in California,25,Head coach
+c-colorado,Map,US states,Colorado,Coach an athlete at a meet in Colorado,25,Head coach
+c-connecticut,Map,US states,Connecticut,Coach an athlete at a meet in Connecticut,25,Head coach
+c-delaware,Map,US states,Delaware,Coach an athlete at a meet in Delaware,25,Head coach
+c-washington-dc,Map,US states,Washington DC,Coach an athlete at a meet in Washington DC,25,Head coach
+c-florida,Map,US states,Florida,Coach an athlete at a meet in Florida,25,Head coach
+c-georgia,Map,US states,Georgia,Coach an athlete at a meet in Georgia,25,Head coach
+c-hawaii,Map,US states,Hawaii,Coach an athlete at a meet in Hawaii,25,Head coach
+c-idaho,Map,US states,Idaho,Coach an athlete at a meet in Idaho,25,Head coach
+c-illinois,Map,US states,Illinois,Coach an athlete at a meet in Illinois,25,Head coach
+c-indiana,Map,US states,Indiana,Coach an athlete at a meet in Indiana,25,Head coach
+c-iowa,Map,US states,Iowa,Coach an athlete at a meet in Iowa,25,Head coach
+c-kansas,Map,US states,Kansas,Coach an athlete at a meet in Kansas,25,Head coach
+c-kentucky,Map,US states,Kentucky,Coach an athlete at a meet in Kentucky,25,Head coach
+c-louisiana,Map,US states,Louisiana,Coach an athlete at a meet in Louisiana,25,Head coach
+c-maine,Map,US states,Maine,Coach an athlete at a meet in Maine,25,Head coach
+c-maryland,Map,US states,Maryland,Coach an athlete at a meet in Maryland,25,Head coach
+c-massachusetts,Map,US states,Massachusetts,Coach an athlete at a meet in Massachusetts,25,Head coach
+c-michigan,Map,US states,Michigan,Coach an athlete at a meet in Michigan,25,Head coach
+c-minnesota,Map,US states,Minnesota,Coach an athlete at a meet in Minnesota,25,Head coach
+c-mississippi,Map,US states,Mississippi,Coach an athlete at a meet in Mississippi,25,Head coach
+c-missouri,Map,US states,Missouri,Coach an athlete at a meet in Missouri,25,Head coach
+c-montana,Map,US states,Montana,Coach an athlete at a meet in Montana,25,Head coach
+c-nebraska,Map,US states,Nebraska,Coach an athlete at a meet in Nebraska,25,Head coach
+c-nevada,Map,US states,Nevada,Coach an athlete at a meet in Nevada,25,Head coach
+c-new-hampshire,Map,US states,New Hampshire,Coach an athlete at a meet in New Hampshire,25,Head coach
+c-new-jersey,Map,US states,New Jersey,Coach an athlete at a meet in New Jersey,25,Head coach
+c-new-mexico,Map,US states,New Mexico,Coach an athlete at a meet in New Mexico,25,Head coach
+c-new-york,Map,US states,New York,Coach an athlete at a meet in New York,25,Head coach
+c-north-carolina,Map,US states,North Carolina,Coach an athlete at a meet in North Carolina,25,Head coach
+c-north-dakota,Map,US states,North Dakota,Coach an athlete at a meet in North Dakota,25,Head coach
+c-ohio,Map,US states,Ohio,Coach an athlete at a meet in Ohio,25,Head coach
+c-oklahoma,Map,US states,Oklahoma,Coach an athlete at a meet in Oklahoma,25,Head coach
+c-oregon,Map,US states,Oregon,Coach an athlete at a meet in Oregon,25,Head coach
+c-pennsylvania,Map,US states,Pennsylvania,Coach an athlete at a meet in Pennsylvania,25,Head coach
+c-rhode-island,Map,US states,Rhode Island,Coach an athlete at a meet in Rhode Island,25,Head coach
+c-south-carolina,Map,US states,South Carolina,Coach an athlete at a meet in South Carolina,25,Head coach
+c-south-dakota,Map,US states,South Dakota,Coach an athlete at a meet in South Dakota,25,Head coach
+c-tennessee,Map,US states,Tennessee,Coach an athlete at a meet in Tennessee,25,Head coach
+c-texas,Map,US states,Texas,Coach an athlete at a meet in Texas,25,Head coach
+c-utah,Map,US states,Utah,Coach an athlete at a meet in Utah,25,Head coach
+c-vermont,Map,US states,Vermont,Coach an athlete at a meet in Vermont,25,Head coach
+c-virginia,Map,US states,Virginia,Coach an athlete at a meet in Virginia,25,Head coach
+c-washington,Map,US states,Washington,Coach an athlete at a meet in Washington,25,Head coach
+c-west-virginia,Map,US states,West Virginia,Coach an athlete at a meet in West Virginia,25,Head coach
+c-wisconsin,Map,US states,Wisconsin,Coach an athlete at a meet in Wisconsin,25,Head coach
+c-wyoming,Map,US states,Wyoming,Coach an athlete at a meet in Wyoming,25,Head coach
+c-big-sibling,Business and leadership,Leading a team,Big Sibling,Guide a new coach through month 1,25,Head coach
+c-intro-and-booked,Business track,Prelaunch,Intro and Booked,Post your intro and book your first 1-1 call,25,Head coach
+c-1-month-zero-churn,Athlete care,Retention and proof,1 Month Zero Churn,Go 1 months without losing an athlete,25,Head coach
+c-two-for-one,Roster growth,Sales and sign-ups,Two for One,Sign 2 athletes in one week,25,Head coach
+c-double-signing,Just for fun,,Double Signing,Sign 2 athletes in one day,25,Head coach
+c-halfway,Business and leadership,Accelerator milestones,Halfway,Finish month 3 of the Accelerator,25,Head coach
+c-know-your-numbers,Business and leadership,Running the business,Know Your Numbers,"Track revenue, churn and leads for 3 months",25,Head coach
+c-twenty-five-liftoffs,Daily work,3-2-1s,Twenty-Five Liftoffs,Send twenty-five 3-2-1s,25,Coach hub
+c-three-touches,Athlete care,Check-ins and contact,Three Touches,Contact every athlete 3 times in one week,25,Head coach
+c-fifty-liftoffs,Daily work,3-2-1s,Fifty Liftoffs,Send fifty 3-2-1s,25,Coach hub
+c-athlete-of-the-month,Athlete care,Athlete experience,Athlete of the Month,Run athlete of the month 3 months in a row,25,Head coach
+c-open-door,Athlete care,Athlete experience,Open Door,Host a group Q&A 3 months in a row,25,Head coach
+c-seventy-five-liftoffs,Daily work,3-2-1s,Seventy-Five Liftoffs,Send seventy-five 3-2-1s,25,Coach hub
+c-three-time-podium,Daily work,Points and rankings,Three Time Podium,Finish a week in the top three 3 times,25,Coach hub
+c-clockwork,Athlete care,Check-ins and contact,Clockwork,Answer every check-in on time for 4 weeks,25,Head coach
+c-month-four,Business and leadership,Accelerator milestones,Month Four,Finish month 4 of the Accelerator,25,Head coach
+c-dashboard-streak,Business track,Stage 5: Retention and growth,Dashboard Streak,Update your dashboard 4 weeks straight,25,Head coach
+c-4-week-dm-streak,Daily work,Weekly streaks,4 Week DM Streak,Hit your weekly DM goal 4 weeks in a row,25,Coach hub
+c-4-week-lecture-streak,Coaching mastery,Lectures,4 Week Lecture Streak,Attend the weekly lecture 4 weeks in a row,25,Coach hub
+c-starting-five,Roster growth,Roster size,Starting Five,Coach 5 athletes at once,25,Head coach
+c-systems-go,Business and leadership,Running the business,Systems Go,Document 5 repeatable systems,25,Head coach
+c-climber,Daily work,Points and rankings,Climber,Climb 5 places on the board in one week,25,Coach hub
+c-month-five,Business and leadership,Accelerator milestones,Month Five,Finish month 5 of the Accelerator,25,Head coach
+c-week-one-coach,First week,,Week One Coach,Hit the daily minimum 5 days in your first week,25,Coach hub
+c-five-testimonials,Athlete care,Retention and proof,Five Testimonials,Collect 5 athlete testimonials,25,Head coach
+c-evidence-reader,Coaching track,People,Evidence Reader,Read and summarize 5 studies,25,Head coach
+c-five-day-scorecard,Business track,Prelaunch,Five Day Scorecard,Fill in your daily scorecard 5 days straight,25,Head coach
+c-4-week-content-streak,Daily work,Weekly streaks,4 Week Content Streak,Post 5 times a week for 4 weeks in a row,25,Coach hub
+c-seven-straight,Daily work,Daily minimum,Seven Straight,Hit the daily minimum 7 days in a row,25,Coach hub
+c-posting-week,Daily work,Posts,Posting Week,Post 7 days in a row,25,Coach hub
+c-8-day-run,Daily work,Daily minimum,8 Day Run,Hit the daily minimum 8 days in a row,25,Coach hub
+c-nine-lectures-deep,Coaching mastery,Lectures,Nine Lectures Deep,Attend 9 weekly lectures,25,Coach hub
+c-double-figures,Roster growth,Roster size,Double Figures,Coach 10 athletes at once,25,Head coach
+c-ten-conversations,Roster growth,Sales and sign-ups,Ten Conversations,Take 10 sales calls,25,Head coach
+c-ten-lectures,Coaching mastery,Lectures,Ten Lectures,Attend 10 weekly lectures,25,Coach hub
+c-ten-straight-days,Daily work,Daily minimum,Ten Straight Days,Hit the daily minimum 10 days in a row,25,Coach hub
+c-ten-reels,Marketing,Content,Ten Reels,Post 10 reels,25,Head coach
+c-proof-library,Marketing,Reviews and testimonials,Proof Library,Organize 10 client wins by lifter type,25,Head coach
+c-ten-wins-posted,Community,Academy community,Ten Wins Posted,Post 10 wins,25,Head coach
+c-proof-submitted,Business track,Stage 1: Service,Proof Submitted,Submit your results tracker and 10 wins,25,Head coach
+c-referral-program,Business track,Stage 4: Sales,Referral Program,Submit your referral program and 10 targets,25,Head coach
+c-10-perfect-days,Daily work,Perfect days,10 Perfect Days,Complete every daily task on 10 days,25,Coach hub
+c-10-pr-week,Coaching mastery,Meet coaching,10 PR Week,Have your roster hit 10 PRs in one week,25,Head coach
+c-eleven-lectures-deep,Coaching mastery,Lectures,Eleven Lectures Deep,Attend 11 weekly lectures,25,Coach hub
+c-student-of-the-game,Coaching mastery,Lectures,Student of the Game,Attend 12 weekly lectures,25,Coach hub
+c-load-manager,Coaching mastery,Coaching skill,Load Manager,Write a 12 week block sequence,25,Head coach
+c-dozen,Roster growth,Roster size,Dozen,Coach 12 athletes at once,25,Head coach
+c-annual-plan,Business and leadership,Running the business,Annual Plan,Write a 12 month business plan,25,Head coach
+c-12-day-run,Daily work,Daily minimum,12 Day Run,Hit the daily minimum 12 days in a row,25,Coach hub
+c-thirteen-lectures-deep,Coaching mastery,Lectures,Thirteen Lectures Deep,Attend 13 weekly lectures,25,Coach hub
+c-two-straight-weeks,Daily work,Daily minimum,Two Straight Weeks,Hit the daily minimum 14 days in a row,25,Coach hub
+c-two-clean-weeks,Athlete care,Client inbox,Two Clean Weeks,Clear your client inbox 14 days in a row,25,Coach hub
+c-fourteen-days-of-study,Coaching mastery,Daily education,Fourteen Days of Study,Log daily education 14 days in a row,25,Coach hub
+c-fourteen-lectures-deep,Coaching mastery,Lectures,Fourteen Lectures Deep,Attend 14 weekly lectures,25,Coach hub
+c-fifteen-strong,Roster growth,Roster size,Fifteen Strong,Coach 15 athletes at once,25,Head coach
+c-fifteen-lectures,Coaching mastery,Lectures,Fifteen Lectures,Attend 15 weekly lectures,25,Coach hub
+c-eighteen-strong,Roster growth,Roster size,Eighteen Strong,Coach 18 athletes at once,25,Head coach
+c-goal-getter,Daily work,DMs,Goal Getter,"Send 20 DMs a day, 5 days in a row",25,Coach hub
+c-three-week-run,Daily work,Daily minimum,Three Week Run,Hit the daily minimum 21 days in a row,25,Coach hub
+c-three-clean-weeks,Athlete care,Client inbox,Three Clean Weeks,Clear your client inbox 21 days in a row,25,Coach hub
+c-twenty-one-days-in-the-books,Coaching mastery,Daily education,Twenty-One Days in the Books,Log daily education 21 days in a row,25,Coach hub
+c-twenty-five-calls,Roster growth,Sales and sign-ups,Twenty-Five Calls,Take 25 sales calls,25,Head coach
+c-quarter-vault,Collection,Badges,Quarter Vault,Unlock 25 badges,25,Coach hub
+c-twenty-five-day-minimum,Daily work,Daily minimum,Twenty-Five Day Minimum,Hit the daily minimum 25 days in a row,25,Coach hub
+c-twenty-five-days-of-inbox-zero,Athlete care,Client inbox,Twenty-Five Days of Inbox Zero,Clear your client inbox 25 days in a row,25,Coach hub
+c-cue-collector,Coaching track,Foundations,Cue Collector,Build a list of 25 cues that work,25,Head coach
+c-content-engine,Daily work,Posts,Content Engine,Publish 30 posts,25,Coach hub
+c-good-company,Daily work,Group chat and firsts,Good Company,Show up in the group chat 30 days in a row,25,Coach hub
+c-same-day-reply,Athlete care,Check-ins and contact,Same Day Reply,Answer every message the same day for 30 days,25,Head coach
+c-thirty-day-calendar,Business track,Stage 3: Content,Thirty Day Calendar,Submit your 30 day content calendar,25,Head coach
+c-inbox-zero-30,Athlete care,Client inbox,Inbox Zero 30,Clear your client inbox on 30 days,25,Coach hub
+c-thirty-five-dm-day,Daily work,DMs,Thirty-Five DM Day,Send 35 DMs in one day,25,Coach hub
+c-thirty-five-days-of-inbox-zero,Athlete care,Client inbox,Thirty-Five Days of Inbox Zero,Clear your client inbox 35 days in a row,25,Coach hub
+c-thirty-five-coach-badges,Collection,Badges,Thirty-Five Coach Badges,Unlock 35 badges,25,Coach hub
+c-forty-shots,Daily work,DMs,Forty Shots,Send 40 DMs in one day,25,Coach hub
+c-forty-posts,Daily work,Posts,Forty Posts,Publish 40 posts,25,Coach hub
+c-coaching-masters,Coaching track,People,Coaching Masters,Learn how to adjust for lifters over 40,25,Head coach
+c-40-badge-coach,Collection,Badges,40 Badge Coach,Unlock 40 badges,25,Coach hub
+c-post-meet-debrief,Athlete care,Athlete experience,Post-Meet Debrief,Debrief every athlete within 48 hours of their meet,25,Head coach
+c-answer-key,Business and leadership,Leading a team,Answer Key,Answer 50 questions in the group chat,25,Head coach
+c-pr-party,Athlete care,Athlete experience,PR Party,Celebrate 50 athlete PRs publicly,25,Head coach
+c-fifty-posts,Daily work,Posts,Fifty Posts,Publish 50 posts,25,Coach hub
+c-hook-writer,Marketing,Content,Hook Writer,Write 50 hooks,25,Head coach
+c-50-days-of-learning,Coaching mastery,Daily education,50 Days of Learning,Log daily education on 50 days,25,Coach hub
+c-sixty-posts,Daily work,Posts,Sixty Posts,Publish 60 posts,25,Coach hub
+c-sixty-3-2-1s,Daily work,3-2-1s,Sixty 3-2-1s,Send 60 3-2-1s,25,Coach hub
+c-ninety-3-2-1s,Daily work,3-2-1s,Ninety 3-2-1s,Send 90 3-2-1s,25,Coach hub
+c-adherence-coach,Coaching track,People,Adherence Coach,Get a lifter back to 90% of sessions,25,Head coach
+c-video-eye,Coaching mastery,Coaching skill,Video Eye,Review 100 lifting videos,25,Head coach
+c-check-in-machine,Athlete care,Check-ins and contact,Check-In Machine,Complete 100 check-ins,25,Head coach
+c-first-hundred-emails,Marketing,Audience,First Hundred Emails,Build an email list of 100,25,Head coach
+c-two-hundred-fifty-check-ins,Athlete care,Check-ins and contact,Two Hundred Fifty Check-Ins,Complete 250 check-ins,25,Head coach
+c-250-chat-interactions,Daily work,Group chat and firsts,250 Chat Interactions,Log 250 group chat interactions,25,Coach hub
+c-conversation-starter,Daily work,DMs,Conversation Starter,Send 500 DMs,25,Coach hub
+c-five-hundred-week,Daily work,Points and rankings,Five Hundred Week,Score 500 points in one week,25,Coach hub
+c-six-hundred-week,Daily work,Points and rankings,Six Hundred Week,Score 600 points in one week,25,Coach hub
+c-six-hundred-dms,Daily work,DMs,Six Hundred DMs,Send 600 DMs,25,Coach hub
+c-six-fifty-point-week,Daily work,Points and rankings,Six Fifty Point Week,Score 650 points in one week,25,Coach hub
+c-seven-fifty-dms,Daily work,DMs,Seven Fifty DMs,Send 750 DMs,25,Coach hub
+c-nine-hundred-dms,Daily work,DMs,Nine Hundred DMs,Send 900 DMs,25,Coach hub
+c-one-thousand-point-coach,Collection,Points,One Thousand Point Coach,"Earn 1,000 points",25,Coach hub
+c-thousand-followers,Marketing,Audience,Thousand Followers,"Reach 1,000 followers",25,Head coach
+c-1-500-points-earned,Collection,Points,"1,500 Points Earned","Earn 1,500 points",25,Coach hub
+c-two-k,Roster growth,Revenue,Two K,"Reach $2,000 in monthly coaching revenue",25,Head coach
+c-three-k,Roster growth,Revenue,Three K,"Reach $3,000 in monthly coaching revenue",25,Head coach
+c-five-thousand-points,Daily work,Points and rankings,Five Thousand Points,"Earn 5,000 lifetime points",25,Coach hub
+c-seventy-five-hundred-on-the-board,Daily work,Points and rankings,Seventy-Five Hundred on the Board,"Earn 7,500 lifetime points on the coach board",25,Coach hub
+c-meet-day-feet,Just for fun,,Meet Day Feet,"Walk 20,000 steps handling a meet",25,Head coach
+c-year-one-loyal,Athlete care,Retention and proof,Year One Loyal,Keep an athlete for a full year,50,Head coach
+c-standard-bearer,Athlete care,Athlete experience,Standard Bearer,Pass the PCA athlete care standard,50,Head coach
+c-waitlist,Roster growth,Roster size,Waitlist,Fill up and open a waitlist,50,Head coach
+c-guest-lecturer,Coaching mastery,Lectures,Guest Lecturer,Teach a lecture to the group,50,Head coach
+c-save-the-day,Athlete care,Retention and proof,Save the Day,Win back an athlete who was ready to quit,50,Head coach
+c-comeback-coach,Athlete care,Athlete experience,Comeback Coach,Guide an athlete from injury back to a PR,50,Head coach
+c-team-day,Athlete care,Athlete experience,Team Day,Bring your athletes together in person,50,Head coach
+c-bounce-back,Coaching mastery,Meet coaching,Bounce Back,Coach an athlete back from a bad meet,50,Head coach
+c-capstone,Business and leadership,Accelerator milestones,Capstone,Present your final Accelerator project,50,Head coach
+c-podcast-guest,Business and leadership,Running the business,Podcast Guest,Be a guest on a podcast,50,Head coach
+c-signature-method,Business and leadership,Leading a team,Signature Method,Name and document your coaching method,50,Head coach
+c-hiring-kit,Business and leadership,Leading a team,Hiring Kit,Write your hiring and training process,50,Head coach
+c-complete-coach,Collection,Badges,Complete Coach,"Own a badge in daily work, roster growth, coaching mastery, athlete care and business",50,Coach hub
+c-price-raise,Business and leadership,Running the business,Price Raise,Raise your price and keep your roster,50,Head coach
+c-two-assistants,Business and leadership,Leading a team,Two Assistants,Lead two assistant coaches,50,Head coach
+c-academy-teacher,Business and leadership,Leading a team,Academy Teacher,Build a lesson other coaches use,50,Head coach
+c-three-breakdowns,Coaching track,Foundations,Three Breakdowns,Submit three graded technique breakdowns,50,Head coach
+c-advanced-block,Coaching track,Programming,Advanced Block,Write a block for an advanced lifter,50,Head coach
+c-year-plan,Coaching track,Programming,Year Plan,Write a one year plan for a lifter,50,Head coach
+c-peaking-pro,Coaching track,Meet prep and meet day,Peaking Pro,Write a graded peaking block,50,Head coach
+c-federation-planner,Coaching track,Meet prep and meet day,Federation Planner,Coach lifters in three federations,50,Head coach
+c-renewed-coach,Certification,,Renewed Coach,Renew your certification,50,Head coach
+c-phase-gate,Certification,,Phase Gate,Clear your first phase gate,50,Head coach
+c-in-the-directory,Certification,,In the Directory,Get listed in the PCA coach directory,50,Head coach
+c-batch-day,Marketing,Content,Batch Day,Film two weeks of content in one day,50,Head coach
+c-academy-video-story,Marketing,Reviews and testimonials,Academy Video Story,Record your Academy story on video,50,Head coach
+c-gym-partner,Marketing,Reach,Gym Partner,Partner with a local gym,50,Head coach
+c-club-partner,Marketing,Reach,Club Partner,Partner with a college lifting club,50,Head coach
+c-free-workshop,Marketing,Reach,Free Workshop,Run a free workshop,50,Head coach
+c-safe-sport-trained,Federation,,Safe Sport Trained,Finish safe sport training,50,Head coach
+c-cpr-certified,Federation,,CPR Certified,Get CPR and first aid certified,50,Head coach
+c-judge-for-a-day,Federation,,Judge for a Day,Judge at a local meet,50,Head coach
+c-meet-sponsor,Federation,,Meet Sponsor,Sponsor a local meet,50,Head coach
+c-meet-booth,Federation,,Meet Booth,Set up a booth at a meet,50,Head coach
+c-summit-attendee,Community,Academy community,Summit Attendee,Attend an Academy summit,50,Head coach
+c-academy-referral,Community,Academy community,Academy Referral,Refer a coach who joins the Academy,50,Head coach
+c-prelaunch-complete,Business track,Stage completion,Prelaunch Complete,Finish all four Prelaunch modules,50,Head coach
+c-top-of-the-board,Daily work,Points and rankings,Top of the Board,Finish a week #1 on the coach leaderboard,50,Coach hub
+c-house-calls,Athlete care,Check-ins and contact,House Calls,Hold a 1-1 call with every athlete in one month,50,Head coach
+c-two-time-winner,Daily work,Points and rankings,Two Time Winner,Finish #1 on the coach leaderboard 2 times,50,Coach hub
+c-prelaunch-1-owner-mindset,Business track,Prelaunch,Prelaunch 1: Owner Mindset,"Finish Prelaunch 1, Owner Mindset",50,Head coach
+c-phase-1-five-star-service,Business track,Stage 1: Service,Phase 1: Five-Star Service,"Finish Phase 1, Five-Star Service",50,Head coach
+c-prelaunch-2-finances,Business track,Prelaunch,Prelaunch 2: Finances,"Finish Prelaunch 2, Finances",50,Head coach
+c-phase-2-onboarding-that-sticks,Business track,Stage 1: Service,Phase 2: Onboarding That Sticks,"Finish Phase 2, Onboarding That Sticks",50,Head coach
+c-2-countries-coached,Map,Regions and counts,2 Countries Coached,Coach athletes in 2 different countries,50,Head coach
+c-2-month-zero-churn,Athlete care,Retention and proof,2 Month Zero Churn,Go 2 months without losing an athlete,50,Head coach
+c-hundred-liftoffs,Daily work,3-2-1s,Hundred Liftoffs,Send one hundred 3-2-1s,50,Coach hub
+c-three-in-a-week,Roster growth,Sales and sign-ups,Three in a Week,Sign 3 athletes in one week,50,Head coach
+c-hundred-fifty-liftoffs,Daily work,3-2-1s,Hundred Fifty Liftoffs,Send one hundred fifty 3-2-1s,50,Coach hub
+c-prelaunch-3-using-the-accelerator,Business track,Prelaunch,Prelaunch 3: Using the Accelerator,"Finish Prelaunch 3, Using the Accelerator",50,Head coach
+c-phase-3-delivery-systems,Business track,Stage 1: Service,Phase 3: Delivery Systems,"Finish Phase 3, Delivery Systems",50,Head coach
+c-3-states-coached,Map,Regions and counts,3 States Coached,Coach athletes in 3 different states,50,Head coach
+c-3-month-signing-streak,Roster growth,Sales and sign-ups,3 Month Signing Streak,Sign at least one athlete 3 months in a row,50,Head coach
+c-prelaunch-4-daily-tasks,Business track,Prelaunch,Prelaunch 4: Daily Tasks,"Finish Prelaunch 4, Daily Tasks",50,Head coach
+c-phase-4-results-and-proof,Business track,Stage 1: Service,Phase 4: Results and Proof,"Finish Phase 4, Results and Proof",50,Head coach
+c-hot-month,Roster growth,Sales and sign-ups,Hot Month,Sign 5 new athletes in one month,50,Head coach
+c-closer,Roster growth,Sales and sign-ups,Closer,Sign 5 athletes from 10 sales calls,50,Head coach
+c-referral-engine,Roster growth,Sales and sign-ups,Referral Engine,Sign 5 athletes through referrals,50,Head coach
+c-five-podiums,Daily work,Points and rankings,Five Podiums,Finish a week in the top three 5 times,50,Coach hub
+c-peak-on-time,Coaching mastery,Meet coaching,Peak on Time,Coach 5 athletes to meet day PRs,50,Head coach
+c-five-at-one-meet,Federation,,Five at One Meet,Coach 5 athletes at one meet,50,Head coach
+c-five-hot-seats,Community,Academy community,Five Hot Seats,Take 5 hot seats,50,Head coach
+c-phase-5-niche-and-ideal-client,Business track,Stage 2: Offer,Phase 5: Niche and Ideal Client,"Finish Phase 5, Niche and Ideal Client",50,Head coach
+c-5-states-coached,Map,Regions and counts,5 States Coached,Coach athletes in 5 different states,50,Head coach
+c-8-week-content-streak,Daily work,Weekly streaks,8 Week Content Streak,Post 5 times a week for 8 weeks in a row,50,Coach hub
+c-clean-books,Business and leadership,Running the business,Clean Books,Close your books on time 6 months in a row,50,Head coach
+c-tax-ready,Business and leadership,Running the business,Tax Ready,Set aside taxes 6 months in a row,50,Head coach
+c-six-guest-sessions,Community,Academy community,Six Guest Sessions,Attend 6 guest expert sessions,50,Head coach
+c-phase-6-building-the-offer,Business track,Stage 2: Offer,Phase 6: Building the Offer,"Finish Phase 6, Building the Offer",50,Head coach
+c-phase-7-pricing-and-tiers,Business track,Stage 2: Offer,Phase 7: Pricing and Tiers,"Finish Phase 7, Pricing and Tiers",50,Head coach
+c-phase-8-business-setup,Business track,Stage 2: Offer,Phase 8: Business Setup,"Finish Phase 8, Business Setup",50,Head coach
+c-8-week-dm-streak,Daily work,Weekly streaks,8 Week DM Streak,Hit your weekly DM goal 8 weeks in a row,50,Coach hub
+c-8-week-lecture-streak,Coaching mastery,Lectures,8 Week Lecture Streak,Attend the weekly lecture 8 weeks in a row,50,Coach hub
+c-8-weeks-on-time,Athlete care,Check-ins and contact,8 Weeks On Time,Answer every check-in on time for 8 weeks,50,Head coach
+c-phase-9-brand-and-profile,Business track,Stage 3: Content,Phase 9: Brand and Profile,"Finish Phase 9, Brand and Profile",50,Head coach
+c-wall-of-proof,Athlete care,Retention and proof,Wall of Proof,Collect 10 athlete testimonials,50,Head coach
+c-game-day-ten,Coaching mastery,Meet coaching,Game Day Ten,Handle 10 athletes at meets,50,Head coach
+c-five-stars,Athlete care,Retention and proof,Five Stars,Collect 10 five-star reviews,50,Head coach
+c-ten-meets-coached,Coaching mastery,Meet coaching,Ten Meets Coached,Coach at 10 different meets,50,Head coach
+c-ten-registrations,Federation,,Ten Registrations,Help 10 athletes register for meets,50,Head coach
+c-craft-call-regular,Community,Academy community,Craft Call Regular,Attend 10 craft calls,50,Head coach
+c-business-call-regular,Community,Academy community,Business Call Regular,Attend 10 business calls,50,Head coach
+c-ten-peer-reviews,Community,Academy community,Ten Peer Reviews,Review 10 programs,50,Head coach
+c-phase-10-content-strategy,Business track,Stage 3: Content,Phase 10: Content Strategy,"Finish Phase 10, Content Strategy",50,Head coach
+c-phase-11-content-production,Business track,Stage 3: Content,Phase 11: Content Production,"Finish Phase 11, Content Production",50,Head coach
+c-novice-block,Coaching track,Programming,Novice Block,Write a graded 12 week novice block,50,Head coach
+c-intermediate-block,Coaching track,Programming,Intermediate Block,Write a graded 12 week intermediate block,50,Head coach
+c-twelve-fridays,Community,Academy community,Twelve Fridays,Submit 12 Friday check-ins in a row,50,Head coach
+c-accountability-duo,Community,Academy community,Accountability Duo,Keep an accountability partner for 12 weeks,50,Head coach
+c-phase-12-lead-magnets,Business track,Stage 3: Content,Phase 12: Lead Magnets,"Finish Phase 12, Lead Magnets",50,Head coach
+c-12-weeks-on-time,Athlete care,Check-ins and contact,12 Weeks On Time,Answer every check-in on time for 12 weeks,50,Head coach
+c-phase-13-outreach-and-dms,Business track,Stage 4: Sales,Phase 13: Outreach and DMs,"Finish Phase 13, Outreach and DMs",50,Head coach
+c-phase-14-sales-calls,Business track,Stage 4: Sales,Phase 14: Sales Calls,"Finish Phase 14, Sales Calls",50,Head coach
+c-14-day-posting-streak,Daily work,Posts,14 Day Posting Streak,Post 14 days in a row,50,Coach hub
+c-phase-15-pipeline-and-crm,Business track,Stage 4: Sales,Phase 15: Pipeline and CRM,"Finish Phase 15, Pipeline and CRM",50,Head coach
+c-sixteen-lectures-deep,Coaching mastery,Lectures,Sixteen Lectures Deep,Attend 16 weekly lectures,50,Coach hub
+c-phase-16-referrals-and-partnerships,Business track,Stage 4: Sales,Phase 16: Referrals and Partnerships,"Finish Phase 16, Referrals and Partnerships",50,Head coach
+c-16-day-run,Daily work,Daily minimum,16 Day Run,Hit the daily minimum 16 days in a row,50,Coach hub
+c-seventeen-lectures-deep,Coaching mastery,Lectures,Seventeen Lectures Deep,Attend 17 weekly lectures,50,Coach hub
+c-phase-17-retention,Business track,Stage 5: Retention and growth,Phase 17: Retention,"Finish Phase 17, Retention",50,Head coach
+c-eighteen-lectures,Coaching mastery,Lectures,Eighteen Lectures,Attend 18 weekly lectures,50,Coach hub
+c-phase-18-community,Business track,Stage 5: Retention and growth,Phase 18: Community,"Finish Phase 18, Community",50,Head coach
+c-18-day-run,Daily work,Daily minimum,18 Day Run,Hit the daily minimum 18 days in a row,50,Coach hub
+c-phase-19-know-the-numbers,Business track,Stage 5: Retention and growth,Phase 19: Know the Numbers,"Finish Phase 19, Know the Numbers",50,Head coach
+c-full-squad,Roster growth,Roster size,Full Squad,Coach 20 athletes at once,50,Head coach
+c-system-library,Business and leadership,Running the business,System Library,Document 20 repeatable systems,50,Head coach
+c-twenty-lectures-deep,Coaching mastery,Lectures,Twenty Lectures Deep,Attend 20 weekly lectures,50,Coach hub
+c-phase-20-systems-and-next-steps,Business track,Stage 5: Retention and growth,Phase 20: Systems and Next Steps,"Finish Phase 20, Systems and Next Steps",50,Head coach
+c-21-day-posting-streak,Daily work,Posts,21 Day Posting Streak,Post 21 days in a row,50,Coach hub
+c-twenty-two-lectures,Coaching mastery,Lectures,Twenty-Two Lectures,Attend 22 weekly lectures,50,Coach hub
+c-twenty-two-strong,Roster growth,Roster size,Twenty-Two Strong,Coach 22 athletes at once,50,Head coach
+c-quarter-century,Roster growth,Roster size,Quarter Century,Coach 25 athletes at once,50,Head coach
+c-attempt-architect,Coaching mastery,Meet coaching,Attempt Architect,Pick attempts for 25 athletes,50,Head coach
+c-25-perfect-days,Daily work,Perfect days,25 Perfect Days,Complete every daily task on 25 days,50,Coach hub
+c-25-pr-week,Coaching mastery,Meet coaching,25 PR Week,Have your roster hit 25 PRs in one week,50,Head coach
+c-twenty-eight-strong,Roster growth,Roster size,Twenty-Eight Strong,Coach 28 athletes at once,50,Head coach
+c-thirty-straight,Daily work,Daily minimum,Thirty Straight,Hit the daily minimum 30 days in a row,50,Coach hub
+c-thirty-strong,Roster growth,Roster size,Thirty Strong,Coach 30 athletes at once,50,Head coach
+c-sharpening,Coaching mastery,Daily education,Sharpening,Log daily education 30 days in a row,50,Coach hub
+c-never-left-on-read,Athlete care,Client inbox,Never Left on Read,Clear your client inbox 30 days in a row,50,Coach hub
+c-first-thirty,First week,,First Thirty,Finish your first 30 days in the Accelerator,50,Head coach
+c-thirty-three-strong,Roster growth,Roster size,Thirty-Three Strong,Coach 33 athletes at once,50,Head coach
+c-thirty-five-up,Roster growth,Roster size,Thirty-Five Up,Coach 35 athletes at once,50,Head coach
+c-thirty-five-day-minimum,Daily work,Daily minimum,Thirty-Five Day Minimum,Hit the daily minimum 35 days in a row,50,Coach hub
+c-forty-deep,Roster growth,Roster size,Forty Deep,Coach 40 athletes at once,50,Head coach
+c-40-day-run,Daily work,Daily minimum,40 Day Run,Hit the daily minimum 40 days in a row,50,Coach hub
+c-forty-five-straight,Daily work,Daily minimum,Forty-Five Straight,Hit the daily minimum 45 days in a row,50,Coach hub
+c-forty-five-clean-days,Athlete care,Client inbox,Forty-Five Clean Days,Clear your client inbox 45 days in a row,50,Coach hub
+c-forty-five-days-in-the-books,Coaching mastery,Daily education,Forty-Five Days in the Books,Log daily education 45 days in a row,50,Coach hub
+c-fifty-kilo-coach,Coaching mastery,Meet coaching,Fifty Kilo Coach,Add 50 kg to an athlete's total,50,Head coach
+c-half-vault,Collection,Badges,Half Vault,Unlock 50 badges,50,Coach hub
+c-fifty-calls,Roster growth,Sales and sign-ups,Fifty Calls,Take 50 sales calls,50,Head coach
+c-fifty-day-minimum,Daily work,Daily minimum,Fifty Day Minimum,Hit the daily minimum 50 days in a row,50,Coach hub
+c-fifty-days-of-inbox-zero,Athlete care,Client inbox,Fifty Days of Inbox Zero,Clear your client inbox 50 days in a row,50,Coach hub
+c-55-day-run,Daily work,Daily minimum,55 Day Run,Hit the daily minimum 55 days in a row,50,Coach hub
+c-sixty-clean-days,Athlete care,Client inbox,Sixty Clean Days,Clear your client inbox 60 days in a row,50,Coach hub
+c-sixty-days-of-study,Coaching mastery,Daily education,Sixty Days of Study,Log daily education 60 days in a row,50,Coach hub
+c-sixty-coach-badges,Collection,Badges,Sixty Coach Badges,Unlock 60 badges,50,Coach hub
+c-inbox-zero-60,Athlete care,Client inbox,Inbox Zero 60,Clear your client inbox on 60 days,50,Coach hub
+c-seventy-five-posts,Daily work,Posts,Seventy-Five Posts,Publish 75 posts,50,Coach hub
+c-seventy-five-days-in-the-books,Coaching mastery,Daily education,Seventy-Five Days in the Books,Log daily education 75 days in a row,50,Coach hub
+c-75-sales-calls,Roster growth,Sales and sign-ups,75 Sales Calls,Take 75 sales calls,50,Head coach
+c-they-stay,Athlete care,Retention and proof,They Stay,Keep 90% of your roster for 90 days,50,Head coach
+c-ninety-posts,Daily work,Posts,Ninety Posts,Publish 90 posts,50,Coach hub
+c-inbox-zero-90,Athlete care,Client inbox,Inbox Zero 90,Clear your client inbox on 90 days,50,Coach hub
+c-hundred-deep,Daily work,Posts,Hundred Deep,Publish 100 posts,50,Coach hub
+c-hundred-prs-coached,Coaching mastery,Coaching skill,Hundred PRs Coached,Coach your roster to 100 PRs,50,Head coach
+c-100-days-of-learning,Coaching mastery,Daily education,100 Days of Learning,Log daily education on 100 days,50,Coach hub
+c-one-twenty-five-posts,Daily work,Posts,One Twenty-Five Posts,Publish 125 posts,50,Coach hub
+c-one-twenty-five-3-2-1s,Daily work,3-2-1s,One Twenty-Five 3-2-1s,Send 125 3-2-1s,50,Coach hub
+c-hundred-fifty-posts,Daily work,Posts,Hundred Fifty Posts,Publish 150 posts,50,Coach hub
+c-one-seventy-five-posts,Daily work,Posts,One Seventy-Five Posts,Publish 175 posts,50,Coach hub
+c-one-seventy-five-3-2-1s,Daily work,3-2-1s,One Seventy-Five 3-2-1s,Send 175 3-2-1s,50,Coach hub
+c-two-hundred-prs-coached,Coaching mastery,Coaching skill,Two Hundred PRs Coached,Coach your roster to 200 PRs,50,Head coach
+c-four-hundred-dots-coach,Coaching mastery,Meet coaching,Four Hundred Dots Coach,Coach an athlete to 400 Dots,50,Head coach
+c-own-your-audience,Business and leadership,Running the business,Own Your Audience,Build an email list of 500,50,Head coach
+c-five-hundred-check-ins,Athlete care,Check-ins and contact,Five Hundred Check-Ins,Complete 500 check-ins,50,Head coach
+c-500-chat-interactions,Daily work,Group chat and firsts,500 Chat Interactions,Log 500 group chat interactions,50,Coach hub
+c-seven-hundred-week,Daily work,Points and rankings,Seven Hundred Week,Score 700 points in one week,50,Coach hub
+c-seven-fifty-point-week,Daily work,Points and rankings,Seven Fifty Point Week,Score 750 points in one week,50,Coach hub
+c-eight-hundred-point-week,Daily work,Points and rankings,Eight Hundred Point Week,Score 800 points in one week,50,Coach hub
+c-thousand-doors,Daily work,DMs,Thousand Doors,"Send 1,000 DMs",50,Coach hub
+c-twelve-fifty-dms,Daily work,DMs,Twelve Fifty DMs,"Send 1,250 DMs",50,Coach hub
+c-fifteen-hundred-dms,Daily work,DMs,Fifteen Hundred DMs,"Send 1,500 DMs",50,Coach hub
+c-seventeen-fifty-dms,Daily work,DMs,Seventeen Fifty DMs,"Send 1,750 DMs",50,Coach hub
+c-two-grand,Collection,Points,Two Grand,"Earn 2,000 points",50,Coach hub
+c-two-thousand-dms,Daily work,DMs,Two Thousand DMs,"Send 2,000 DMs",50,Coach hub
+c-quarter-master,Daily work,DMs,Quarter Master,"Send 2,500 DMs",50,Coach hub
+c-twenty-five-hundred-followers,Marketing,Audience,Twenty-Five Hundred Followers,"Reach 2,500 followers",50,Head coach
+c-thirty-five-hundred-point-coach,Collection,Points,Thirty-Five Hundred Point Coach,"Earn 3,500 points",50,Coach hub
+c-four-k,Roster growth,Revenue,Four K,"Reach $4,000 in monthly coaching revenue",50,Head coach
+c-going-pro,Roster growth,Revenue,Going Pro,"Reach $5,000 in monthly coaching revenue",50,Head coach
+c-six-k-month,Roster growth,Revenue,Six K Month,"Reach $6,000 in monthly coaching revenue",50,Head coach
+c-seventy-five-hundred,Roster growth,Revenue,Seventy-Five Hundred,"Reach $7,500 in monthly coaching revenue",50,Head coach
+c-ten-thousand-points,Daily work,Points and rankings,Ten Thousand Points,"Earn 10,000 lifetime points on the coach board",50,Coach hub
+c-first-viral-post,Marketing,Content,First Viral Post,"Reach 10,000 views on one post",50,Head coach
+c-twelve-and-a-half-thousand-on-the-board,Daily work,Points and rankings,Twelve and a Half Thousand on the Board,"Earn 12,500 lifetime points on the coach board",50,Coach hub
+c-fifteen-thousand-points,Daily work,Points and rankings,Fifteen Thousand Points,"Earn 15,000 lifetime points on the coach board",50,Coach hub
+c-twenty-thousand-on-the-board,Daily work,Points and rankings,Twenty Thousand on the Board,"Earn 20,000 lifetime points on the coach board",50,Coach hub
+c-nationals-coach,Coaching mastery,Meet coaching,Nationals Coach,Coach an athlete to a nationals qualifying total,100,Head coach
+c-accelerated,Business and leadership,Accelerator milestones,Accelerated,Graduate from the Accelerator,100,Head coach
+c-certified,Business and leadership,Accelerator milestones,Certified,Earn the PCA certification,100,Head coach
+c-first-hire,Business and leadership,Leading a team,First Hire,Bring on your first assistant coach,100,Head coach
+c-mastermind,Business and leadership,Accelerator milestones,Mastermind,Earn your seat in the Mastermind,100,Head coach
+c-full-time,Roster growth,Revenue,Full Time,Make coaching your full-time job,100,Head coach
+c-podium-coach,Coaching mastery,Meet coaching,Podium Coach,Coach an athlete to a national podium,100,Head coach
+c-three-years-loyal,Athlete care,Retention and proof,Three Years Loyal,Keep an athlete for three years,100,Head coach
+c-team-of-three,Business and leadership,Leading a team,Team of Three,Lead three assistant coaches,100,Head coach
+c-mentor-program,Business and leadership,Leading a team,Mentor Program,Launch your own mentorship program,100,Head coach
+c-both-teams,Coaching mastery,Meet coaching,Both Teams,Coach a man and a woman to nationals qualifying totals,100,Head coach
+c-five-loyal,Athlete care,Retention and proof,Five Loyal,Keep five athletes for a full year,100,Head coach
+c-straight-as,Business and leadership,Accelerator milestones,Straight A's,Complete every Accelerator assignment,100,Head coach
+c-rainy-day,Business and leadership,Running the business,Rainy Day,Save three months of business expenses,100,Head coach
+c-first-seminar,Business and leadership,Running the business,First Seminar,Host your own seminar,100,Head coach
+c-promote-from-within,Business and leadership,Leading a team,Promote From Within,Turn an athlete into a coach on your team,100,Head coach
+c-flawless-start,First week,,Flawless Start,Earn every other First week badge,100,Head coach
+c-vacation-proof,Business and leadership,Running the business,Vacation Proof,Take a full week off with every athlete covered,100,Head coach
+c-conference-speaker,Business and leadership,Running the business,Conference Speaker,Speak at a fitness event,100,Head coach
+c-succession,Business and leadership,Leading a team,Succession,Have an assistant coach run the team for a week,100,Head coach
+c-high-octane-coach,Coaching track,Nutrition,High Octane Coach,Finish every nutrition lesson,100,Head coach
+c-summit-graduate,Certification,,Summit Graduate,Graduate at an Academy summit,100,Head coach
+c-federation-coach-course,Federation,,Federation Coach Course,Finish a federation coaching course,100,Head coach
+c-referee-coach,Federation,,Referee Coach,Pass a referee test,100,Head coach
+c-national-coach,Federation,,National Coach,Coach at a national championship,100,Head coach
+c-canada,Map,Countries,Canada,Coach an athlete at a meet in Canada,100,Head coach
+c-mexico,Map,Countries,Mexico,Coach an athlete at a meet in Mexico,100,Head coach
+c-puerto-rico,Map,Countries,Puerto Rico,Coach an athlete at a meet in Puerto Rico,100,Head coach
+c-costa-rica,Map,Countries,Costa Rica,Coach an athlete at a meet in Costa Rica,100,Head coach
+c-colombia,Map,Countries,Colombia,Coach an athlete at a meet in Colombia,100,Head coach
+c-brazil,Map,Countries,Brazil,Coach an athlete at a meet in Brazil,100,Head coach
+c-argentina,Map,Countries,Argentina,Coach an athlete at a meet in Argentina,100,Head coach
+c-great-britain,Map,Countries,Great Britain,Coach an athlete at a meet in Great Britain,100,Head coach
+c-ireland,Map,Countries,Ireland,Coach an athlete at a meet in Ireland,100,Head coach
+c-france,Map,Countries,France,Coach an athlete at a meet in France,100,Head coach
+c-germany,Map,Countries,Germany,Coach an athlete at a meet in Germany,100,Head coach
+c-netherlands,Map,Countries,Netherlands,Coach an athlete at a meet in the Netherlands,100,Head coach
+c-three-peat,Daily work,Points and rankings,Three-Peat,Finish #1 on the coach leaderboard 3 weeks running,100,Coach hub
+c-four-week-winner,Daily work,Points and rankings,Four Week Winner,Finish #1 four times,100,Coach hub
+c-level-1-exam,Certification,,Level 1 Exam,Pass the Level 1 written exam,100,Head coach
+c-level-1-coach,Certification,,Level 1 Coach,"Earn Level 1, Certified Powerlifting Coach",100,Head coach
+c-both-tracks,Certification,,Both Tracks,Finish both tracks of Phase 1,100,Head coach
+c-stage-1-complete,Business track,Stage completion,Stage 1 Complete,"Finish Stage 1, Service",100,Head coach
+c-level-2-assessment,Certification,,Level 2 Assessment,Pass the Level 2 assessment,100,Head coach
+c-stage-2-complete,Business track,Stage completion,Stage 2 Complete,"Finish Stage 2, Offer",100,Head coach
+c-two-hundred-liftoffs,Daily work,3-2-1s,Two Hundred Liftoffs,Send two hundred 3-2-1s,100,Coach hub
+c-triple-signing,Just for fun,,Triple Signing,Sign 3 athletes in one day,100,Head coach
+c-level-3-portfolio,Certification,,Level 3 Portfolio,Submit your Level 3 portfolio,100,Head coach
+c-stage-3-complete,Business track,Stage completion,Stage 3 Complete,"Finish Stage 3, Content",100,Head coach
+c-3-countries-coached,Map,Regions and counts,3 Countries Coached,Coach athletes in 3 different countries,100,Head coach
+c-3-perfect-weeks,Daily work,Perfect days,3 Perfect Weeks,Complete every daily task for 3 full weeks,100,Coach hub
+c-stage-4-complete,Business track,Stage completion,Stage 4 Complete,"Finish Stage 4, Sales",100,Head coach
+c-4-perfect-weeks,Daily work,Perfect days,4 Perfect Weeks,Complete every daily task for 4 full weeks,100,Coach hub
+c-five-case-studies,Marketing,Reviews and testimonials,Five Case Studies,Publish 5 case studies,100,Head coach
+c-five-meets-volunteered,Federation,,Five Meets Volunteered,Volunteer at 5 meets,100,Head coach
+c-stage-5-complete,Business track,Stage completion,Stage 5 Complete,"Finish Stage 5, Retention and growth",100,Head coach
+c-12-week-content-streak,Daily work,Weekly streaks,12 Week Content Streak,Post 5 times a week for 12 weeks in a row,100,Coach hub
+c-16-week-content-streak,Daily work,Weekly streaks,16 Week Content Streak,Post 5 times a week for 16 weeks in a row,100,Coach hub
+c-six-month-climb,Roster growth,Roster size,Six Month Climb,Grow your roster 6 months in a row,100,Head coach
+c-6-month-signing-streak,Roster growth,Sales and sign-ups,6 Month Signing Streak,Sign at least one athlete 6 months in a row,100,Head coach
+c-perfect-week,Daily work,Daily minimum,Perfect Week,Complete every daily task 7 days in a row,100,Coach hub
+c-perfect-game,Coaching mastery,Meet coaching,Perfect Game,Coach an athlete to a 9 for 9 meet,100,Head coach
+c-on-a-tear,Roster growth,Sales and sign-ups,On a Tear,Sign 10 new athletes in one month,100,Head coach
+c-ten-first-meets,Coaching mastery,Meet coaching,Ten First Meets,Take 10 athletes through their first meet,100,Head coach
+c-ten-referrals,Roster growth,Sales and sign-ups,Ten Referrals,Sign 10 athletes through referrals,100,Head coach
+c-ten-time-podium,Daily work,Points and rankings,Ten Time Podium,Finish a week in the top three 10 times,100,Coach hub
+c-ten-video-testimonials,Marketing,Reviews and testimonials,Ten Video Testimonials,Collect 10 video testimonials,100,Head coach
+c-ten-at-one-meet,Federation,,Ten at One Meet,Coach 10 athletes at one meet,100,Head coach
+c-10-states-coached,Map,Regions and counts,10 States Coached,Coach athletes in 10 different states,100,Head coach
+c-foundations-complete,Coaching track,Milestones,Foundations Complete,Finish the first 12 weeks of the coaching track,100,Head coach
+c-newsletter-streak,Marketing,Audience,Newsletter Streak,Send a newsletter 12 weeks in a row,100,Head coach
+c-12-week-dm-streak,Daily work,Weekly streaks,12 Week DM Streak,Hit your weekly DM goal 12 weeks in a row,100,Coach hub
+c-12-week-lecture-streak,Coaching mastery,Lectures,12 Week Lecture Streak,Attend the weekly lecture 12 weeks in a row,100,Coach hub
+c-client-results-complete,Coaching track,Milestones,Client Results Complete,Finish weeks 13 to 24 of the coaching track,100,Head coach
+c-16-week-dm-streak,Daily work,Weekly streaks,16 Week DM Streak,Hit your weekly DM goal 16 weeks in a row,100,Coach hub
+c-twenty-four-lectures-deep,Coaching mastery,Lectures,Twenty-Four Lectures Deep,Attend 24 weekly lectures,100,Coach hub
+c-twenty-five-voices,Athlete care,Retention and proof,Twenty-Five Voices,Collect 25 athlete testimonials,100,Head coach
+c-second-in-command,Business and leadership,Leading a team,Second in Command,Have an assistant coach carry 25 athletes,100,Head coach
+c-twenty-five-studies,Coaching track,People,Twenty-Five Studies,Read and summarize 25 studies,100,Head coach
+c-growth-engine-complete,Coaching track,Milestones,Growth Engine Complete,Finish weeks 25 to 36 of the coaching track,100,Head coach
+c-twenty-five-reviews,Marketing,Reviews and testimonials,Twenty-Five Reviews,Get 25 five-star reviews,100,Head coach
+c-twenty-five-registrations,Federation,,Twenty-Five Registrations,Help 25 athletes register for meets,100,Head coach
+c-perfect-attendance,Coaching mastery,Lectures,Perfect Attendance,Attend all 26 lectures in the Accelerator,100,Coach hub
+c-twenty-six-fridays,Community,Academy community,Twenty-Six Fridays,Submit 26 Friday check-ins in a row,100,Head coach
+c-26-weeks-on-time,Athlete care,Check-ins and contact,26 Weeks On Time,Answer every check-in on time for 26 weeks,100,Head coach
+c-posting-month,Daily work,Posts,Posting Month,Post 30 days in a row,100,Coach hub
+c-forty-five-strong,Roster growth,Roster size,Forty-Five Strong,Coach 45 athletes at once,100,Head coach
+c-45-day-posting-streak,Daily work,Posts,45 Day Posting Streak,Post 45 days in a row,100,Coach hub
+c-the-fifty,Roster growth,Roster size,The Fifty,"Coach 50 athletes at once, the Accelerator goal",100,Head coach
+c-fifty-handled,Coaching mastery,Meet coaching,Fifty Handled,Handle 50 athletes at meets,100,Head coach
+c-fifty-reels,Marketing,Content,Fifty Reels,Post 50 reels,100,Head coach
+c-fifty-wins-posted,Community,Academy community,Fifty Wins Posted,Post 50 wins,100,Head coach
+c-50-perfect-days,Daily work,Perfect days,50 Perfect Days,Complete every daily task on 50 days,100,Coach hub
+c-50-pr-week,Coaching mastery,Meet coaching,50 PR Week,Have your roster hit 50 PRs in one week,100,Head coach
+c-fifty-five-strong,Roster growth,Roster size,Fifty-Five Strong,Coach 55 athletes at once,100,Head coach
+c-sixty-straight,Daily work,Daily minimum,Sixty Straight,Hit the daily minimum 60 days in a row,100,Coach hub
+c-sixty-pack,Roster growth,Roster size,Sixty Pack,Coach 60 athletes at once,100,Head coach
+c-60-day-posting-streak,Daily work,Posts,60 Day Posting Streak,Post 60 days in a row,100,Coach hub
+c-65-day-run,Daily work,Daily minimum,65 Day Run,Hit the daily minimum 65 days in a row,100,Coach hub
+c-seventy-strong,Roster growth,Roster size,Seventy Strong,Coach 70 athletes at once,100,Head coach
+c-big-table,Roster growth,Roster size,Big Table,Coach 75 athletes at once,100,Head coach
+c-golden-shelf,Collection,Badges,Golden Shelf,Unlock 75 badges,100,Coach hub
+c-seventy-five-straight,Daily work,Daily minimum,Seventy-Five Straight,Hit the daily minimum 75 days in a row,100,Coach hub
+c-seventy-five-clean-days,Athlete care,Client inbox,Seventy-Five Clean Days,Clear your client inbox 75 days in a row,100,Coach hub
+c-eighty-strong,Roster growth,Roster size,Eighty Strong,Coach 80 athletes at once,100,Head coach
+c-80-day-run,Daily work,Daily minimum,80 Day Run,Hit the daily minimum 80 days in a row,100,Coach hub
+c-ninety-straight,Daily work,Daily minimum,Ninety Straight,Hit the daily minimum 90 days in a row,100,Coach hub
+c-perfect-quarter,Athlete care,Retention and proof,Perfect Quarter,Lose no athletes for 90 days,100,Head coach
+c-ninety-strong,Roster growth,Roster size,Ninety Strong,Coach 90 athletes at once,100,Head coach
+c-ninety-days-of-inbox-zero,Athlete care,Client inbox,Ninety Days of Inbox Zero,Clear your client inbox 90 days in a row,100,Coach hub
+c-ninety-coach-badges,Collection,Badges,Ninety Coach Badges,Unlock 90 badges,100,Coach hub
+c-ninety-five-percent,Athlete care,Retention and proof,Ninety-Five Percent,Keep 95% of your roster for 6 months,100,Head coach
+c-triple-digits,Roster growth,Roster size,Triple Digits,Coach 100 athletes at once,100,Head coach
+c-hundred-calls,Roster growth,Sales and sign-ups,Hundred Calls,Take 100 sales calls,100,Head coach
+c-hundred-days-of-study,Coaching mastery,Daily education,Hundred Days of Study,Log daily education 100 days in a row,100,Coach hub
+c-hundred-kilo-coach,Coaching mastery,Meet coaching,Hundred Kilo Coach,Add 100 kg to an athlete's total,100,Head coach
+c-hundred-clean-days,Athlete care,Client inbox,Hundred Clean Days,Clear your client inbox 100 days in a row,100,Coach hub
+c-full-vault,Collection,Badges,Full Vault,Unlock 100 badges,100,Coach hub
+c-hundred-day-minimum,Daily work,Daily minimum,Hundred Day Minimum,Hit the daily minimum 100 days in a row,100,Coach hub
+c-110-day-run,Daily work,Daily minimum,110 Day Run,Hit the daily minimum 110 days in a row,100,Coach hub
+c-110-badge-coach,Collection,Badges,110 Badge Coach,Unlock 110 badges,100,Coach hub
+c-four-month-run,Daily work,Daily minimum,Four Month Run,Hit the daily minimum 120 days in a row,100,Coach hub
+c-one-twenty-days-of-inbox-zero,Athlete care,Client inbox,One Twenty Days of Inbox Zero,Clear your client inbox 120 days in a row,100,Coach hub
+c-one-twenty-five-coach-badges,Collection,Badges,One Twenty-Five Coach Badges,Unlock 125 badges,100,Coach hub
+c-one-twenty-five-strong,Roster growth,Roster size,One Twenty-Five Strong,Coach 125 athletes across your team,100,Head coach
+c-hundred-fifty-days-of-study,Coaching mastery,Daily education,Hundred Fifty Days of Study,Log daily education 150 days in a row,100,Coach hub
+c-one-fifty-day-minimum,Daily work,Daily minimum,One Fifty Day Minimum,Hit the daily minimum 150 days in a row,100,Coach hub
+c-150-sales-calls,Roster growth,Sales and sign-ups,150 Sales Calls,Take 150 sales calls,100,Head coach
+c-inbox-zero-180,Athlete care,Client inbox,Inbox Zero 180,Clear your client inbox on 180 days,100,Coach hub
+c-two-hundred-posts,Daily work,Posts,Two Hundred Posts,Publish 200 posts,100,Coach hub
+c-broadcast-tower,Daily work,Posts,Broadcast Tower,Publish 250 posts,100,Coach hub
+c-two-fifty-3-2-1s,Daily work,3-2-1s,Two Fifty 3-2-1s,Send 250 3-2-1s,100,Coach hub
+c-250-days-of-learning,Coaching mastery,Daily education,250 Days of Learning,Log daily education on 250 days,100,Coach hub
+c-three-hundred-posts,Daily work,Posts,Three Hundred Posts,Publish 300 posts,100,Coach hub
+c-three-hundred-3-2-1s,Daily work,3-2-1s,Three Hundred 3-2-1s,Send 300 3-2-1s,100,Coach hub
+c-four-hundred-posts,Daily work,Posts,Four Hundred Posts,Publish 400 posts,100,Coach hub
+c-five-hundred-prs-coached,Coaching mastery,Coaching skill,Five Hundred PRs Coached,Coach your roster to 500 PRs,100,Head coach
+c-five-hundred-dots-coach,Coaching mastery,Meet coaching,Five Hundred Dots Coach,Coach an athlete to 500 Dots,100,Head coach
+c-life-of-the-chat,Daily work,Group chat and firsts,Life of the Chat,"Log 1,000 group chat interactions",100,Coach hub
+c-thousand-check-ins,Athlete care,Check-ins and contact,Thousand Check-Ins,"Complete 1,000 check-ins",100,Head coach
+c-three-thousand-dms,Daily work,DMs,Three Thousand DMs,"Send 3,000 DMs",100,Coach hub
+c-four-thousand-dms,Daily work,DMs,Four Thousand DMs,"Send 4,000 DMs",100,Coach hub
+c-five-grand,Collection,Points,Five Grand,"Earn 5,000 points",100,Coach hub
+c-five-thousand-followers,Marketing,Audience,Five Thousand Followers,"Reach 5,000 followers",100,Head coach
+c-five-figures,Roster growth,Revenue,Five Figures,"Reach $10,000 in monthly coaching revenue",100,Head coach
+c-twelve-and-a-half-k-month,Roster growth,Revenue,Twelve and a Half K Month,"Reach $12,500 in monthly coaching revenue",100,Head coach
+c-fifteen-k-month,Roster growth,Revenue,Fifteen K Month,"Reach $15,000 in monthly coaching revenue",100,Head coach
+c-twenty-five-thousand,Daily work,Points and rankings,Twenty-Five Thousand,"Earn 25,000 lifetime points",100,Coach hub
+c-thirty-five-thousand-on-the-board,Daily work,Points and rankings,Thirty-Five Thousand on the Board,"Earn 35,000 lifetime points on the coach board",100,Coach hub
+c-champion-maker,Coaching mastery,Meet coaching,Champion Maker,Coach a national champion,200,Head coach
+c-coach-of-the-year,Business and leadership,Accelerator milestones,Coach of the Year,Be named Academy coach of the year,200,Head coach
+c-three-sixty-five,Daily work,Daily minimum,Three Sixty-Five,Hit the daily minimum every day for a year,200,Coach hub
+c-world-class,Coaching mastery,Meet coaching,World Class,Coach an athlete at a world championship,200,Head coach
+c-five-coaches,Business and leadership,Leading a team,Five Coaches,Lead five assistant coaches,200,Head coach
+c-five-year-athlete,Hall of fame,Longevity,Five Year Athlete,Keep an athlete for five years,200,Head coach
+c-ten-loyal,Athlete care,Retention and proof,Ten Loyal,Keep ten athletes for a full year,200,Head coach
+c-six-months-saved,Business and leadership,Running the business,Six Months Saved,Save six months of business expenses,200,Head coach
+c-ripple-effect,Business and leadership,Leading a team,Ripple Effect,Have a coach you mentored mentor someone else,200,Head coach
+c-team-award,Federation,,Team Award,Win a team award at a meet,200,Head coach
+c-summit-speaker,Community,Academy community,Summit Speaker,Speak at an Academy summit,200,Head coach
+c-ten-time-winner,Daily work,Points and rankings,Ten Time Winner,Finish #1 on the coach leaderboard 10 times,200,Coach hub
+c-meet-prep-specialist,Certification,,Meet Prep Specialist,"Earn Level 2, Meet Prep Specialist",200,Head coach
+c-three-academy-referrals,Community,Academy community,Three Academy Referrals,Refer 3 coaches who join the Academy,200,Head coach
+c-national-team,Hall of fame,Meets and titles,National Team,Coach 5 athletes at one nationals,200,Head coach
+c-5-countries-coached,Map,Regions and counts,5 Countries Coached,Coach athletes in 5 different countries,200,Head coach
+c-26-week-content-streak,Daily work,Weekly streaks,26 Week Content Streak,Post 5 times a week for 26 weeks in a row,200,Coach hub
+c-6-month-zero-churn,Athlete care,Retention and proof,6 Month Zero Churn,Go 6 months without losing an athlete,200,Head coach
+c-8-perfect-weeks,Daily work,Perfect days,8 Perfect Weeks,Complete every daily task for 8 full weeks,200,Coach hub
+c-9-month-signing-streak,Roster growth,Sales and sign-ups,9 Month Signing Streak,Sign at least one athlete 9 months in a row,200,Head coach
+c-ten-qualifiers,Hall of fame,Meets and titles,Ten Qualifiers,Coach 10 athletes to nationals totals in one year,200,Head coach
+c-every-seat-filled,Hall of fame,Business,Every Seat Filled,Keep a full roster for 12 months,200,Head coach
+c-12-month-signing-streak,Roster growth,Sales and sign-ups,12 Month Signing Streak,Sign at least one athlete 12 months in a row,200,Head coach
+c-two-perfect-weeks,Daily work,Daily minimum,Two Perfect Weeks,Complete every daily task 14 days in a row,200,Coach hub
+c-twenty-time-podium,Daily work,Points and rankings,Twenty Time Podium,Finish a week in the top three 20 times,200,Coach hub
+c-all-twenty-phases,Business track,Stage completion,All Twenty Phases,Finish all 20 business phases,200,Head coach
+c-20-states-coached,Map,Regions and counts,20 States Coached,Coach athletes in 20 different states,200,Head coach
+c-20-week-lecture-streak,Coaching mastery,Lectures,20 Week Lecture Streak,Attend the weekly lecture 20 weeks in a row,200,Coach hub
+c-26-week-dm-streak,Daily work,Weekly streaks,26 Week DM Streak,Hit your weekly DM goal 26 weeks in a row,200,Coach hub
+c-fifty-voices,Athlete care,Retention and proof,Fifty Voices,Collect 50 athlete testimonials,200,Head coach
+c-academy-legend,Hall of fame,Business,Academy Legend,"Graduate, get certified and coach 50 athletes",200,Head coach
+c-52-weeks-on-time,Athlete care,Check-ins and contact,52 Weeks On Time,Answer every check-in on time for 52 weeks,200,Head coach
+c-90-day-posting-streak,Daily work,Posts,90 Day Posting Streak,Post 90 days in a row,200,Coach hub
+c-hundred-handled,Coaching mastery,Meet coaching,Hundred Handled,Handle 100 athletes at meets,200,Head coach
+c-perfect-exam,Certification,,Perfect Exam,Score 100% on a certification exam,200,Head coach
+c-100-perfect-days,Daily work,Perfect days,100 Perfect Days,Complete every daily task on 100 days,200,Coach hub
+c-100-pr-week,Coaching mastery,Meet coaching,100 PR Week,Have your roster hit 100 PRs in one week,200,Head coach
+c-130-day-run,Daily work,Daily minimum,130 Day Run,Hit the daily minimum 130 days in a row,200,Coach hub
+c-140-day-run,Daily work,Daily minimum,140 Day Run,Hit the daily minimum 140 days in a row,200,Coach hub
+c-dynasty,Roster growth,Roster size,Dynasty,Coach 150 athletes across your team,200,Head coach
+c-grandmaster,Collection,Badges,Grandmaster,Unlock 150 badges,200,Coach hub
+c-hundred-fifty-clean-days,Athlete care,Client inbox,Hundred Fifty Clean Days,Clear your client inbox 150 days in a row,200,Coach hub
+c-160-day-run,Daily work,Daily minimum,160 Day Run,Hit the daily minimum 160 days in a row,200,Coach hub
+c-one-seventy-five-coach-badges,Collection,Badges,One Seventy-Five Coach Badges,Unlock 175 badges,200,Coach hub
+c-half-year-streak,Daily work,Daily minimum,Half-Year Streak,Hit the daily minimum 180 days in a row,200,Coach hub
+c-two-hundred-roster,Roster growth,Roster size,Two Hundred Roster,Coach 200 athletes across your team,200,Head coach
+c-two-hundred-day-minimum,Daily work,Daily minimum,Two Hundred Day Minimum,Hit the daily minimum 200 days in a row,200,Coach hub
+c-two-hundred-days-in-the-books,Coaching mastery,Daily education,Two Hundred Days in the Books,Log daily education 200 days in a row,200,Coach hub
+c-two-hundred-days-of-inbox-zero,Athlete care,Client inbox,Two Hundred Days of Inbox Zero,Clear your client inbox 200 days in a row,200,Coach hub
+c-two-hundred-coach-badges,Collection,Badges,Two Hundred Coach Badges,Unlock 200 badges,200,Coach hub
+c-200-sales-calls,Roster growth,Sales and sign-ups,200 Sales Calls,Take 200 sales calls,200,Head coach
+c-two-twenty-streak,Daily work,Daily minimum,Two Twenty Streak,Hit the daily minimum 220 days in a row,200,Coach hub
+c-two-fifty-day-minimum,Daily work,Daily minimum,Two Fifty Day Minimum,Hit the daily minimum 250 days in a row,200,Coach hub
+c-two-fifty-days-of-inbox-zero,Athlete care,Client inbox,Two Fifty Days of Inbox Zero,Clear your client inbox 250 days in a row,200,Coach hub
+c-three-hundred-day-minimum,Daily work,Daily minimum,Three Hundred Day Minimum,Hit the daily minimum 300 days in a row,200,Coach hub
+c-three-sixty-five-3-2-1s,Daily work,3-2-1s,Three Sixty-Five 3-2-1s,Send 365 3-2-1s,200,Coach hub
+c-365-days-of-learning,Coaching mastery,Daily education,365 Days of Learning,Log daily education on 365 days,200,Coach hub
+c-inbox-zero-365,Athlete care,Client inbox,Inbox Zero 365,Clear your client inbox on 365 days,200,Coach hub
+c-400-day-run,Daily work,Daily minimum,400 Day Run,Hit the daily minimum 400 days in a row,200,Coach hub
+c-five-hundred-posts,Daily work,Posts,Five Hundred Posts,Publish 500 posts,200,Coach hub
+c-five-hundred-3-2-1s,Daily work,3-2-1s,Five Hundred 3-2-1s,Send 500 3-2-1s,200,Coach hub
+c-seven-fifty-posts,Daily work,Posts,Seven Fifty Posts,Publish 750 posts,200,Coach hub
+c-thousand-prs-coached,Coaching mastery,Coaching skill,Thousand PRs Coached,"Coach your roster to 1,000 PRs",200,Head coach
+c-thousand-emails,Marketing,Audience,Thousand Emails,"Build an email list of 1,000",200,Head coach
+c-two-thousand-check-ins,Athlete care,Check-ins and contact,Two Thousand Check-Ins,"Complete 2,000 check-ins",200,Head coach
+c-2-500-chat-interactions,Daily work,Group chat and firsts,"2,500 Chat Interactions","Log 2,500 group chat interactions",200,Coach hub
+c-five-thousand-doors,Daily work,DMs,Five Thousand Doors,"Send 5,000 DMs",200,Coach hub
+c-six-thousand-dms,Daily work,DMs,Six Thousand DMs,"Send 6,000 DMs",200,Coach hub
+c-seventy-five-hundred-dms,Daily work,DMs,Seventy-Five Hundred DMs,"Send 7,500 DMs",200,Coach hub
+c-7-500-points-earned,Collection,Points,"7,500 Points Earned","Earn 7,500 points",200,Coach hub
+c-ten-thousand-doors,Daily work,DMs,Ten Thousand Doors,"Send 10,000 DMs",200,Coach hub
+c-ten-thousand-followers,Marketing,Audience,Ten Thousand Followers,"Reach 10,000 followers",200,Head coach
+c-twenty-k,Roster growth,Revenue,Twenty K,"Reach $20,000 in monthly coaching revenue",200,Head coach
+c-thirty-k-month,Hall of fame,Business,Thirty K Month,"Reach $30,000 in monthly coaching revenue",200,Head coach
+c-fifty-thousand-on-the-board,Daily work,Points and rankings,Fifty Thousand on the Board,"Earn 50,000 lifetime points on the coach board",200,Coach hub
+c-seventy-five-thousand-on-the-board,Daily work,Points and rankings,Seventy-Five Thousand on the Board,"Earn 75,000 lifetime points on the coach board",200,Coach hub
+c-six-figures,Roster growth,Revenue,Six Figures,"Earn $100,000 in lifetime coaching revenue",200,Head coach
+c-hundred-thousand-views,Marketing,Content,Hundred Thousand Views,"Reach 100,000 views on one post",200,Head coach
+c-quarter-million,Hall of fame,Business,Quarter Million,"Earn $250,000 in lifetime coaching revenue",200,Head coach
+c-five-champions,Hall of fame,Meets and titles,Five Champions,Coach five national champions,500,Head coach
+c-world-champion-coach,Hall of fame,Meets and titles,World Champion Coach,Coach a world champion,500,Head coach
+c-record-maker,Hall of fame,Meets and titles,Record Maker,Coach an athlete to a national record,500,Head coach
+c-ten-year-coach,Hall of fame,Longevity,Ten Year Coach,Coach for ten years,500,Head coach
+c-ten-coaches,Hall of fame,Business,Ten Coaches,Lead ten assistant coaches,500,Head coach
+c-meet-director,Hall of fame,Meets and titles,Meet Director,Run your own sanctioned meet,500,Head coach
+c-head-coach,Certification,,Head Coach,"Earn Level 3, PCA Head Coach",500,Head coach
+c-52-week-content-streak,Daily work,Weekly streaks,52 Week Content Streak,Post 5 times a week for 52 weeks in a row,500,Coach hub
+c-coach-of-coaches,Hall of fame,Longevity,Coach of Coaches,Mentor 10 coaches through the Accelerator,500,Head coach
+c-10-countries-coached,Map,Regions and counts,10 Countries Coached,Coach athletes in 10 different countries,500,Head coach
+c-12-perfect-weeks,Daily work,Perfect days,12 Perfect Weeks,Complete every daily task for 12 full weeks,500,Coach hub
+c-12-month-zero-churn,Athlete care,Retention and proof,12 Month Zero Churn,Go 12 months without losing an athlete,500,Head coach
+c-50-states-coached,Map,Regions and counts,50 States Coached,Coach athletes in 50 different states,500,Head coach
+c-52-week-dm-streak,Daily work,Weekly streaks,52 Week DM Streak,Hit your weekly DM goal 52 weeks in a row,500,Coach hub
+c-hundred-testimonials,Hall of fame,Longevity,Hundred Testimonials,Collect 100 athlete testimonials,500,Head coach
+c-200-perfect-days,Daily work,Perfect days,200 Perfect Days,Complete every daily task on 200 days,500,Coach hub
+c-two-fifty-coach-badges,Collection,Badges,Two Fifty Coach Badges,Unlock 250 badges,500,Coach hub
+c-three-hundred-roster,Hall of fame,Business,Three Hundred Roster,Coach 300 athletes across your team,500,Head coach
+c-300-badge-coach,Collection,Badges,300 Badge Coach,Unlock 300 badges,500,Coach hub
+c-three-sixty-five-days-of-inbox-zero,Athlete care,Client inbox,Three Sixty-Five Days of Inbox Zero,Clear your client inbox 365 days in a row,500,Coach hub
+c-400-badge-coach,Collection,Badges,400 Badge Coach,Unlock 400 badges,500,Coach hub
+c-five-hundred-handled,Hall of fame,Meets and titles,Five Hundred Handled,Handle 500 athletes at meets,500,Head coach
+c-five-hundred-day-minimum,Daily work,Daily minimum,Five Hundred Day Minimum,Hit the daily minimum 500 days in a row,500,Coach hub
+c-six-hundred-coach,Hall of fame,Strength,Six Hundred Coach,Coach an athlete to 600 Dots,500,Head coach
+c-600-day-run,Daily work,Daily minimum,600 Day Run,Hit the daily minimum 600 days in a row,500,Coach hub
+c-two-year-streak,Hall of fame,Longevity,Two Year Streak,Hit the daily minimum 730 days in a row,500,Coach hub
+c-thousand-posts,Hall of fame,Longevity,Thousand Posts,"Publish 1,000 posts",500,Coach hub
+c-1-000-day-run,Daily work,Daily minimum,"1,000 Day Run","Hit the daily minimum 1,000 days in a row",500,Coach hub
+c-five-thousand-prs,Hall of fame,Business,Five Thousand PRs,"Coach your roster to 5,000 PRs",500,Head coach
+c-ten-thousand-point-coach,Collection,Points,Ten Thousand Point Coach,"Earn 10,000 points",500,Coach hub
+c-fifteen-thousand-dms,Daily work,DMs,Fifteen Thousand DMs,"Send 15,000 DMs",500,Coach hub
+c-twenty-five-thousand-doors,Hall of fame,Longevity,Twenty-Five Thousand Doors,"Send 25,000 DMs",500,Coach hub
+c-fifty-k-month,Hall of fame,Business,Fifty K Month,"Reach $50,000 in monthly coaching revenue",500,Head coach
+c-hundred-thousand-points,Hall of fame,Longevity,Hundred Thousand Points,"Earn 100,000 lifetime points on the coach board",500,Coach hub
+c-million-dollar-coach,Hall of fame,Business,Million Dollar Coach,"Earn $1,000,000 in lifetime coaching revenue",500,Head coach
+c-dm-demon,Daily work,DMs,DM Demon,Named for Kyle Wallenberg: out-DM the whole Accelerator,500,Head coach
+c-anti-larp,Just for fun,Named honors,The Anti Larp,"Named for Caden: make $100k and still live at home. Awarded by Andres.",500,Head coach
+c-uncancellable,Business and leadership,Named honors,Uncancellable,Get called out on social media and lose zero clients. Awarded by Andres with proof.,200,Head coach

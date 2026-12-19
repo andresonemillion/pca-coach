@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCA Command Center</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-small.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{color-scheme:dark;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:#020604}
+.dash-skeleton{opacity:.45}
+[hidden]{display:none!important}
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:var(--font-anthropic-sans);color:#e6fff0;
+  background:radial-gradient(ellipse 60% 45% at 50% 20%,rgba(47,227,122,.18),transparent 70%),repeating-linear-gradient(0deg,rgba(47,227,122,.05) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(47,227,122,.05) 0 1px,transparent 1px 40px),#020604}
+#gate .card{width:min(100%,380px);padding:28px;border-radius:24px;border:1px solid rgba(47,227,122,.3);background:linear-gradient(160deg,rgba(18,52,32,.7),rgba(3,16,9,.85));box-shadow:0 0 60px rgba(47,227,122,.15)}
+#gate h1{font:900 22px 'Orbitron',sans-serif;letter-spacing:.04em;margin:0 0 4px}
+#gate p{color:#86b69a;font-size:14px;margin:0 0 18px}
+#gate input{width:100%;box-sizing:border-box;height:46px;margin:0 0 10px;padding:0 14px;border-radius:14px;border:1px solid rgba(47,227,122,.3);background:#03100a;color:#e6fff0;font-size:16px}
+#gate button{width:100%;min-height:46px;border-radius:14px;border:0;font:700 13px 'Orbitron',sans-serif;letter-spacing:.06em;cursor:pointer}
+#gate .go{background:linear-gradient(90deg,#9dffc8,#2fe37a);color:#02140a}
+#gate .alt{background:transparent;color:#e6fff0;border:1px solid rgba(47,227,122,.35);margin-bottom:12px}
+#gate .or{text-align:center;color:#86b69a;font-size:12px;margin:2px 0 12px}
+#gate-msg{min-height:20px;color:#9dffc8;font-size:14px;margin-top:12px}
+#gate a{color:#2fe37a}
+</style>
+<script>
+// Minimal stand-in for the dashboard toolkit the PCA Command Center page was written for:
+// named datasets, derived calcs and draw functions bound to [data-draw] elements.
+(() => {
+  const D = {}, CALC = [], DRAW = {};
+  const st = (n) => D[n] || { status: 'loading', data: null };
+  const recompute = () => {
+    for (const c of CALC) {
+      const ins = c.inputs.map(st);
+      if (ins.some((x) => x.status === 'error')) D[c.name] = { status: 'error', data: null };
+      else if (ins.some((x) => x.status !== 'ok')) D[c.name] = { status: 'loading', data: null };
+      else {
+        try {
+          let out = c.fn(...ins.map((x) => x.data));
+          if (c.name === 'roster' && window.pcaLead) out = out.filter((r) => r.team === 'Team ' + window.pcaLead);
+          D[c.name] = { status: 'ok', data: out };
+        } catch (e) { console.error('calc', c.name, e); D[c.name] = { status: 'error', data: null }; }
+      }
+    }
+  };
+  const run = (n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
+    if (!DRAW[n]) return;
+    try { DRAW[n](el); } catch (e) { console.error('draw', n, e); }
+  });
+  const drawAll = () => Object.keys(DRAW).forEach(run);
+  window.dash = {
+    data: st,
+    calc: (name, spec) => { CALC.push({ name, inputs: spec.inputs || [], fn: spec.fn }); },
+    draw: (name, fn) => { if (fn) DRAW[name] = fn; run(name); },
+    loader: () => {},
+    setLink: (v) => { try { history.replaceState(null, '', '#' + v); } catch (e) {} },
+  };
+  window.pcaSet = (name, status, data) => { D[name] = { status, data }; recompute(); drawAll(); };
+  window.pcaRefresh = () => { recompute(); drawAll(); };
+})();
+
+</script>
+</head><body>
+<div id="gate">
+  <div class="card">
+    <h1>PCA COMMAND CENTER</h1>
+    <p>For Andrés and the PCA head coaches. Sign in with your PCA app account.</p>
+    <form id="gate-form">
+      <button type="button" class="alt" id="g-google">Continue with Google</button>
+      <div class="or">or with email</div>
+      <input id="g-email" type="email" autocomplete="email" placeholder="you@email.com" required>
+      <input id="g-pass" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="go">Sign in</button>
+    </form>
+    <button type="button" class="alt" id="gate-out" hidden>Sign out</button>
+    <div id="gate-msg" aria-live="polite"></div>
+    <p style="margin:16px 0 0;font-size:13px">Coaches: your daily log is in the <a href="/app/">PCA app</a>.</p>
+  </div>
+</div>
+<div id="app" hidden>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap');
+#dash-root{--dash-gutter:0}
+.pca{--k:#020604;--p:rgba(4,22,12,.78);--l:rgba(47,227,122,.28);--g:#2fe37a;--gl:#9dffc8;--gd:#0e6b34;--t:#e6fff0;--m:#86b69a;--r:#ff5a4e;--a:#f4d04a;--hud:'Orbitron',var(--font-anthropic-sans),sans-serif;--mono:'Share Tech Mono',ui-monospace,monospace;
+  position:relative;isolation:isolate;overflow:hidden;color:var(--t);font-family:var(--font-anthropic-sans);padding:clamp(16px,4vw,40px);min-height:100vh;
+  background:radial-gradient(ellipse 60% 45% at 82% 18%,rgba(47,227,122,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 8% 85%,rgba(47,227,122,.12),transparent 70%),
+  repeating-linear-gradient(0deg,rgba(47,227,122,.05) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(47,227,122,.05) 0 1px,transparent 1px 40px),var(--k)}
+.pca *{box-sizing:border-box;min-width:0}
+.pca>*{position:relative;z-index:1}
+.pca .pca-lab{position:absolute;top:0;left:0;z-index:0;pointer-events:none;width:100%;height:min(100%,1000px);opacity:.55}
+.pca::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+.pca-top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--g),transparent) 1;padding-bottom:16px;margin-bottom:8px}
+.pca-brand{color:var(--g);font-family:var(--mono);font-size:14px;display:flex;align-items:center;gap:8px}
+.pca-brand::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g),0 0 20px var(--g)}
+.pca h1{font-family:var(--hud);font-weight:900;font-size:clamp(28px,5vw,48px);line-height:1.05;margin:6px 0 0;color:var(--t);letter-spacing:.02em;text-shadow:0 0 18px rgba(47,227,122,.55)}
+.pca-lede{font-size:17px;color:var(--t);max-width:62ch;margin:18px 0 0;padding:14px 20px;border-radius:18px;border:1px solid rgba(47,227,122,.18);background:linear-gradient(90deg,rgba(47,227,122,.12),rgba(47,227,122,.02))}
+.pca-lede b{color:var(--gl);text-shadow:0 0 10px rgba(47,227,122,.6)}
+.pca-sample{font-size:13px;color:var(--m);margin:0;font-family:var(--mono)}
+.pca-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:22px 0}
+.pca-kpi,.pca-card,.pca-gauge{position:relative;background:linear-gradient(160deg,rgba(18,52,32,.62),rgba(3,16,9,.78) 55%);border:1px solid rgba(47,227,122,.22);border-radius:22px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(157,255,200,.14),inset 0 0 40px rgba(47,227,122,.06),0 18px 40px -20px rgba(0,0,0,.9),0 0 30px -12px rgba(47,227,122,.35)}
+.pca-kpi::before,.pca-card::before,.pca-gauge::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(157,255,200,.8),transparent);pointer-events:none}
+.pca-kpi{padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.pca-kpi span{font-size:13px;color:var(--m);font-family:var(--mono)}
+.pca-kpi strong{font-family:var(--hud);font-size:clamp(28px,4vw,38px);line-height:1;font-variant-numeric:tabular-nums;color:var(--gl);font-weight:700;text-shadow:0 0 14px rgba(47,227,122,.7)}
+.pca-kpi em{font-style:normal;font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.pca-kpi .up{color:var(--g)}.pca-kpi .down{color:var(--r)}
+.pca-kpi.hot{border-color:var(--g);background:radial-gradient(ellipse at 80% 0%,rgba(47,227,122,.25),transparent 60%),var(--p)}
+.pca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.pca-card{padding:20px 22px;margin-bottom:16px}
+.pca-card h2{font-family:var(--hud);font-weight:700;font-size:17px;letter-spacing:.03em;margin:0 0 4px;color:var(--t)}
+.pca-card p.sub{font-size:13px;color:var(--m);margin:0 0 14px}
+.pca-bars{display:flex;flex-direction:column;gap:9px;min-height:120px}
+.pca-row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.pca-row .n{color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pca-row .track{position:relative;height:12px;background:repeating-linear-gradient(90deg,rgba(47,227,122,.14) 0 2px,transparent 2px 10%),#06150c;border:1px solid rgba(47,227,122,.2);border-radius:99px;overflow:hidden}
+.pca-row .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gd),var(--g) 70%,var(--gl));box-shadow:0 0 12px var(--g);border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pca-row .tgt{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--a);box-shadow:0 0 8px var(--a)}
+.pca-row .v{font-variant-numeric:tabular-nums;color:var(--gl);font-family:var(--mono);min-width:4.5em;text-align:end}
+.pca-legend{font-size:13px;color:var(--m);margin-top:10px}
+.pca-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 0;vertical-align:-1px}
+.pca-tablewrap{overflow-x:auto}
+.pca table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.pca th{text-align:start;color:var(--g);font-family:var(--mono);font-weight:400;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--g);white-space:nowrap}
+.pca td{padding:10px;border-bottom:1px solid rgba(47,227,122,.14);color:var(--t);white-space:nowrap}
+.pca tbody tr{transition:background .2s}.pca tbody tr:hover td{background:rgba(47,227,122,.07)}
+.pca th{border-bottom:1px solid rgba(47,227,122,.4)!important}
+.pca td.num,.pca th.num{text-align:end;font-family:var(--mono)}
+.pca td.rank{color:var(--g);font-family:var(--hud);font-weight:700;width:2.5em}
+.pca tr.gold td{color:var(--gl);text-shadow:0 0 8px rgba(47,227,122,.6)}
+.pca .lvl-Great{color:var(--g);font-weight:700}.pca .lvl-Good{color:var(--t)}.pca .lvl-Ok{color:var(--a)}.pca .lvl-Needs{color:var(--r)}
+.pca .chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-family:var(--mono);background:rgba(47,227,122,.12);border:1px solid rgba(47,227,122,.5);color:var(--g)}
+.pca .chip.bad{background:rgba(255,90,78,.1);border-color:rgba(255,90,78,.6);color:var(--r);box-shadow:0 0 10px rgba(255,90,78,.25)}
+.pca .chip.miss{background:rgba(244,208,74,.08);border-color:rgba(244,208,74,.5);color:var(--a)}
+.pca .err{color:var(--r);font-size:14px}
+.pca-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pca-tabs button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid rgba(47,227,122,.25);background:linear-gradient(180deg,rgba(18,52,32,.7),rgba(4,18,10,.8));transition:background .25s,box-shadow .25s,border-color .25s;color:var(--t);font-family:var(--mono);font-size:15px;cursor:pointer}
+.pca-views button{font-family:var(--hud);font-weight:700;font-size:14px;letter-spacing:.04em}
+.pca-tabs button:hover{border-color:var(--g)}
+.pca-tabs button[aria-pressed=true]{background:linear-gradient(180deg,var(--gl),var(--g));border-color:var(--g);color:#021108;box-shadow:0 0 16px rgba(47,227,122,.6)}
+.pca-tabs button:focus-visible{outline:2px solid var(--gl);outline-offset:2px}
+.pca-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--m)}
+.pca select,.pca input.pca-in{min-height:44px;border-radius:14px;border:1px solid rgba(47,227,122,.35);background:rgba(2,14,8,.85);color:var(--t);font-family:var(--mono);font-size:15px;padding:0 12px}
+.pca input.pca-in{width:6.5em;text-align:end;min-height:38px}
+.pca input.pca-in:focus,.pca select:focus{outline:2px solid var(--g);outline-offset:1px;box-shadow:0 0 14px rgba(47,227,122,.5)}
+.pca-profile h2.who{font-family:var(--hud);font-size:clamp(24px,4vw,34px);margin:12px 0 4px;color:var(--gl);text-shadow:0 0 16px rgba(47,227,122,.6)}
+.pca-wallbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
+.pca-wallbar .pca-tabs{margin:0}
+.pca-wall h3{font-family:var(--hud);font-size:14px;letter-spacing:.04em;color:var(--g);margin:22px 0 10px;display:flex;gap:8px;align-items:baseline}
+.pca-wall h3 i{font-style:normal;font-family:var(--mono);color:var(--m);font-size:12px}
+.pca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pca-badge{position:relative;border-radius:18px;padding:12px 8px 10px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(47,227,122,.16),transparent 70%),rgba(3,16,9,.7);border:1px solid rgba(47,227,122,.3);display:flex;flex-direction:column;align-items:center;gap:4px}
+.pca-badge svg{width:74px;height:74px;filter:drop-shadow(0 0 8px rgba(47,227,122,.55))}
+.pca-badge b{font-size:13px;line-height:1.2;color:var(--t)}
+.pca-badge span{font-size:11px;color:var(--m);line-height:1.3}
+.pca-badge em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--g);margin-top:auto}
+.pca-badge.off{background:rgba(3,10,6,.6);border-color:rgba(134,182,154,.14)}
+.pca-badge.off svg{filter:grayscale(1) brightness(.4)}
+.pca-badge.off b,.pca-badge.off em{color:var(--m)}
+.pca-save{font-family:var(--mono);font-size:13px;color:var(--g);margin:8px 0 0}
+.pca-save.bad{color:var(--r)}
+.pca-note{font-size:13px;color:var(--a);font-family:var(--mono);margin:0 0 12px}
+.pca details{margin-top:12px;color:var(--m);font-size:14px}
+.pca summary{cursor:pointer;color:var(--t);min-height:44px;display:flex;align-items:center;font-family:var(--mono)}
+.pca details li{margin:4px 0}
+.pca-inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:0 0 14px}
+.pca-gauge{padding:14px 12px 12px;text-align:center;min-height:190px}
+.pca-gauge h3{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--m);margin:0 0 4px}
+.pca-gauge svg{display:block;width:100%;height:auto;max-width:200px;margin:0 auto;overflow:visible}
+.pca-gauge .val{font-family:var(--hud);font-weight:700;font-size:22px;color:var(--gl);text-shadow:0 0 12px rgba(47,227,122,.7);display:block;margin-top:2px}
+.pca-gauge .cap{font-family:var(--mono);font-size:12px;color:var(--m)}
+.pca-tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-bottom:14px}
+.pca-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pca-cats button{min-height:40px;font-size:14px;padding:0 16px}
+.pca-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;margin:8px 0 18px;min-height:260px}
+.pca-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.pca-step .who{font-family:var(--hud);font-weight:700;font-size:15px;color:var(--t);overflow-wrap:anywhere}
+.pca-step .amt{font-family:var(--hud);font-weight:700;font-size:clamp(18px,3vw,26px);color:var(--gl);text-shadow:0 0 14px rgba(47,227,122,.8)}
+.pca-step .orb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--hud);font-weight:900;font-size:22px;color:#021108;background:radial-gradient(circle at 35% 30%,#fff,var(--gl) 30%,var(--g) 70%);box-shadow:0 0 24px var(--g)}
+.pca-step.p2 .orb{background:radial-gradient(circle at 35% 30%,#fff,#d6e6dc 30%,#8fb3a0 70%);box-shadow:0 0 18px #8fb3a0}
+.pca-step.p3 .orb{background:radial-gradient(circle at 35% 30%,#fff,#e9c98a 30%,#b07b3a 70%);box-shadow:0 0 18px #b07b3a}
+.pca-step .block{width:100%;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,rgba(47,227,122,.55),rgba(14,107,52,.25) 60%,rgba(3,16,9,.6));border:1px solid rgba(157,255,200,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 30px -6px rgba(47,227,122,.6);display:grid;place-items:center;font-family:var(--hud);font-weight:900;font-size:28px;color:rgba(2,17,8,.75)}
+.pca-step.p1 .block{height:150px}.pca-step.p2 .block{height:105px;opacity:.85}.pca-step.p3 .block{height:75px;opacity:.75}
+.pca-step .lvl{font-family:var(--mono);font-size:12px;color:var(--m)}
+@media (prefers-reduced-motion:no-preference){
+  .pca-step .block{animation:pcaGrow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+  .pca-step.p2 .block{animation-delay:.12s}.pca-step.p3 .block{animation-delay:.24s}
+  .pca .needle{transition:transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+  .pca .wave{animation:pcaWave 3s linear infinite}
+  .pca .core{animation:pcaPulse 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .pca .bub{animation:pcaRise 4s linear infinite}
+  .pca .bub:nth-of-type(2n){animation-duration:5.5s;animation-delay:-2s}
+  .pca .bub:nth-of-type(3n){animation-duration:3.2s;animation-delay:-1s}
+  .pca .spin{animation:pcaSpin 18s linear infinite;transform-origin:center;transform-box:fill-box}
+  .pca .flow{animation:pcaFlow 1.4s linear infinite}
+  .pca .arc{animation:pcaArc .9s steps(2) infinite}
+  .pca .steam{animation:pcaSteam 7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  .pca .steam.s1{animation-delay:-2.3s}.pca .steam.s2{animation-delay:-4.6s}
+  .pca .arc:nth-of-type(2n){animation-duration:1.3s;animation-delay:-.4s}
+  .pca-brand::before{animation:pcaBlink 1.6s steps(2) infinite}
+}
+@keyframes pcaPulse{50%{opacity:.55;transform:scale(.94)}}
+@keyframes pcaRise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-70px);opacity:0}}
+@keyframes pcaSpin{to{transform:rotate(360deg)}}
+@keyframes pcaFlow{to{stroke-dashoffset:-24}}
+@keyframes pcaSteam{0%{opacity:0;transform:translateY(20px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.6)}}
+@keyframes pcaArc{0%{opacity:.9}50%{opacity:.1}}
+@keyframes pcaGrow{from{transform:scaleY(.1);opacity:0}}
+@keyframes pcaWave{to{transform:translateX(-40px)}}
+@keyframes pcaBlink{50%{opacity:.25}}
+
+/* Clean, professional pass */
+.pca{background:radial-gradient(ellipse 55% 40% at 85% 10%,rgba(47,227,122,.10),transparent 70%),var(--k)}
+.pca::after{display:none}
+.pca .pca-lab{opacity:.24}
+.pca *{text-shadow:none!important}
+.pca h1{font-family:var(--font-anthropic-sans);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+.pca-brand{font-family:var(--font-anthropic-sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pca-brand::before{box-shadow:none;width:7px;height:7px}
+.pca-card h2,.pca-profile h2.who{font-family:var(--font-anthropic-sans);font-weight:600;letter-spacing:0}
+.pca-card h2{font-size:17px}
+.pca-kpi,.pca-card,.pca-gauge{background:rgba(9,22,15,.88);border:1px solid rgba(47,227,122,.14);border-radius:14px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pca-kpi::before,.pca-card::before,.pca-gauge::before{display:none}
+.pca-kpi.hot{background:rgba(12,34,22,.9);border-color:rgba(47,227,122,.35)}
+.pca-kpi span,.pca-gauge h3,.pca th,.pca-sample{font-family:var(--font-anthropic-sans);letter-spacing:.01em}
+.pca-kpi strong{color:var(--t);font-weight:600}
+.pca-gauge .val,.pca-step .amt{color:var(--t)}
+.pca-lede{background:transparent;border:0;border-left:2px solid var(--g);border-radius:0;padding:4px 0 4px 16px}
+.pca-tabs button{background:transparent;border-color:rgba(47,227,122,.2);font-family:var(--font-anthropic-sans);font-size:14px;min-height:40px}
+.pca-views button{font-family:var(--font-anthropic-sans);font-weight:600;letter-spacing:0}
+.pca-tabs button[aria-pressed="true"]{background:var(--g);color:#03120a;border-color:var(--g);box-shadow:none}
+.pca-row .fill{box-shadow:none;background:var(--g)}
+.pca-row .tgt{box-shadow:none}
+.pca .chip,.pca .chip.bad{box-shadow:none}
+.pca tr.gold td{color:var(--t);font-weight:600}
+.pca-badge{background:rgba(9,22,15,.88);border-color:rgba(47,227,122,.16);border-radius:12px}
+.pca-badge svg{filter:none}
+.pca-top{border-image:none;border-bottom:1px solid rgba(47,227,122,.15)}
+.pca-kpi strong span,.pca-kpi em span{font:inherit;color:inherit;letter-spacing:inherit}
+.pca-kpi strong{font-size:clamp(30px,4vw,40px)}
+.pca-feat-h{font-size:13px;font-weight:600;color:var(--m);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.pca-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.pca-feat-b{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(47,227,122,.2);background:rgba(12,34,22,.6)}
+.pca-feat-b.first{border-color:rgba(47,227,122,.55)}
+.pca-feat-b svg{width:84px;height:84px;flex:none}
+.pca-feat-b div{display:flex;flex-direction:column;gap:3px}
+.pca-feat-b b{font-size:15px;color:var(--t)}
+.pca-feat-b span{font-size:13px;color:var(--m);line-height:1.35}
+.pca-feat-b em{font-style:normal;font-size:12px;color:var(--g)}
+.pca button.pca-coach{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:1px dotted rgba(47,227,122,.55)}
+.pca button.pca-coach:hover{color:var(--g)}
+.pca button.pca-coach:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:3px}
+.pca-alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pca-alert{border:1px solid rgba(47,227,122,.16);border-left:4px solid var(--m);border-radius:12px;padding:12px 14px;background:rgba(6,16,10,.7)}
+.pca-alert.lv3{border-left-color:var(--r);background:rgba(40,10,8,.45)}
+.pca-alert.lv2{border-left-color:var(--a)}
+.pca-alert .hd{display:flex;align-items:baseline;gap:10px}
+.pca-alert .rk{font-family:var(--hud);font-size:13px;color:var(--m)}
+.pca-alert .hd b{font-size:16px;flex:1}
+.pca-alert .sc{font-family:var(--hud);font-size:20px;color:var(--t)}
+.pca-alert .scl{font-size:11px;color:var(--m)}
+.pca-alert ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.pca-alert li{font-size:13px;padding-left:16px;position:relative;color:var(--t)}
+.pca-alert li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--m)}
+.pca-alert li.urgent::before{background:var(--r)}
+.pca-alert li.check::before{background:var(--a)}
+.pca-alert .bn{margin:8px 0 0;font-size:12px;color:var(--m)}
+.pca .pca-title{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--g);border-radius:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);vertical-align:middle}
+.pca .pca-catsep{align-self:center;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#7fa08a)}
+</style>
+
+<div class="pca">
+  <svg class="pca-lab" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="none" stroke="#2fe37a" stroke-width="1.5">
+    <defs>
+      <radialGradient id="pcaSteam"><stop offset="0" stop-color="#b8ffd6" stop-opacity=".35"/><stop offset="1" stop-color="#b8ffd6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pcaCore"><stop offset="0" stop-color="#d9ffe9"/><stop offset=".35" stop-color="#2fe37a" stop-opacity=".9"/><stop offset="1" stop-color="#2fe37a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pcaLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fe37a" stop-opacity=".55"/><stop offset="1" stop-color="#0e6b34" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <g class="pca-towers" opacity=".9">
+      <g><ellipse class="steam s0" cx="140" cy="580" rx="75" ry="26" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s1" cx="150" cy="574" rx="89" ry="32" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s2" cx="160" cy="568" rx="103" ry="38" fill="url(#pcaSteam)" stroke="none"/><path d="M40 900C97 765 101 690 82 600H218C199 690 203 765 260 900Z" fill="#04110a" stroke-width="1.6"/><path d="M54 857H246" stroke-opacity=".25"/><path d="M60 814H240" stroke-opacity=".25"/><path d="M65 771H235" stroke-opacity=".25"/><path d="M71 729H229" stroke-opacity=".25"/><path d="M76 686H224" stroke-opacity=".25"/><path d="M40 900l-8 -18" stroke-opacity=".4"/><path d="M68 900l8 -18" stroke-opacity=".4"/><path d="M95 900l-8 -18" stroke-opacity=".4"/><path d="M122 900l8 -18" stroke-opacity=".4"/><path d="M150 900l-8 -18" stroke-opacity=".4"/><path d="M178 900l8 -18" stroke-opacity=".4"/><path d="M205 900l-8 -18" stroke-opacity=".4"/><path d="M232 900l8 -18" stroke-opacity=".4"/><path d="M260 900l-8 -18" stroke-opacity=".4"/></g>
+      <g><ellipse class="steam s0" cx="370" cy="650" rx="58" ry="26" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s1" cx="380" cy="644" rx="72" ry="32" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s2" cx="390" cy="638" rx="86" ry="38" fill="url(#pcaSteam)" stroke="none"/><path d="M295 900C339 796 342 739 327 670H433C418 739 421 796 465 900Z" fill="#04110a" stroke-width="1.6"/><path d="M306 867H454" stroke-opacity=".25"/><path d="M310 834H450" stroke-opacity=".25"/><path d="M315 801H445" stroke-opacity=".25"/><path d="M319 769H441" stroke-opacity=".25"/><path d="M323 736H437" stroke-opacity=".25"/><path d="M295 900l-8 -18" stroke-opacity=".4"/><path d="M316 900l8 -18" stroke-opacity=".4"/><path d="M338 900l-8 -18" stroke-opacity=".4"/><path d="M359 900l8 -18" stroke-opacity=".4"/><path d="M380 900l-8 -18" stroke-opacity=".4"/><path d="M401 900l8 -18" stroke-opacity=".4"/><path d="M422 900l-8 -18" stroke-opacity=".4"/><path d="M444 900l8 -18" stroke-opacity=".4"/><path d="M465 900l-8 -18" stroke-opacity=".4"/></g>
+      <g><ellipse class="steam s0" cx="610" cy="700" rx="48" ry="26" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s1" cx="620" cy="694" rx="62" ry="32" fill="url(#pcaSteam)" stroke="none"/><ellipse class="steam s2" cx="630" cy="688" rx="76" ry="38" fill="url(#pcaSteam)" stroke="none"/><path d="M550 900C586 819 589 774 577 720H663C651 774 654 819 690 900Z" fill="#04110a" stroke-width="1.6"/><path d="M559 874H681" stroke-opacity=".25"/><path d="M563 849H677" stroke-opacity=".25"/><path d="M566 823H674" stroke-opacity=".25"/><path d="M570 797H670" stroke-opacity=".25"/><path d="M573 771H667" stroke-opacity=".25"/><path d="M550 900l-8 -18" stroke-opacity=".4"/><path d="M568 900l8 -18" stroke-opacity=".4"/><path d="M585 900l-8 -18" stroke-opacity=".4"/><path d="M602 900l8 -18" stroke-opacity=".4"/><path d="M620 900l-8 -18" stroke-opacity=".4"/><path d="M638 900l8 -18" stroke-opacity=".4"/><path d="M655 900l-8 -18" stroke-opacity=".4"/><path d="M672 900l8 -18" stroke-opacity=".4"/><path d="M690 900l-8 -18" stroke-opacity=".4"/></g>
+      <path d="M0 900H1200" stroke-opacity=".4"/>
+    </g>
+    <g id="pcaReactor" transform="translate(940 250)">
+      <circle r="200" fill="url(#pcaCore)" stroke="none" opacity=".35"/>
+      <circle r="62" fill="url(#pcaCore)" stroke="none" class="core"/>
+      <circle r="38" fill="#e9fff2" stroke="none" opacity=".85" class="core"/>
+      <g class="spin"><path d="M-80 0a80 80 0 0 1 80-80M80 0a80 80 0 0 1-80 80" stroke-width="2.5" stroke-opacity=".8"/><path d="M0-96a96 96 0 0 1 96 96M0 96a96 96 0 0 1-96-96" stroke-dasharray="3 7" stroke-opacity=".6"/></g>
+      <circle r="112" stroke-width="2.5"/>
+      <ellipse rx="112" ry="38" stroke-opacity=".55"/><ellipse rx="38" ry="112" stroke-opacity=".55"/><ellipse rx="80" ry="112" stroke-opacity=".35"/><ellipse rx="112" ry="78" stroke-opacity=".35"/>
+      <circle r="122" stroke-opacity=".4" stroke-dasharray="1 9" stroke-width="4"/>
+      <g stroke-opacity=".55"><path d="M141.7 9.9A142 142 0 0 1 105.5 95.0L117.4 105.7A158 158 0 0 0 157.6 11.0Z"/><path d="M93.2 107.2A142 142 0 0 1 7.4 141.8L8.3 157.8A158 158 0 0 0 103.7 119.2Z"/><path d="M-9.9 141.7A142 142 0 0 1 -95.0 105.5L-105.7 117.4A158 158 0 0 0 -11.0 157.6Z"/><path d="M-107.2 93.2A142 142 0 0 1 -141.8 7.4L-157.8 8.3A158 158 0 0 0 -119.2 103.7Z"/><path d="M-141.7 -9.9A142 142 0 0 1 -105.5 -95.0L-117.4 -105.7A158 158 0 0 0 -157.6 -11.0Z"/><path d="M-93.2 -107.2A142 142 0 0 1 -7.4 -141.8L-8.3 -157.8A158 158 0 0 0 -103.7 -119.2Z"/><path d="M9.9 -141.7A142 142 0 0 1 95.0 -105.5L105.7 -117.4A158 158 0 0 0 11.0 -157.6Z"/><path d="M107.2 -93.2A142 142 0 0 1 141.8 -7.4L157.8 -8.3A158 158 0 0 0 119.2 -103.7Z"/></g>
+      <g fill="#2fe37a" stroke="none" opacity=".7"><circle cx="150.0" cy="0.0" r="3.2"/><circle cx="144.9" cy="38.8" r="3.2"/><circle cx="129.9" cy="75.0" r="3.2"/><circle cx="106.1" cy="106.1" r="3.2"/><circle cx="75.0" cy="129.9" r="3.2"/><circle cx="38.8" cy="144.9" r="3.2"/><circle cx="0.0" cy="150.0" r="3.2"/><circle cx="-38.8" cy="144.9" r="3.2"/><circle cx="-75.0" cy="129.9" r="3.2"/><circle cx="-106.1" cy="106.1" r="3.2"/><circle cx="-129.9" cy="75.0" r="3.2"/><circle cx="-144.9" cy="38.8" r="3.2"/><circle cx="-150.0" cy="0.0" r="3.2"/><circle cx="-144.9" cy="-38.8" r="3.2"/><circle cx="-129.9" cy="-75.0" r="3.2"/><circle cx="-106.1" cy="-106.1" r="3.2"/><circle cx="-75.0" cy="-129.9" r="3.2"/><circle cx="-38.8" cy="-144.9" r="3.2"/><circle cx="-0.0" cy="-150.0" r="3.2"/><circle cx="38.8" cy="-144.9" r="3.2"/><circle cx="75.0" cy="-129.9" r="3.2"/><circle cx="106.1" cy="-106.1" r="3.2"/><circle cx="129.9" cy="-75.0" r="3.2"/><circle cx="144.9" cy="-38.8" r="3.2"/></g>
+      <g stroke-opacity=".5" stroke-width="1"><path d="M124.0 0.0L132.0 0.0"/><path d="M123.3 13.0L127.3 13.4"/><path d="M121.3 25.8L125.2 26.6"/><path d="M117.9 38.3L121.7 39.6"/><path d="M113.3 50.4L116.9 52.1"/><path d="M107.4 62.0L114.3 66.0"/><path d="M100.3 72.9L103.6 75.2"/><path d="M92.1 83.0L95.1 85.6"/><path d="M83.0 92.1L85.6 95.1"/><path d="M72.9 100.3L75.2 103.6"/><path d="M62.0 107.4L66.0 114.3"/><path d="M50.4 113.3L52.1 116.9"/><path d="M38.3 117.9L39.6 121.7"/><path d="M25.8 121.3L26.6 125.2"/><path d="M13.0 123.3L13.4 127.3"/><path d="M0.0 124.0L0.0 132.0"/><path d="M-13.0 123.3L-13.4 127.3"/><path d="M-25.8 121.3L-26.6 125.2"/><path d="M-38.3 117.9L-39.6 121.7"/><path d="M-50.4 113.3L-52.1 116.9"/><path d="M-62.0 107.4L-66.0 114.3"/><path d="M-72.9 100.3L-75.2 103.6"/><path d="M-83.0 92.1L-85.6 95.1"/><path d="M-92.1 83.0L-95.1 85.6"/><path d="M-100.3 72.9L-103.6 75.2"/><path d="M-107.4 62.0L-114.3 66.0"/><path d="M-113.3 50.4L-116.9 52.1"/><path d="M-117.9 38.3L-121.7 39.6"/><path d="M-121.3 25.8L-125.2 26.6"/><path d="M-123.3 13.0L-127.3 13.4"/><path d="M-124.0 0.0L-132.0 0.0"/><path d="M-123.3 -13.0L-127.3 -13.4"/><path d="M-121.3 -25.8L-125.2 -26.6"/><path d="M-117.9 -38.3L-121.7 -39.6"/><path d="M-113.3 -50.4L-116.9 -52.1"/><path d="M-107.4 -62.0L-114.3 -66.0"/><path d="M-100.3 -72.9L-103.6 -75.2"/><path d="M-92.1 -83.0L-95.1 -85.6"/><path d="M-83.0 -92.1L-85.6 -95.1"/><path d="M-72.9 -100.3L-75.2 -103.6"/><path d="M-62.0 -107.4L-66.0 -114.3"/><path d="M-50.4 -113.3L-52.1 -116.9"/><path d="M-38.3 -117.9L-39.6 -121.7"/><path d="M-25.8 -121.3L-26.6 -125.2"/><path d="M-13.0 -123.3L-13.4 -127.3"/><path d="M-0.0 -124.0L-0.0 -132.0"/><path d="M13.0 -123.3L13.4 -127.3"/><path d="M25.8 -121.3L26.6 -125.2"/><path d="M38.3 -117.9L39.6 -121.7"/><path d="M50.4 -113.3L52.1 -116.9"/><path d="M62.0 -107.4L66.0 -114.3"/><path d="M72.9 -100.3L75.2 -103.6"/><path d="M83.0 -92.1L85.6 -95.1"/><path d="M92.1 -83.0L95.1 -85.6"/><path d="M100.3 -72.9L103.6 -75.2"/><path d="M107.4 -62.0L114.3 -66.0"/><path d="M113.3 -50.4L116.9 -52.1"/><path d="M117.9 -38.3L121.7 -39.6"/><path d="M121.3 -25.8L125.2 -26.6"/><path d="M123.3 -13.0L127.3 -13.4"/></g>
+      <g transform="rotate(-18)" stroke-opacity=".6"><ellipse rx="185" ry="30" stroke-width="6" stroke-opacity=".18"/><ellipse rx="185" ry="30"/><ellipse rx="185" ry="30" class="flow" stroke-dasharray="10 14" stroke-width="2"/></g>
+      <g transform="rotate(62)" stroke-opacity=".35"><ellipse rx="175" ry="24"/></g>
+      <g stroke-opacity=".7"><circle r="20" cx="0" cy="-168"/><circle r="8" cx="0" cy="-168"/><path d="M0 -188V-240M-12 -240H12M-60 -230H60" /><rect x="-36" y="-262" width="72" height="22" rx="4"/><path d="M-28 -251h10M-12 -251h10M4 -251h10M20 -251h4"/></g>
+      <g stroke-opacity=".55"><path d="M-70 175V158H70V175"/><rect x="-46" y="190" width="92" height="44" rx="4"/><circle cx="-26" cy="212" r="9"/><circle cx="0" cy="212" r="9"/><circle cx="26" cy="212" r="9"/></g>
+      <g>
+        <path d="M270.3 -189.3L220.0 -67.2L147.4 -103.2" stroke-width="10" stroke-opacity=".35" stroke-linecap="round"/>
+        <path d="M270.3 -189.3L220.0 -67.2L147.4 -103.2" stroke-width="2"/>
+        <circle cx="270.3" cy="-189.3" r="16"/><circle cx="220.0" cy="-67.2" r="11"/><circle cx="220.0" cy="-67.2" r="4" fill="#2fe37a"/>
+        <path d="M128.8 -70.6L110.4 -96.8 M134.5 -74.7L116.2 -100.9 M140.2 -78.7L121.9 -104.9 M146.0 -82.7L127.6 -108.9 M151.7 -86.7L133.4 -112.9" stroke-width="3" stroke-opacity=".8"/>
+        <path d="M120.7 -57.7Q114.7 -55.9 100.3 -55.6M95.5 -93.7Q91.7 -88.7 86.5 -75.2" stroke-width="3"/>
+        <path class="arc" d="M96.7 -67.7 L88.2 -57.1 L73.2 -55.9 L67.0 -42.2 L51.9 -41.1 L43.5 -30.5" stroke="#c8ffe0" stroke-width="1.6"/>
+      </g>
+      <g>
+        <path d="M-270.3 -189.3L-138.4 -183.7L-147.4 -103.2" stroke-width="10" stroke-opacity=".35" stroke-linecap="round"/>
+        <path d="M-270.3 -189.3L-138.4 -183.7L-147.4 -103.2" stroke-width="2"/>
+        <circle cx="-270.3" cy="-189.3" r="16"/><circle cx="-138.4" cy="-183.7" r="11"/><circle cx="-138.4" cy="-183.7" r="4" fill="#2fe37a"/>
+        <path d="M-110.4 -96.8L-128.8 -70.6 M-116.2 -100.9L-134.5 -74.7 M-121.9 -104.9L-140.2 -78.7 M-127.6 -108.9L-146.0 -82.7 M-133.4 -112.9L-151.7 -86.7" stroke-width="3" stroke-opacity=".8"/>
+        <path d="M-95.5 -93.7Q-91.7 -88.7 -86.5 -75.2M-120.7 -57.7Q-114.7 -55.9 -100.3 -55.6" stroke-width="3"/>
+        <path class="arc" d="M-96.7 -67.7 L-83.8 -63.4 L-77.6 -49.6 L-62.6 -48.5 L-56.3 -34.7 L-43.5 -30.5" stroke="#c8ffe0" stroke-width="1.6"/>
+      </g>
+      <g>
+        <path d="M270.3 189.3L220.0 67.2L147.4 103.2" stroke-width="10" stroke-opacity=".35" stroke-linecap="round"/>
+        <path d="M270.3 189.3L220.0 67.2L147.4 103.2" stroke-width="2"/>
+        <circle cx="270.3" cy="189.3" r="16"/><circle cx="220.0" cy="67.2" r="11"/><circle cx="220.0" cy="67.2" r="4" fill="#2fe37a"/>
+        <path d="M110.4 96.8L128.8 70.6 M116.2 100.9L134.5 74.7 M121.9 104.9L140.2 78.7 M127.6 108.9L146.0 82.7 M133.4 112.9L151.7 86.7" stroke-width="3" stroke-opacity=".8"/>
+        <path d="M95.5 93.7Q91.7 88.7 86.5 75.2M120.7 57.7Q114.7 55.9 100.3 55.6" stroke-width="3"/>
+        <path class="arc" d="M96.7 67.7 L83.8 63.4 L77.6 49.6 L62.6 48.5 L56.3 34.7 L43.5 30.5" stroke="#c8ffe0" stroke-width="1.6"/>
+      </g>
+      <g>
+        <path d="M-270.3 189.3L-138.4 183.7L-147.4 103.2" stroke-width="10" stroke-opacity=".35" stroke-linecap="round"/>
+        <path d="M-270.3 189.3L-138.4 183.7L-147.4 103.2" stroke-width="2"/>
+        <circle cx="-270.3" cy="189.3" r="16"/><circle cx="-138.4" cy="183.7" r="11"/><circle cx="-138.4" cy="183.7" r="4" fill="#2fe37a"/>
+        <path d="M-128.8 70.6L-110.4 96.8 M-134.5 74.7L-116.2 100.9 M-140.2 78.7L-121.9 104.9 M-146.0 82.7L-127.6 108.9 M-151.7 86.7L-133.4 112.9" stroke-width="3" stroke-opacity=".8"/>
+        <path d="M-120.7 57.7Q-114.7 55.9 -100.3 55.6M-95.5 93.7Q-91.7 88.7 -86.5 75.2" stroke-width="3"/>
+        <path class="arc" d="M-96.7 67.7 L-88.2 57.1 L-73.2 55.9 L-67.0 42.2 L-51.9 41.1 L-43.5 30.5" stroke="#c8ffe0" stroke-width="1.6"/>
+      </g>
+      <path d="M-150 270L-110 175H110L150 270Z" stroke-width="2"/>
+      <path d="M-200 270H200M-180 290H180M-90 200H90M-70 225H70M-50 250H50" stroke-opacity=".55"/>
+      <path d="M-110 175V130M110 175V130M-60 175V140M60 175V140" stroke-opacity=".6"/>
+      <g stroke-opacity=".45" stroke-width="2.5"><path class="flow" d="M-270 190C-330 260 -420 230 -520 300" stroke-dasharray="6 6"/><path class="flow" d="M270 190C330 260 360 320 330 420" stroke-dasharray="6 6"/><path d="M-330 -190C-400 -250 -480 -240 -560 -300"/></g>
+      <g stroke-opacity=".7"><rect x="-300" y="210" width="44" height="80" rx="10"/><rect x="256" y="210" width="44" height="80" rx="10"/><path d="M-292 230h28M-292 245h28M-292 260h28M264 230h28M264 245h28M264 260h28"/></g>
+    </g>
+</svg>
+  <header class="pca-top" id="top">
+    <div>
+      <div class="pca-brand">PCA Command Center · systems online</div>
+      <h1 id="title">Coach roster</h1>
+    </div>
+    <p class="pca-sample"><span id="who"></span> · <a href="#" id="signout" style="color:var(--g)">Sign out</a></p>
+  </header>
+
+  <nav class="pca-tabs pca-views" id="views" aria-label="View">
+    <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+    <button type="button" data-view="leaderboard" aria-pressed="false">Leaderboard</button>
+    <button type="button" data-view="coaches" aria-pressed="false">Coach profiles</button>
+    <button type="button" data-view="learn" aria-pressed="false">Course &amp; live</button>
+    <button type="button" data-view="targets" aria-pressed="false">Targets</button>
+  </nav>
+  <nav class="pca-tabs" id="teams" aria-label="Team">
+    <button type="button" data-team="All PCA" aria-pressed="true">All PCA</button>
+    <button type="button" data-team="Team Andres" aria-pressed="false">Team Andres</button>
+    <button type="button" data-team="Team Caden" aria-pressed="false">Team Caden</button>
+    <button type="button" data-team="Team Kyle" aria-pressed="false">Team Kyle</button>
+  </nav>
+
+  <p class="pca-lede" id="takeaway"><span data-draw="lede" class="dash-skeleton">—</span></p>
+
+  <section id="overview">
+  <section class="pca-card" id="roster-card" data-embeddable>
+    <h2 id="roster-title">Who needs you this week</h2>
+    <p class="sub">Flagged when a coach lost more athletes than they signed, scored 6 or less on recommend, rated confidence 5 or less, or hasn't sent a review.</p>
+    <div class="pca-tablewrap">
+      <table data-source="roster" data-row-key="coach" id="roster">
+        <thead><tr>
+          <th data-field="coach">Coach</th>
+          <th data-field="status">Status</th>
+          <th data-field="active" class="num">Athletes</th>
+          <th data-field="change" class="num">vs last month</th>
+          <th data-field="revenue" class="num">Revenue</th>
+          <th data-field="nps" class="num">Recommend</th>
+          <th data-field="confidence" class="num">Confidence</th>
+          <th data-field="bottleneck">Bottleneck</th>
+          <th data-field="team">Team</th>
+          <th data-field="tenure">In Accelerator</th>
+        </tr></thead>
+        <tbody data-draw="roster" class="dash-skeleton"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section class="pca-kpis" id="kpis">
+    <div class="pca-kpi hot" id="kpi-athletes" data-embeddable>
+      <span>Athletes coached, latest month</span>
+      <strong data-draw="k-active" class="dash-skeleton">—</strong>
+      <em data-draw="k-net">—</em>
+    </div>
+    <div class="pca-kpi" id="kpi-revenue" data-embeddable>
+      <span>Coach revenue, latest month</span>
+      <strong data-draw="k-rev" class="dash-skeleton">—</strong>
+      <em data-draw="k-revchg">—</em>
+    </div>
+    <div class="pca-kpi" id="kpi-nps" data-embeddable>
+      <span>Average recommend score (0 to 10)</span>
+      <strong data-draw="k-nps" class="dash-skeleton">—</strong>
+      <em>10 means they'd recommend it to any coach</em>
+    </div>
+    <div class="pca-kpi" id="kpi-reviews" data-embeddable>
+      <span>Monthly reviews in</span>
+      <strong data-draw="k-in" class="dash-skeleton">—</strong>
+      <em data-draw="k-att">—</em>
+    </div>
+  </section>
+
+  <section class="pca-inst" id="instruments" data-embeddable aria-label="Instrument bank">
+    <div class="pca-gauge"><h3>Recommend score</h3><div data-draw="g-nps" data-source="gauges" class="dash-skeleton">—</div><span class="cap">0 to 10, team average</span></div>
+    <div class="pca-gauge"><h3>Confidence for next month</h3><div data-draw="g-conf" data-source="gauges" class="dash-skeleton">—</div><span class="cap">1 to 10, team average</span></div>
+    <div class="pca-gauge"><h3>Athlete retention</h3><div data-draw="g-ret" data-source="gauges" class="dash-skeleton">—</div><span class="cap">Kept this month</span></div>
+    <div class="pca-gauge"><h3>Reviews in</h3><div data-draw="g-done" data-source="gauges" class="dash-skeleton">—</div><span class="cap">Share of coaches</span></div>
+    <div class="pca-gauge"><h3>Athletes vs goal</h3><div data-draw="g-tank" data-source="gauges" class="dash-skeleton">—</div><span class="cap">Active now vs next month's goal</span></div>
+    <div class="pca-gauge"><h3>PCA Score reactor</h3><div data-draw="g-score" data-source="gauges" class="dash-skeleton">—</div><span class="cap">Team average, 100 = Good</span></div>
+  </section>
+
+
+  <div class="pca-grid">
+    <section class="pca-card" id="athletes-card" data-embeddable>
+      <h2>Athletes now vs next month's goal</h2>
+      <p class="sub">Green bar is active athletes; yellow tick is the coach's goal for next month.</p>
+      <div class="pca-bars" data-draw="athletes" data-source="roster"></div>
+      <div class="pca-legend"><i style="background:var(--g)"></i>Active athletes <i style="background:var(--a);margin-left:12px"></i>Goal</div>
+    </section>
+    <section class="pca-card" id="revenue-card" data-embeddable>
+      <h2>Monthly coaching revenue by coach</h2>
+      <p class="sub">USD, as each coach reported it for the latest month.</p>
+      <div class="pca-bars" data-draw="revenue" data-source="roster"></div>
+    </section>
+    <section class="pca-card" id="bottleneck-card" data-embeddable>
+      <h2>What's holding coaches back</h2>
+      <p class="sub">Biggest bottleneck picked in the latest review, number of coaches.</p>
+      <div class="pca-bars" data-draw="bottlenecks" data-source="bottlenecks"></div>
+    </section>
+  </div>
+
+  </section>
+
+  <section id="leaderboard" hidden>
+    <nav class="pca-tabs pca-cats" id="cats" aria-label="Rank by">
+      <button type="button" data-cat="score" aria-pressed="true">PCA Score</button>
+      <button type="button" data-cat="revenue" aria-pressed="false">Revenue</button>
+      <button type="button" data-cat="newClients" aria-pressed="false">New clients</button>
+      <button type="button" data-cat="calls" aria-pressed="false">Calls booked</button>
+      <button type="button" data-cat="mrrAdded" aria-pressed="false">MRR added</button>
+      <button type="button" data-cat="churn" aria-pressed="false">Lowest churn</button>
+      <button type="button" data-cat="posts" aria-pressed="false">Posts</button>
+      <button type="button" data-cat="dms" aria-pressed="false">DMs</button>
+      <button type="button" data-cat="closeRate" aria-pressed="false">Close rate</button>
+      <button type="button" data-cat="athletes" aria-pressed="false">Athletes</button>
+      <span class="pca-catsep" aria-hidden="true">Client results:</span>
+      <button type="button" data-cat="client" aria-pressed="false">Client results</button>
+      <button type="button" data-cat="dotsGain" aria-pressed="false">DOTS increase</button>
+      <button type="button" data-cat="top5Dots" aria-pressed="false">Top 5 DOTS</button>
+      <button type="button" data-cat="retention" aria-pressed="false">Retention</button>
+      <button type="button" data-cat="teamPrs" aria-pressed="false">Team PRs</button>
+      <button type="button" data-cat="meets" aria-pressed="false">Meets handled</button>
+    </nav>
+    <section class="pca-card" id="podium-card" data-embeddable>
+      <h2>Podium</h2>
+      <p class="sub" data-draw="podium-sub">—</p>
+      <div class="pca-podium" data-draw="podium" data-source="scores"></div>
+    </section>
+    <section class="pca-tops" id="top-dials" data-draw="tops" data-source="scores" aria-label="Top coaches"></section>
+    <section class="pca-card" id="score-card" data-embeddable>
+      <h2>Full leaderboard</h2>
+      <p class="sub">Your PCA Score from the Command Center sheet: seven activity numbers, weighted. 100 means Good on everything; Great pushes past it. Levels: 100+ Great, 70+ Good, 40+ Ok.</p>
+      <div class="pca-tablewrap">
+        <table data-source="scores" data-row-key="coach" id="scores">
+          <thead><tr>
+            <th>#</th>
+            <th data-field="coach">Coach</th>
+            <th data-field="score" class="num">PCA Score</th>
+            <th data-field="level">Level</th>
+            <th data-field="posts" class="num">Posts 30d</th>
+            <th data-field="dms" class="num">DMs 30d</th>
+            <th data-field="calls" class="num">Calls booked 30d</th>
+            <th data-field="newClients" class="num">New clients</th>
+            <th data-field="closeRate" class="num">Close rate 90d</th>
+            <th data-field="mrrAdded" class="num">MRR added</th>
+            <th data-field="churn" class="num">Churn</th>
+          </tr></thead>
+          <tbody data-draw="scores" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:12px">Weights: new clients 25%, calls booked 15%, MRR added 15%, churn 15%, posts 10%, DMs 10%, close rate 10%. A blank counts as zero, as in the sheet. Posts, DMs, calls booked and close rate come from questions added to the monthly review on Dec 17, so earlier reviews score low on them.</p>
+    </section>
+    <section class="pca-card" id="client-card" data-embeddable>
+      <h2>Client results</h2>
+      <p class="sub">How each coach's athletes are doing. Each category ranks the coaches who reported it, and the Client results score averages those ranks (100 = best in every category). Retention is 1 minus monthly churn. DOTS, PRs and meets come from the Client Results questions on the monthly review.</p>
+      <div class="pca-tablewrap">
+        <table data-source="scores" data-row-key="coach" id="client-table">
+          <thead><tr>
+            <th>#</th>
+            <th data-field="coach">Coach</th>
+            <th data-field="client" class="num">Client results</th>
+            <th data-field="dotsGain" class="num">Avg DOTS increase</th>
+            <th data-field="top5Dots" class="num">Top 5 avg DOTS</th>
+            <th data-field="retention" class="num">Retention</th>
+            <th data-field="teamPrs" class="num">Team PRs</th>
+            <th data-field="meets" class="num">Meets handled</th>
+          </tr></thead>
+          <tbody data-draw="client-results" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pca-card" id="teams-card" data-embeddable>
+      <h2>Team standings</h2>
+      <p class="sub">Average PCA Score of each team's coaches who sent a review, with team revenue.</p>
+      <div class="pca-tablewrap">
+        <table data-source="teamScores" data-row-key="team" id="standings">
+          <thead><tr>
+            <th>#</th>
+            <th data-field="team">Team</th>
+            <th data-field="avgScore" class="num">Avg PCA Score</th>
+            <th data-field="revenue" class="num">Revenue</th>
+            <th data-field="coaches" class="num">Coaches scored</th>
+          </tr></thead>
+          <tbody data-draw="standings" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+
+  <section id="coaches" hidden>
+    <section class="pca-card pca-profile" id="profile-card" data-embeddable>
+      <label class="pca-pick">Coach profile
+        <select id="coach-pick" aria-label="Coach">
+        <option value="Caden">Caden</option>
+        <option value="Kyle">Kyle</option>
+        <option value="Owen Martin">Owen Martin</option>
+        <option value="Monica">Monica</option>
+        <option value="Luke Bermingham">Luke Bermingham</option>
+        <option value="Sean Collins">Sean Collins</option>
+        <option value="David Amstutz">David Amstutz</option>
+        <option value="Evan Bushman">Evan Bushman</option>
+        <option value="Jacob Schultz">Jacob Schultz</option>
+        <option value="Guy Foust">Guy Foust</option>
+        <option value="PJ LaBeach">PJ LaBeach</option>
+        <option value="Nathan Tepus">Nathan Tepus</option>
+        <option value="Ryan Anderson">Ryan Anderson</option>
+        <option value="Stephen Campbell">Stephen Campbell</option>
+        <option value="MJ Deniega">MJ Deniega</option>
+        <option value="Carter Todd">Carter Todd</option>
+        <option value="Zeb Zepponi">Zeb Zepponi</option>
+        <option value="Sabina Wu">Sabina Wu</option>
+        <option value="Alexander Zuong">Alexander Zuong</option>
+        <option value="Andres">Andres (head coach)</option>
+        </select>
+      </label>
+      <h2 class="who" data-draw="p-name">—</h2>
+      <p class="sub" data-draw="p-meta">—</p>
+      <h3 class="pca-feat-h">Top badges</h3>
+      <div class="pca-feat" data-draw="p-top" data-source="badges earned"></div>
+    </section>
+    <section class="pca-kpis" id="p-kpis">
+      <div class="pca-kpi" id="p-kpi-athletes"><span>Active athletes</span><strong data-draw="p-athletes">—</strong><em>Your target: <b data-draw="p-athletes-t">—</b></em></div>
+      <div class="pca-kpi" id="p-kpi-revenue"><span>Coaching revenue, latest month</span><strong data-draw="p-revenue">—</strong><em>Your target: <b data-draw="p-revenue-t">—</b></em></div>
+      <div class="pca-kpi" id="p-kpi-new"><span>New clients, latest month</span><strong data-draw="p-new">—</strong><em>Your target: <b data-draw="p-new-t">—</b></em></div>
+      <div class="pca-kpi" id="p-kpi-score"><span>PCA Score</span><strong data-draw="p-score">—</strong><em data-draw="p-level">—</em></div>
+      <div class="pca-kpi hot" id="p-kpi-badges"><span>Badges unlocked</span><strong data-draw="p-badges">—</strong><em><b data-draw="p-points">—</b> points</em></div>
+    </section>
+    <section class="pca-inst" id="p-instruments" aria-label="Coach instruments">
+      <div class="pca-gauge"><h3>Athletes vs your target</h3><div data-draw="pg-ath" data-source="profiles">—</div><span class="cap">Active now vs the target you set</span></div>
+      <div class="pca-gauge"><h3>Revenue vs your target</h3><div data-draw="pg-rev" data-source="profiles">—</div><span class="cap">Latest month</span></div>
+      <div class="pca-gauge"><h3>New clients vs your target</h3><div data-draw="pg-new" data-source="profiles">—</div><span class="cap">Latest month</span></div>
+      <div class="pca-gauge"><h3>Badge collection</h3><div data-draw="pg-badges" data-source="profiles">—</div><span class="cap">Of every coach badge</span></div>
+    </section>
+    <section class="pca-card" id="scorecard-card" data-embeddable>
+      <h2>Scorecard vs your targets</h2>
+      <p class="sub">Every KPI from their latest monthly review against the target you set on the Targets tab. Churn counts the other way: under target is good.</p>
+      <div class="pca-tablewrap">
+        <table id="scorecard">
+          <thead><tr><th>KPI</th><th class="num">Latest</th><th class="num">Target</th><th>Progress</th></tr></thead>
+          <tbody data-draw="p-scorecard"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pca-card" id="badge-card" data-embeddable>
+      <h2>Badge wall</h2>
+      <p class="pca-note">Only badges the monthly review data proves are unlocked: roster size, monthly revenue, posts and DMs sent, new athletes in a month, a month with no athletes lost, first sales call, and months finished in the Accelerator. DM Demon and The Anti Larp are awarded by Andres. Everything else stays locked until the coach app records it.</p>
+      <div class="pca-wallbar">
+        <nav class="pca-tabs" id="wall-filter" aria-label="Show">
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <button type="button" data-show="on" aria-pressed="false">Unlocked</button>
+          <button type="button" data-show="off" aria-pressed="false">Locked</button>
+        </nav>
+        <select id="wall-cat" aria-label="Badge category">
+          <option value="">Every category</option>
+          <option value="First week">First week</option>
+          <option value="Coaching track">Coaching track</option>
+          <option value="Business track">Business track</option>
+          <option value="Certification">Certification</option>
+          <option value="Coaching mastery">Coaching mastery</option>
+          <option value="Athlete care">Athlete care</option>
+          <option value="Daily work">Daily work</option>
+          <option value="Roster growth">Roster growth</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Business and leadership">Business and leadership</option>
+          <option value="Federation">Federation</option>
+          <option value="Map">Map</option>
+          <option value="Community">Community</option>
+          <option value="Collection">Collection</option>
+          <option value="Hall of fame">Hall of fame</option>
+          <option value="Just for fun">Just for fun</option>
+        </select>
+      </div>
+      <div class="pca-wall" data-draw="p-wall" data-source="badges earned"></div>
+    </section>
+  </section>
+
+  <section id="targets" hidden>
+    <section class="pca-card" id="coach-targets-card" data-embeddable>
+      <h2>Coach targets</h2>
+      <p class="sub">Set each coach's targets for every KPI. A blank box uses the "Every coach" row, which starts at the "good" levels from your PCA Command Center sheet. Changes save as soon as you leave a box, and only you and other editors can change them.</p>
+      <div class="pca-tablewrap">
+        <table data-source="coachGoals" data-row-key="coach" id="coach-targets">
+          <thead><tr>
+            <th data-field="coach">Coach</th>
+            <th data-field="athletesTarget" class="num">Active athletes</th>
+            <th data-field="revenueTarget" class="num">Monthly revenue ($)</th>
+            <th data-field="newClientsTarget" class="num">New clients a month</th>
+            <th data-field="postsTarget" class="num">Posts a month (content)</th>
+            <th data-field="dmsTarget" class="num">DMs sent a month</th>
+            <th data-field="callsTarget" class="num">Sales calls booked a month</th>
+            <th data-field="closeRateTarget" class="num">Close rate (%)</th>
+            <th data-field="churnTarget" class="num">Churn at most (%)</th>
+            <th data-field="npsTarget" class="num">Recommend score (0 to 10)</th>
+            <th data-field="confidenceTarget" class="num">Confidence (1 to 10)</th>
+          </tr></thead>
+          <tbody data-draw="coach-targets"></tbody>
+        </table>
+      </div>
+      <p class="pca-save" data-msg="ok" hidden>Saved. The dashboard is using the new targets.</p>
+      <p class="pca-save bad" data-msg="bad" hidden>That wasn't saved. Only editors of this dashboard can change targets.</p>
+    </section>
+    <section class="pca-card" id="score-targets-card" data-embeddable>
+      <h2>PCA Score targets</h2>
+      <p class="sub">What counts as good and great for each leaderboard category, and how much it weighs. Hitting "good" on everything scores 100. Weights should add up to 100%. These started as the numbers on the Setup tab of your PCA Command Center sheet.</p>
+      <div class="pca-tablewrap">
+        <table data-source="targets" data-row-key="metric" id="score-targets">
+          <thead><tr>
+            <th data-field="label">Category</th>
+            <th data-field="good" class="num">Good at</th>
+            <th data-field="great" class="num">Great at</th>
+            <th data-field="weight" class="num">Weight (%)</th>
+          </tr></thead>
+          <tbody data-draw="score-targets"></tbody>
+        </table>
+      </div>
+      <p class="sub">Churn counts the other way: good means at most that share of athletes left, great means at most this lower share. Close rate and churn are in percent.</p>
+      <p class="pca-save" data-msg="ok" hidden>Saved. The PCA Score is using the new targets.</p>
+      <p class="pca-save bad" data-msg="bad" hidden>That wasn't saved. Only editors of this dashboard can change targets.</p>
+    </section>
+  </section>
+
+  <section id="learn" hidden>
+    <section class="pca-card" id="course-card" data-embeddable>
+      <h2>Course XP and levels</h2>
+      <p class="sub">Course XP each coach has earned in the Learn tab of the PCA app: 10 a video, 5 a practical task, 30 a quiz passed (+20 for a perfect score), 50 a finished module, 25 a live session check-in. <span data-draw="course-sub" data-source="courseProgress" class="dash-skeleton">—</span></p>
+      <div class="pca-tablewrap">
+        <table data-source="courseProgress" data-row-key="coach" id="course-table">
+          <thead><tr>
+            <th data-field="rank" class="num">#</th>
+            <th data-field="coach">Coach</th>
+            <th data-field="level">Level</th>
+            <th data-field="xp" class="num">XP</th>
+            <th data-field="lessons_done" class="num">Videos</th>
+            <th data-field="tasks_done" class="num">Tasks</th>
+            <th data-field="quizzes_passed" class="num">Quizzes</th>
+            <th data-field="modules_done" class="num">Modules</th>
+            <th data-field="live_attended" class="num">Live</th>
+            <th data-field="last_active" class="num">Last active</th>
+          </tr></thead>
+          <tbody data-draw="course-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="pca-card" id="live-card" data-embeddable>
+      <h2>Live guest expert schedule</h2>
+      <p class="sub">Sessions you schedule in the app's Learn tab, held on Google Meet. Times are Pacific. Add a YouTube replay link after a session and it shows here and in the app.</p>
+      <div class="pca-tablewrap">
+        <table data-source="liveSessions" data-row-key="id" id="live-table">
+          <thead><tr>
+            <th data-field="starts_pt">When (PT)</th>
+            <th data-field="guest_name">Guest</th>
+            <th data-field="topic">Topic</th>
+            <th data-field="status">Status</th>
+            <th>Link</th>
+          </tr></thead>
+          <tbody data-draw="live-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <details id="about">
+    <summary>Where these numbers come from</summary>
+    <ul>
+      <li>The Course &amp; live tab reads live from the PCA app's database.</li>
+      <li>Every figure comes from the Jotform form "Powerlifting Coach Accelerator Monthly Review", one row per coach per month.</li>
+      <li>Team comes from the question "Which PCA coach are you under?". Coaches who haven't answered it count as Team Andres.</li>
+      <li>Revenue change compares only coaches who sent a review in both months.</li>
+      <li>Head coaches see only their own team's coaches. Andrés sees everyone.</li>
+      <li>Targets on the Targets tab are the ones you set. The PCA Score uses them.</li>
+      <li>All 1,003 badges come from the PCA coach achievements list. A badge counts as unlocked only when monthly review data proves it, or when Andres awards it.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+  const sum = (a) => a.reduce((s, x) => s + (x || 0), 0);
+
+  // Andres's coach roster, so anyone without a review still shows up
+  const ROSTER = ['Caden', 'Kyle', 'Owen Martin', 'Monica', 'Luke Bermingham', 'Sean Collins', 'David Amstutz', 'Evan Bushman', 'Jacob Schultz', 'Guy Foust', 'PJ LaBeach', 'Nathan Tepus', 'Ryan Anderson', 'Stephen Campbell', 'MJ Deniega', 'Carter Todd', 'Zeb Zepponi', 'Sabina Wu', 'Alexander Zuong'];
+
+  dash.calc('roster', {
+    title: 'Coach roster, latest month',
+    description: 'One row per coach: their latest monthly review, change in athletes since the month before, and an attention flag.',
+    inputs: ['reviews'],
+    fn: (reviews) => {
+      const months = [...new Set(reviews.map((r) => r.month))].sort();
+      const last = months[months.length - 1], prev = months[months.length - 2];
+      const seen = new Set(reviews.map((r) => String(r.coach).trim().toLowerCase()));
+      const coaches = [...new Set(reviews.map((r) => r.coach))].concat(ROSTER.filter((c) => !seen.has(c.toLowerCase())));
+      const out = coaches.map((c) => {
+        const L = reviews.find((r) => r.coach === c && r.month === last);
+        const P = reviews.find((r) => r.coach === c && r.month === prev);
+        const any = L || P;
+        const flags = [];
+        if (!L) flags.push('No review');
+        else {
+          if (num(L.left_athletes) > num(L.new_athletes)) flags.push('Losing athletes');
+          if (num(L.nps) !== null && num(L.nps) <= 6) flags.push('Low recommend');
+          if (num(L.confidence) !== null && num(L.confidence) <= 5) flags.push('Low confidence');
+        }
+        return {
+          coach: c,
+          status: flags.length ? flags.join(', ') : 'On track',
+          attention: flags.length > 0,
+          active: L ? num(L.active_athletes) : null,
+          change: L && P ? num(L.active_athletes) - num(P.active_athletes) : null,
+          revenue: L ? num(L.revenue_usd) : null,
+          revenuePrev: P ? num(P.revenue_usd) : null,
+          nps: L ? num(L.nps) : null,
+          confidence: L ? num(L.confidence) : null,
+          target: L ? num(L.target_athletes) : null,
+          newAthletes: L ? num(L.new_athletes) : null,
+          leftAthletes: L ? num(L.left_athletes) : null,
+          bottleneck: L ? L.bottleneck : null,
+          tenure: any ? any.tenure : null,
+          team: L && L.team ? 'Team ' + String(L.team).trim() : (P && P.team ? 'Team ' + String(P.team).trim() : 'Team Andres'),
+          month: L ? L.month_name : null,
+          posts: L ? num(L.posts_30d) : null,
+          dms: L ? num(L.dms_30d) : null,
+          calls: L ? num(L.calls_booked_30d) : null,
+          closeRate: L ? num(L.close_rate_90d) : null,
+          dotsGain: L ? num(L.dots_increase) : null,
+          top5Dots: L ? num(L.top5_dots) : null,
+          teamPrs: L ? num(L.team_prs) : null,
+          meets: L ? num(L.meets_handled) : null
+        };
+      });
+      return out.sort((a, b) => (b.attention - a.attention) || ((b.revenue || 0) - (a.revenue || 0)));
+    }
+  });
+
+  const TEAMS = ['All PCA', 'Team Andres', 'Team Caden', 'Team Kyle'];
+  window.pcaTeam = 'All PCA';
+  const inTeam = (r, t) => t === 'All PCA' || r.team === t;
+
+  dash.calc('totals', {
+    title: 'Headline totals by team',
+    description: 'Sums and averages over coaches who sent the latest monthly review, for all of PCA and for each team.',
+    inputs: ['roster'],
+    fn: (roster) => TEAMS.map((team) => {
+      const all = roster.filter((r) => team === 'All PCA' || r.team === team);
+      const inn = all.filter((r) => r.active !== null);
+      const both = inn.filter((r) => r.revenuePrev !== null);
+      const revNow = both.reduce((s, r) => s + r.revenue, 0), revPrev = both.reduce((s, r) => s + r.revenuePrev, 0);
+      return {
+        team,
+        month: inn.length ? inn[0].month : null,
+        active: inn.reduce((s, r) => s + r.active, 0),
+        net: inn.reduce((s, r) => s + r.newAthletes - r.leftAthletes, 0),
+        revenue: inn.reduce((s, r) => s + r.revenue, 0),
+        revChange: revPrev ? (revNow - revPrev) / revPrev : null,
+        nps: (() => { const v = inn.map((r) => r.nps).filter((x) => x !== null); return v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length * 10) / 10 : null; })(),
+        reviewsIn: inn.length,
+        coaches: all.length,
+        attention: all.filter((r) => r.attention).length
+      };
+    })
+  });
+
+  dash.calc('bottlenecks', {
+    title: 'Bottlenecks by team',
+    description: 'How many coaches picked each bottleneck in their latest review, for all of PCA and each team.',
+    inputs: ['roster'],
+    fn: (roster) => {
+      const out = [];
+      TEAMS.forEach((team) => {
+        const m = new Map();
+        roster.forEach((r) => { if (r.bottleneck && (team === 'All PCA' || r.team === team)) m.set(r.bottleneck, (m.get(r.bottleneck) || 0) + 1); });
+        m.forEach((coaches, bottleneck) => out.push({key: team + ': ' + bottleneck, team, bottleneck, coaches}));
+      });
+      return out;
+    }
+  });
+
+  const money = (v) => (v === null || v === undefined ? '—' : '$' + d3.format(',.0f')(v));
+  const ready = (el, id) => {
+    const d = dash.data(id);
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    return d.status === 'ok' ? d.data : null;
+  };
+  const tot = (el) => { const t = ready(el, 'totals'); return t && t.find((r) => r.team === window.pcaTeam); };
+  const FIELD = {'k-active': 'active', 'k-net': 'net', 'k-rev': 'revenue', 'k-revchg': 'revChange', 'k-nps': 'nps', 'k-in': 'reviewsIn', 'k-att': 'attention'};
+  const text = (name, f) => dash.draw(name, (el) => {
+    const t = tot(el);
+    if (!t) { el.textContent = '—'; return; }
+    const sp = document.createElement('span');
+    sp.dataset.source = 'totals'; sp.dataset.field = FIELD[name]; sp.dataset.where = 'team=' + t.team;
+    sp.textContent = f(t, sp);
+    el.replaceChildren(sp);
+  });
+
+  text('k-active', (t) => d3.format(',')(t.active));
+  text('k-net', (t, el) => { el.className = t.net >= 0 ? 'up' : 'down'; return (t.net >= 0 ? '+' : '') + t.net + ' net this month'; });
+  text('k-rev', (t) => (t.revenue >= 1e5 ? '$' + d3.format('.3s')(t.revenue).replace('k', 'K') : money(t.revenue)));
+  text('k-revchg', (t, el) => {
+    if (t.revChange === null) return 'No earlier month yet';
+    el.className = t.revChange >= 0 ? 'up' : 'down';
+    return (t.revChange >= 0 ? '+' : '') + d3.format('.1%')(t.revChange) + ' vs last month, same coaches';
+  });
+  text('k-nps', (t) => (t.nps === null ? '—' : d3.format('.1f')(t.nps)));
+  text('k-in', (t) => t.reviewsIn + ' of ' + t.coaches);
+  text('k-att', (t, el) => { el.className = t.attention ? 'down' : 'up'; return t.attention ? t.attention + ' coaches need attention' : 'Everyone on track'; });
+
+  // A coach's name anywhere on the page opens their profile
+  const coachBtn = (coach, text) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pca-coach'; b.dataset.coach = coach; b.textContent = text || coach; b.title = 'Open ' + coach + "'s profile"; return b; };
+  const linkify = (el, coach) => { el.replaceChildren(coachBtn(coach)); return el; };
+  dash.draw('lede', (el) => {
+    const t = tot(el), r = dash.data('roster');
+    if (!t || r.status !== 'ok') { el.textContent = '—'; return; }
+    if (!t.coaches) { el.textContent = 'No coaches on ' + window.pcaTeam + ' yet. They show up here once they pick a coach on the monthly review.'; return; }
+    const flagged = r.data.filter((x) => x.attention && inTeam(x, window.pcaTeam)).map((x) => x.coach);
+    const parts = [];
+    parts.push(document.createTextNode((t.month || 'This month') + (window.pcaTeam === 'All PCA' ? ': your coaches are' : ', ' + (window.pcaTeam === 'Unassigned' ? 'coaches not on a team yet' : window.pcaTeam) + ' is') + ' working with '));
+    const b = document.createElement('b'); b.textContent = d3.format(',')(t.active) + ' athletes'; parts.push(b);
+    parts.push(document.createTextNode(' and billing ' + money(t.revenue) + '. '));
+    if (flagged.length) {
+      parts.push(document.createTextNode('Check in with '));
+      flagged.forEach((c, i) => { if (i) parts.push(document.createTextNode(', ')); parts.push(coachBtn(c, c.split(' ')[0])); });
+      parts.push(document.createTextNode(' first.'));
+    } else parts.push(document.createTextNode('Nobody is flagged right now.'));
+    el.replaceChildren(...parts);
+  });
+
+  dash.draw('roster', (tb) => {
+    const rows = ready(tb, 'roster');
+    const st = dash.data('roster').status;
+    if (!rows) {
+      const tr = document.createElement('tr'), td = document.createElement('td');
+      td.colSpan = 10; td.textContent = st === 'error' ? 'The roster could not load.' : '—';
+      if (st === 'error') td.className = 'err';
+      tr.append(td); tb.replaceChildren(tr); return;
+    }
+    const shown = rows.filter((r) => inTeam(r, window.pcaTeam));
+    if (!shown.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 10; td.textContent = 'No coaches on this team yet.'; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...shown.map((r) => {
+      const tr = document.createElement('tr');
+      const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v === null || v === undefined ? '—' : v; tr.append(td); return td; };
+      linkify(cell(r.coach), r.coach);
+      const s = cell(''); const chip = document.createElement('span');
+      chip.className = 'chip' + (r.status === 'No review' ? ' miss' : r.attention ? ' bad' : '');
+      chip.textContent = r.status; s.append(chip);
+      cell(r.active, 'num');
+      cell(r.change === null ? null : (r.change > 0 ? '+' : '') + r.change, 'num');
+      cell(r.revenue === null ? null : money(r.revenue), 'num');
+      cell(r.nps, 'num');
+      cell(r.confidence, 'num');
+      cell(r.bottleneck);
+      cell(r.team === 'Unassigned' ? 'Not set' : r.team);
+      cell(r.tenure);
+      return tr;
+    }));
+  });
+
+  const bars = (name, id, label, value, fmt, opts = {}) => dash.draw(name, (el) => {
+    const rows0 = ready(el, id);
+    const st = dash.data(id).status;
+    if (!rows0) {
+      const p = document.createElement('p'); p.textContent = st === 'error' ? 'This chart could not load.' : '—';
+      if (st === 'error') p.className = 'err'; el.replaceChildren(p); return;
+    }
+    const rows = rows0.filter((r) => value(r) !== null && inTeam(r, window.pcaTeam)).sort((a, b) => value(b) - value(a));
+    if (!rows.length) { const p = document.createElement('p'); p.textContent = 'Nothing to show for this team yet.'; el.replaceChildren(p); return; }
+    const max = d3.max(rows, (r) => Math.max(value(r), opts.target ? opts.target(r) || 0 : 0)) || 1;
+    el.replaceChildren(...rows.map((r) => {
+      const row = document.createElement('div'); row.className = 'pca-row';
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = label(r);
+      if (opts.key === 'coach' && r.coach) linkify(n, r.coach);
+      const tr = document.createElement('div'); tr.className = 'track';
+      const f = document.createElement('div'); f.className = 'fill'; f.style.width = (value(r) / max * 100) + '%'; tr.append(f);
+      if (opts.target && opts.target(r) !== null) { const t = document.createElement('div'); t.className = 'tgt'; t.style.left = 'calc(' + (opts.target(r) / max * 100) + '% - 1px)'; tr.append(t); }
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = fmt(r);
+      v.dataset.source = id; v.dataset.field = opts.field; v.dataset.where = opts.key + '=' + String(opts.keyOf ? opts.keyOf(r) : label(r)).replace(/[&=%]/g, encodeURIComponent);
+      row.append(n, tr, v); return row;
+    }));
+  });
+
+  bars('athletes', 'roster', (r) => r.coach, (r) => r.active, (r) => r.active + ' / ' + r.target, {target: (r) => r.target, field: 'active', key: 'coach'});
+  bars('revenue', 'roster', (r) => r.coach, (r) => r.revenue, (r) => money(r.revenue), {field: 'revenue', key: 'coach'});
+  bars('bottlenecks', 'bottlenecks', (r) => r.bottleneck, (r) => r.coaches, (r) => String(r.coaches), {field: 'coaches', key: 'key', keyOf: (r) => r.key});
+  // PCA Score settings copied from the Setup tab of the PCA Command Center sheet (good, great, weight)
+  // Starting values, copied from the Setup tab of the PCA Command Center sheet (good, great, weight). Targets saved on the Targets tab replace them.
+  const SCORE0 = {
+    posts: ['Posts, 30 days', 12, 16, 0.10], dms: ['DMs, 30 days', 300, 450, 0.10], calls: ['Calls booked, 30 days', 8, 12, 0.15], newClients: ['New clients', 4, 6, 0.25],
+    closeRate: ['Close rate, 90 days', 0.75, 0.85, 0.10], mrrAdded: ['MRR added', 500, 800, 0.15], churn: ['Churn', 0.10, 0.05, 0.15]
+  };
+  window.pcaScore0 = SCORE0;
+  dash.calc('targets', {
+    title: 'PCA Score targets',
+    description: 'Good and great levels and the weight of each category, as saved on the Targets tab, else the Setup tab starting values.',
+    inputs: ['scoreTargets'],
+    fn: (saved) => Object.keys(SCORE0).map((metric) => {
+      const d = SCORE0[metric], s = saved.find((r) => r.id === metric) || {};
+      const pick = (v, def) => (v === null || v === undefined || v === '' || isNaN(+v) ? def : +v);
+      return {metric, label: d[0], good: pick(s.good, d[1]), great: pick(s.great, d[2]), weight: pick(s.weight, d[3]), saved: !!saved.find((r) => r.id === metric)};
+    })
+  });
+  const part = (v, [good, great, w]) => (v <= good ? v / good : 1 + 0.25 * (v - good) / (great - good)) * w;
+
+  const CLIENT_KEYS = ['dotsGain', 'top5Dots', 'retention', 'teamPrs', 'meets'];
+  dash.calc('scores', {
+    title: 'PCA Score by coach',
+    description: 'Seven activity numbers from the latest monthly review, scored against the targets on the Targets tab.',
+    inputs: ['roster', 'targets'],
+    fn: (roster, targets) => roster.filter((r) => r.active !== null).map((r) => {
+      const T = {}; targets.forEach((t) => { T[t.metric] = t; });
+      const z = (v) => (v === null || isNaN(v) ? 0 : v);
+      const start = r.active - z(r.newAthletes) + z(r.leftAthletes);
+      const m = {
+        posts: r.posts, dms: r.dms, calls: r.calls, newClients: r.newAthletes,
+        closeRate: r.closeRate === null ? null : (r.closeRate > 1 ? r.closeRate / 100 : r.closeRate),
+        mrrAdded: r.revenuePrev === null ? null : r.revenue - r.revenuePrev,
+        churn: start > 0 ? z(r.leftAthletes) / start : 0
+      };
+      const sum = Object.values(m).reduce((s, v) => s + Math.abs(z(v)), 0);
+      let score = 0;
+      if (sum) {
+        Object.keys(T).filter((k) => k !== 'churn').forEach((k) => { score += part(z(m[k]), [T[k].good, T[k].great, T[k].weight]); });
+        const c = m.churn, ch = T.churn;
+        if (ch) score += (c <= ch.great ? 1 : (c <= ch.good ? 1 : 0.5) * ch.great / c) * ch.weight;
+        score = Math.round(score * 1000) / 10;
+      }
+      const level = !sum ? 'No data' : score >= 100 ? 'Great' : score >= 70 ? 'Good' : score >= 40 ? 'Ok' : 'Needs work';
+      return Object.assign({coach: r.coach, team: r.team, revenue: r.revenue, athletes: r.active, score, level,
+        dotsGain: r.dotsGain, top5Dots: r.top5Dots, retention: 1 - m.churn, teamPrs: r.teamPrs, meets: r.meets}, m);
+    }).map((r, _, all) => {
+      // Client results: each category ranks coaches who reported it (best = 1, worst = 0); the score is the average, out of 100.
+      const parts = CLIENT_KEYS.map((k) => {
+        if (r[k] === null || r[k] === undefined) return null;
+        const vals = all.map((x) => x[k]).filter((v) => v !== null && v !== undefined);
+        if (vals.length < 2) return 1;
+        const below = vals.filter((v) => v < r[k]).length, equal = vals.filter((v) => v === r[k]).length - 1;
+        return (below + equal / 2) / (vals.length - 1);
+      }).filter((v) => v !== null);
+      r.client = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 1000) / 10 : null;
+      r.clientCount = parts.length;
+      return r;
+    }).sort((a, b) => b.score - a.score)
+  });
+
+  dash.calc('teamScores', {
+    title: 'Team standings',
+    description: 'Average PCA Score and total revenue of the coaches on each team who sent a review.',
+    inputs: ['scores'],
+    fn: (scores) => TEAMS.filter((t) => t !== 'All PCA').map((team) => {
+      const s = scores.filter((r) => r.team === team);
+      return {team, coaches: s.length, avgScore: s.length ? Math.round(s.reduce((a, r) => a + r.score, 0) / s.length * 10) / 10 : null, revenue: s.reduce((a, r) => a + (r.revenue || 0), 0)};
+    }).sort((a, b) => (b.avgScore || 0) - (a.avgScore || 0))
+  });
+
+  const tableRows = (tb, rows, cols, empty) => {
+    if (!rows.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = cols.length + 1; td.textContent = empty; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...rows.map((r, i) => {
+      const tr = document.createElement('tr'); if (i === 0) tr.className = 'gold';
+      const rk = document.createElement('td'); rk.className = 'rank'; rk.textContent = i + 1; tr.append(rk);
+      cols.forEach(([f, cls], ci) => { const td = document.createElement('td'); const c = typeof cls === 'function' ? cls(r) : cls; if (c) td.className = c; td.textContent = f(r); if (ci === 0 && r.coach && f(r) === r.coach) linkify(td, r.coach); tr.append(td); });
+      return tr;
+    }));
+  };
+  const n0 = (v) => (v === null || v === undefined ? '—' : d3.format(',')(v));
+  const pct = (v) => (v === null || v === undefined ? '—' : d3.format('.0%')(v));
+  window.pcaCat = 'score';
+  const CATS = {
+    score: ['PCA Score', (v) => d3.format('.1f')(v)], revenue: ['Revenue', (v) => money(v)], newClients: ['New clients', (v) => n0(v)],
+    calls: ['Calls booked, 30 days', (v) => n0(v)], mrrAdded: ['MRR added', (v) => (v >= 0 ? '+' : '') + money(v)], churn: ['Lowest churn', (v) => pct(v)],
+    posts: ['Posts, 30 days', (v) => n0(v)], dms: ['DMs, 30 days', (v) => n0(v)], closeRate: ['Close rate, 90 days', (v) => pct(v)], athletes: ['Active athletes', (v) => n0(v)],
+    client: ['Client results', (v) => d3.format('.1f')(v)], dotsGain: ['DOTS increase', (v) => (v >= 0 ? '+' : '') + d3.format(',.1f')(v)], top5Dots: ['Top 5 DOTS', (v) => d3.format(',.1f')(v)],
+    retention: ['Retention', (v) => pct(v)], teamPrs: ['Team PRs', (v) => n0(v)], meets: ['Meets handled', (v) => n0(v)]
+  };
+  const ranked = (rows) => {
+    const k = window.pcaCat, low = k === 'churn';
+    return rows.filter((r) => inTeam(r, window.pcaTeam)).slice().sort((a, b) => {
+      const x = a[k], y = b[k];
+      if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
+      return low ? x - y : y - x;
+    });
+  };
+  dash.draw('podium-sub', (p) => { p.textContent = 'Top three by ' + CATS[window.pcaCat][0].toLowerCase() + ', latest month.'; });
+  dash.draw('podium', (box) => {
+    const rows = ready(box, 'scores');
+    if (!rows) { box.replaceChildren(); return; }
+    const k = window.pcaCat, top = ranked(rows).filter((r) => r[k] !== null && r[k] !== undefined).slice(0, 3);
+    if (!top.length) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = 'No one has reported this yet.'; box.replaceChildren(p); return; }
+    const order = [top[1], top[0], top[2]], place = [2, 1, 3];
+    box.replaceChildren(...order.map((r, i) => {
+      const st = document.createElement('div'); st.className = 'pca-step p' + place[i];
+      if (!r) return st;
+      const orb = document.createElement('div'); orb.className = 'orb'; orb.textContent = place[i];
+      const who = document.createElement('div'); who.className = 'who'; linkify(who, r.coach);
+      const amt = document.createElement('div'); amt.className = 'amt'; amt.textContent = CATS[k][1](r[k]);
+      amt.dataset.source = 'scores'; amt.dataset.field = k; amt.dataset.where = 'coach=' + r.coach.replace(/[&=%]/g, encodeURIComponent);
+      const lv = document.createElement('div'); lv.className = 'lvl'; lv.textContent = r.level;
+      const bl = document.createElement('div'); bl.className = 'block'; bl.textContent = place[i];
+      st.append(orb, who, amt, lv, bl); return st;
+    }));
+  });
+  dash.draw('scores', (tb) => {
+    const rows = ready(tb, 'scores');
+    if (!rows) { tb.replaceChildren(); return; }
+    tableRows(tb, ranked(rows), [
+      [(r) => r.coach], [(r) => d3.format('.1f')(r.score), 'num'], [(r) => r.level, (r) => 'lvl-' + r.level.split(' ')[0]],
+      [(r) => n0(r.posts), 'num'], [(r) => n0(r.dms), 'num'], [(r) => n0(r.calls), 'num'], [(r) => n0(r.newClients), 'num'],
+      [(r) => pct(r.closeRate), 'num'], [(r) => (r.mrrAdded === null ? '—' : (r.mrrAdded >= 0 ? '+' : '') + money(r.mrrAdded)), 'num'], [(r) => pct(r.churn), 'num']
+    ], 'No reviews in yet.');
+  });
+  dash.draw('client-results', (tb) => {
+    const rows = ready(tb, 'scores');
+    if (!rows) { tb.replaceChildren(); return; }
+    const k = CLIENT_KEYS.includes(window.pcaCat) ? window.pcaCat : 'client';
+    const list = rows.filter((r) => inTeam(r, window.pcaTeam)).slice().sort((a, b) => {
+      const x = a[k], y = b[k];
+      if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
+      return y - x;
+    });
+    const f1 = (v) => (v === null || v === undefined ? '—' : d3.format(',.1f')(v));
+    tableRows(tb, list, [
+      [(r) => r.coach], [(r) => f1(r.client), 'num'], [(r) => (r.dotsGain === null || r.dotsGain === undefined ? '—' : (r.dotsGain >= 0 ? '+' : '') + d3.format(',.1f')(r.dotsGain)), 'num'],
+      [(r) => f1(r.top5Dots), 'num'], [(r) => pct(r.retention), 'num'], [(r) => n0(r.teamPrs), 'num'], [(r) => n0(r.meets), 'num']
+    ], 'No reviews in yet.');
+  });
+  dash.draw('standings', (tb) => {
+    const rows = ready(tb, 'teamScores');
+    if (!rows) { tb.replaceChildren(); return; }
+    tableRows(tb, rows, [[(r) => r.team], [(r) => (r.avgScore === null ? '—' : d3.format('.1f')(r.avgScore)), 'num'], [(r) => money(r.revenue), 'num'], [(r) => r.coaches, 'num']], 'No teams yet.');
+  });
+
+  dash.calc('gauges', {
+    title: 'Instrument readings by team',
+    description: 'Averages behind the dials and tanks: recommend score, confidence, retention, review completion, athletes vs goal and PCA Score.',
+    inputs: ['roster', 'scores'],
+    fn: (roster, scores) => TEAMS.map((team) => {
+      const all = roster.filter((r) => team === 'All PCA' || r.team === team);
+      const inn = all.filter((r) => r.active !== null);
+      const sc = scores.filter((r) => team === 'All PCA' || r.team === team);
+      const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : null);
+      const left = inn.reduce((x, r) => x + (r.leftAthletes || 0), 0);
+      const start = inn.reduce((x, r) => x + r.active - (r.newAthletes || 0) + (r.leftAthletes || 0), 0);
+      return {
+        team,
+        nps: avg(inn.map((r) => r.nps).filter((v) => v !== null)),
+        confidence: avg(inn.map((r) => r.confidence).filter((v) => v !== null)),
+        retention: start ? 1 - left / start : null,
+        completion: all.length ? inn.length / all.length : null,
+        athletes: inn.reduce((x, r) => x + r.active, 0),
+        goal: inn.reduce((x, r) => x + (r.target || r.active), 0),
+        score: avg(sc.map((r) => r.score))
+      };
+    })
+  });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (parent) parent.append(e); return e; };
+  let gid = 0;
+  const polar = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+  // a 240-degree dial with ticks, a glowing value arc and a needle
+  const dial = (box, frac, label, opts = {}) => {
+    const f = Math.max(0, Math.min(1, frac || 0));
+    const svg = el('svg', {viewBox: '-100 -100 200 170', role: 'img', 'aria-label': opts.aria || label});
+    const a0 = Math.PI * 5 / 6, span = Math.PI * 4 / 3;
+    const arc = (r, from, to) => { const [x1, y1] = polar(a0 + span * from, r), [x2, y2] = polar(a0 + span * to, r); return `M${x1} ${y1}A${r} ${r} 0 ${span * (to - from) > Math.PI ? 1 : 0} 1 ${x2} ${y2}`; };
+    el('circle', {r: 92, fill: 'rgba(2,10,6,.8)', stroke: 'rgba(47,227,122,.35)'}, svg);
+    el('path', {d: arc(74, 0, 1), stroke: '#0c2a18', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round'}, svg);
+    if (opts.redZone) el('path', {d: arc(74, 0, opts.redZone), stroke: 'rgba(255,90,78,.45)', 'stroke-width': 12, fill: 'none'}, svg);
+    if (f > 0) el('path', {d: arc(74, 0, f), stroke: '#2fe37a', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 6px #2fe37a)'}, svg);
+    for (let i = 0; i <= 20; i++) {
+      const a = a0 + span * i / 20, big = i % 5 === 0;
+      const [x1, y1] = polar(a, big ? 56 : 60), [x2, y2] = polar(a, 64);
+      el('line', {x1, y1, x2, y2, stroke: big ? '#9dffc8' : 'rgba(47,227,122,.5)', 'stroke-width': big ? 2 : 1}, svg);
+    }
+    const nd = el('g', {class: 'needle', style: `transform:rotate(${(a0 + span * f) * 180 / Math.PI}deg)`}, svg);
+    el('path', {d: 'M-6 0L52 0L-6 -2Z', fill: '#f4d04a', stroke: 'none', style: 'filter:drop-shadow(0 0 4px #f4d04a)'}, nd);
+    el('path', {d: 'M-6 0L52 0L-6 2Z', fill: '#c9a83a', stroke: 'none'}, nd);
+    el('circle', {r: 7, fill: '#06150c', stroke: '#2fe37a', 'stroke-width': 2}, svg);
+    box.replaceChildren(svg);
+    const v = document.createElement('span'); v.className = 'val'; v.textContent = label; box.append(v);
+    return v;
+  };
+  // a glass tank whose liquid level shows a fraction, with a goal line and bubbles
+  const tank = (box, frac, label, aria) => {
+    const f = Math.max(0, Math.min(1.15, frac || 0)), id = 'pcaT' + (++gid);
+    const svg = el('svg', {viewBox: '0 0 120 150', role: 'img', 'aria-label': aria});
+    const defs = el('defs', {}, svg);
+    const cp = el('clipPath', {id}, defs); el('rect', {x: 30, y: 12, width: 60, height: 120, rx: 10}, cp);
+    const lg = el('linearGradient', {id: id + 'g', x1: 0, y1: 0, x2: 0, y2: 1}, defs);
+    el('stop', {offset: 0, 'stop-color': '#9dffc8', 'stop-opacity': '.9'}, lg); el('stop', {offset: 1, 'stop-color': '#0e6b34', 'stop-opacity': '.9'}, lg);
+    const g = el('g', {'clip-path': `url(#${id})`}, svg);
+    const top = 132 - 120 * Math.min(f, 1) / 1.15 * 1.0;
+    const lvl = 132 - (120 / 1.15) * f;
+    el('rect', {x: 20, y: lvl, width: 80, height: 140, fill: `url(#${id}g)`}, g);
+    const w = el('path', {class: 'wave', d: `M20 ${lvl} q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v8 h-120z`, fill: '#9dffc8', 'fill-opacity': '.6'}, g);
+    for (let i = 0; i < 6; i++) el('circle', {class: 'bub', cx: 40 + (i * 9) % 40, cy: 125 - (i * 7) % 20, r: 1.5 + (i % 3), fill: 'none', stroke: '#d9ffe9', 'stroke-opacity': '.7'}, g);
+    el('rect', {x: 30, y: 12, width: 60, height: 120, rx: 10, fill: 'none', stroke: '#2fe37a', 'stroke-width': 2, style: 'filter:drop-shadow(0 0 5px #2fe37a)'}, svg);
+    const goalY = 132 - 120 / 1.15;
+    el('line', {x1: 22, y1: goalY, x2: 98, y2: goalY, stroke: '#f4d04a', 'stroke-width': 2, 'stroke-dasharray': '4 3'}, svg);
+    const t = el('text', {x: 60, y: goalY - 5, 'text-anchor': 'middle', fill: '#f4d04a', 'font-size': 10, 'font-family': 'Share Tech Mono, monospace'}, svg); t.textContent = 'GOAL';
+    for (let i = 0; i <= 4; i++) el('line', {x1: 30, x2: 36, y1: 132 - i * 24, y2: 132 - i * 24, stroke: 'rgba(157,255,200,.6)'}, svg);
+    el('rect', {x: 24, y: 132, width: 72, height: 10, rx: 2, fill: '#06150c', stroke: 'rgba(47,227,122,.5)'}, svg);
+    box.replaceChildren(svg);
+    const v = document.createElement('span'); v.className = 'val'; v.textContent = label; box.append(v);
+    return v;
+  };
+  const gauge = (name, field, render) => dash.draw(name, (box) => {
+    const rows = ready(box, 'gauges');
+    const g = rows && rows.find((r) => r.team === window.pcaTeam);
+    if (!g || g[field] === null) { box.textContent = '—'; return; }
+    const v = render(box, g);
+    v.dataset.source = 'gauges'; v.dataset.field = field; v.dataset.where = 'team=' + g.team;
+  });
+  gauge('g-nps', 'nps', (b, g) => dial(b, g.nps / 10, d3.format('.1f')(g.nps), {redZone: 0.6, aria: 'Recommend score ' + g.nps + ' of 10'}));
+  gauge('g-conf', 'confidence', (b, g) => dial(b, (g.confidence - 1) / 9, d3.format('.1f')(g.confidence), {redZone: 4 / 9, aria: 'Confidence ' + g.confidence + ' of 10'}));
+  gauge('g-ret', 'retention', (b, g) => dial(b, g.retention, d3.format('.0%')(g.retention), {redZone: 0.9, aria: 'Retention ' + d3.format('.0%')(g.retention)}));
+  gauge('g-done', 'completion', (b, g) => dial(b, g.completion, d3.format('.0%')(g.completion), {redZone: 0.5, aria: 'Reviews in ' + d3.format('.0%')(g.completion)}));
+  gauge('g-tank', 'athletes', (b, g) => tank(b, g.goal ? g.athletes / g.goal : 0, d3.format(',')(g.athletes) + ' / ' + d3.format(',')(g.goal), g.athletes + ' athletes of a goal of ' + g.goal));
+  gauge('g-score', 'score', (b, g) => dial(b, g.score / 125, d3.format('.1f')(g.score), {redZone: 0.32, aria: 'Average PCA Score ' + g.score}));
+
+  dash.draw('tops', (box) => {
+    const rows = ready(box, 'scores');
+    if (!rows) { box.replaceChildren(); return; }
+    const top = ranked(rows).slice(0, 3);
+    box.replaceChildren(...top.map((r, i) => {
+      const card = document.createElement('div'); card.className = 'pca-gauge';
+      const h = document.createElement('h3'); h.append(document.createTextNode('#' + (i + 1) + ' '), coachBtn(r.coach));
+      const d = document.createElement('div');
+      const v = dial(d, r.score / 125, d3.format('.1f')(r.score), {redZone: 0.32, aria: r.coach + ' PCA Score ' + r.score});
+      v.dataset.source = 'scores'; v.dataset.field = 'score'; v.dataset.where = 'coach=' + r.coach.replace(/[&=%]/g, encodeURIComponent);
+      const c = document.createElement('span'); c.className = 'cap'; c.textContent = r.level;
+      card.append(h, d, c); return card;
+    }));
+  });
+
+
+  // ---------- Coach targets, coach profiles and badges ----------
+  const slug = (c) => String(c).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'coach';
+  const nOrNull = (v) => (v === null || v === undefined || v === '' || isNaN(+v) ? null : +v);
+  const coachList = (roster) => { const seen = new Set(ROSTER.map((c) => c.toLowerCase())); return ROSTER.concat(roster.map((r) => r.coach).filter((c) => !seen.has(String(c).toLowerCase()))); };
+
+  // Every KPI a coach can have a target for: [key, label, field in the coach's review, format, lower is better]
+  const KPIS = [
+    ['athletes', 'Active athletes', 'active', (v) => d3.format(',')(v)],
+    ['revenue', 'Monthly revenue', 'revenue', (v) => money(v)],
+    ['newClients', 'New clients', 'newAthletes', (v) => d3.format(',')(v)],
+    ['posts', 'Posts (content)', 'posts', (v) => d3.format(',')(v)],
+    ['dms', 'DMs sent', 'dms', (v) => d3.format(',')(v)],
+    ['calls', 'Sales calls booked', 'calls', (v) => d3.format(',')(v)],
+    ['closeRate', 'Close rate', 'closePct', (v) => d3.format('.0f')(v) + '%'],
+    ['churn', 'Churn', 'churnPct', (v) => d3.format('.0f')(v) + '%', true],
+    ['nps', 'Recommend score', 'nps', (v) => d3.format('.1f')(v)],
+    ['confidence', 'Confidence', 'confidence', (v) => d3.format('.0f')(v)]
+  ];
+  dash.calc('coachGoals', {
+    title: 'Coach targets',
+    description: 'The targets you set for each coach on the Targets tab. A blank one uses the Every coach row.',
+    inputs: ['coachTargets', 'roster'],
+    fn: (saved, roster) => {
+      const get = (id) => saved.find((r) => r.id === id) || {};
+      const def = get('every-coach');
+      const row = (coach, own, isDefault) => {
+        const o = {coach, isDefault};
+        KPIS.forEach(([k]) => { o[k] = nOrNull(own[k]); o[k + 'Target'] = nOrNull(own[k]) ?? (isDefault ? null : nOrNull(def[k])); });
+        return o;
+      };
+      return [row('Every coach', def, true)].concat(coachList(roster).map((c) => row(c, get(slug(c)), false)));
+    }
+  });
+
+  dash.calc('profiles', {
+    title: 'Coach profiles',
+    description: 'Each coach\'s latest review numbers next to the targets you set, their PCA Score, and their badges unlocked and points.',
+    inputs: ['roster', 'scores', 'coachGoals', 'earned', 'badges'],
+    fn: (roster, scores, goals, earned, badges) => {
+      const pts = {}; badges.forEach((b) => { pts[b.badge_id] = +b.points || 0; });
+      const base = coachList(roster), extra = [...new Set(earned.map((e) => e.coach))].filter((c) => !base.includes(c));
+      return base.concat(extra).map((coach) => {
+        const r = roster.find((x) => x.coach === coach) || {};
+        const sc = scores.find((x) => x.coach === coach) || {};
+        const g = goals.find((x) => x.coach === coach) || {};
+        const mine = earned.filter((e) => e.coach === coach).sort((a, b) => String(b.earned_on).localeCompare(String(a.earned_on)));
+        const last = mine[0];
+        const lb = last && badges.find((b) => b.badge_id === last.badge_id);
+        return {
+          coach, team: r.team || (coach === 'Andres' ? 'Head coach' : 'Team Andres'), tenure: r.tenure || null, status: r.status || 'No review', month: r.month || null,
+          active: r.active ?? null, revenue: r.revenue ?? null, newAthletes: r.newAthletes ?? null,
+          posts: r.posts ?? null, dms: r.dms ?? null, calls: r.calls ?? null, nps: r.nps ?? null, confidence: r.confidence ?? null,
+          closePct: r.closeRate === null || r.closeRate === undefined ? null : (r.closeRate > 1 ? r.closeRate : r.closeRate * 100),
+          churnPct: sc.churn === null || sc.churn === undefined ? null : Math.round(sc.churn * 1000) / 10,
+          score: sc.score ?? null, level: sc.level || null,
+          ...Object.fromEntries(KPIS.map(([k]) => [k + 'Target', g[k + 'Target'] ?? null])),
+          badges: mine.length, points: mine.reduce((s, e) => s + (pts[e.badge_id] || 0), 0),
+          lastBadge: lb ? lb.badge : null, lastBadgeOn: last ? last.earned_on : null
+        };
+      });
+    }
+  });
+
+  window.pcaCoach = 'Owen Martin';
+  window.pcaShow = 'all';
+  window.pcaWallCat = '';
+  const prof = (el) => { const p = ready(el, 'profiles'); return p && p.find((r) => r.coach === window.pcaCoach); };
+  const mark = (sp, field, coach) => { sp.dataset.source = 'profiles'; sp.dataset.field = field; sp.dataset.where = 'coach=' + coach.replace(/[&=%]/g, encodeURIComponent); };
+  const pText = (name, field, fmt) => dash.draw(name, (el) => {
+    const p = prof(el);
+    if (!p || p[field] === null || p[field] === undefined) { el.textContent = p && name.endsWith('-t') ? 'not set' : '—'; return; }
+    const sp = document.createElement('span'); mark(sp, field, p.coach); sp.textContent = fmt(p[field]); el.replaceChildren(sp);
+  });
+  const TITLES = {Caden: 'Autism Prime'};
+  dash.draw('p-name', (el) => { const p = prof(el); el.textContent = p ? p.coach : '—'; if (p && TITLES[p.coach]) { const t = document.createElement('span'); t.className = 'pca-title'; t.textContent = TITLES[p.coach]; el.append(t); } });
+  dash.draw('p-meta', (el) => {
+    const p = prof(el);
+    if (!p) { el.textContent = '—'; return; }
+    const bits = [p.team, p.tenure ? 'in the Accelerator ' + p.tenure : null, p.month ? 'latest review ' + p.month : 'no review yet', p.status];
+    let t = bits.filter(Boolean).join(' · ');
+    if (p.lastBadge) t += ' · newest badge: ' + p.lastBadge + ' (' + p.lastBadgeOn + ')';
+    el.textContent = t;
+  });
+  pText('p-athletes', 'active', (v) => d3.format(',')(v));
+  pText('p-athletes-t', 'athletesTarget', (v) => d3.format(',')(v));
+  pText('p-revenue', 'revenue', (v) => money(v));
+  pText('p-revenue-t', 'revenueTarget', (v) => money(v));
+  pText('p-new', 'newAthletes', (v) => d3.format(',')(v));
+  pText('p-new-t', 'newClientsTarget', (v) => d3.format(',')(v));
+  pText('p-score', 'score', (v) => d3.format('.1f')(v));
+  pText('p-level', 'level', (v) => v);
+  pText('p-badges', 'badges', (v) => d3.format(',')(v));
+  pText('p-points', 'points', (v) => d3.format(',')(v));
+  const pDial = (name, field, tfield, fmt) => dash.draw(name, (box) => {
+    const p = prof(box);
+    if (!p) { box.textContent = '—'; return; }
+    if (p[field] === null) { box.textContent = 'No review yet'; return; }
+    if (!p[tfield]) { box.textContent = 'Set a target on the Targets tab'; return; }
+    const v = dial(box, p[field] / p[tfield], fmt(p[field]) + ' / ' + fmt(p[tfield]), {redZone: 0.6, aria: p.coach + ' ' + fmt(p[field]) + ' of a target of ' + fmt(p[tfield])});
+    mark(v, field, p.coach);
+  });
+  pDial('pg-ath', 'active', 'athletesTarget', (v) => d3.format(',')(v));
+  pDial('pg-rev', 'revenue', 'revenueTarget', (v) => money(v));
+  pDial('pg-new', 'newAthletes', 'newClientsTarget', (v) => d3.format(',')(v));
+  dash.draw('p-scorecard', (tb) => {
+    const p = prof(tb);
+    if (!p) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...KPIS.map(([k, label, field, fmt, low]) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.textContent = label;
+      const v = document.createElement('td'); v.className = 'num';
+      const t = document.createElement('td'); t.className = 'num';
+      const bar = document.createElement('td');
+      const act = p[field], tgt = p[k + 'Target'];
+      if (act === null || act === undefined) v.textContent = '—'; else { const sp = document.createElement('span'); mark(sp, field, p.coach); sp.textContent = fmt(act); v.append(sp); }
+      if (tgt === null || tgt === undefined) t.textContent = 'not set'; else { const sp = document.createElement('span'); mark(sp, k + 'Target', p.coach); sp.textContent = fmt(tgt); t.append(sp); }
+      if (act !== null && act !== undefined && tgt) {
+        const hit = low ? act <= tgt : act >= tgt;
+        const frac = low ? (act <= tgt ? 1 : tgt / act) : Math.min(1, act / tgt);
+        const row = document.createElement('div'); row.className = 'pca-row'; row.style.gridTemplateColumns = '1fr auto'; row.style.margin = '0'; row.style.minWidth = '150px';
+        const tr2 = document.createElement('div'); tr2.className = 'track'; const f = document.createElement('div'); f.className = 'fill'; f.style.width = (frac * 100).toFixed(0) + '%';
+        if (!hit) { f.style.background = 'linear-gradient(90deg,#5a1d18,var(--r))'; f.style.boxShadow = '0 0 10px var(--r)'; }
+        tr2.append(f);
+        const lb = document.createElement('span'); lb.className = 'v'; lb.textContent = hit ? 'on target' : (low ? 'over' : d3.format('.0%')(frac));
+        row.append(tr2, lb); bar.append(row);
+      }
+      tr.append(a, v, t, bar); return tr;
+    }));
+  });
+  dash.draw('pg-badges', (box) => {
+    const p = prof(box);
+    if (!p) { box.textContent = '—'; return; }
+    const v = tank(box, p.badges / 1003, d3.format(',')(p.badges) + ' / 1,003', p.coach + ' has ' + p.badges + ' of 1,003 badges');
+    mark(v, 'badges', p.coach);
+  });
+
+  // PCA coach medals: original angular sci-fi medal art, one frame per points tier
+  // plus one bold glyph per badge category. Pure SVG strings: no CSS, no filters,
+  // no foreignObject, so it renders in browsers and in react-native-svg alike.
+  // Usage: medalSvg({points, category}, uid) -> '<svg ...>...</svg>'
+
+  const TIERS = {
+    10: {name: 'Bronze', m: ['#f6c79a', '#a8622f', '#3d1d08'], chev: 0},
+    25: {name: 'Steel', m: ['#ffffff', '#9aa6b0', '#323b43'], chev: 1},
+    50: {name: 'Jade', m: ['#d4ffe9', '#1fd98a', '#05452b'], chev: 2},
+    100: {name: 'Gold', m: ['#fff5b8', '#d8a92c', '#5a3905'], chev: 3, wings: true},
+    200: {name: 'Platinum', m: ['#ffffff', '#86e9ff', '#0a5379'], chev: 3, wings: true, crest: true},
+    500: {name: 'Legend', m: ['#ffffff', '#43f0a8', '#6a2dff'], chev: 3, wings: true, crest: true, rays: true}
+  };
+
+  // 24x24 glyphs, filled, drawn centred at (60,50) scaled x1.5
+  const GLYPHS = {
+    'First week': 'M14 1L3 14h7l-2 9 11-13h-7z',
+    'Coaching track': 'M1 10h3V7h3v10H4v-3H1zM23 10h-3V7h-3v10h3v-3h3zM7 11h10v2H7z',
+    'Business track': 'M2 21h4V12H2zM10 21h4V7h-4zM18 21h4V2h-4z',
+    'Certification': 'M12 1l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V4h4zM8 11l3 3 5-6-1.5-1.3L11 11l-1.6-1.5z',
+    'Coaching mastery': 'M12 1l3.2 7 7.6.8-5.7 5.1 1.6 7.5L12 17.6 5.3 21.4l1.6-7.5L1.2 8.8 8.8 8z',
+    'Athlete care': 'M9 2h6v7h7v6h-7v7H9v-7H2V9h7z',
+    'Daily work': 'M12 1a11 11 0 110 22 11 11 0 010-22zm0 3a8 8 0 100 16 8 8 0 000-16zm-1 2h2v6l4 3-1.2 1.6L11 13z',
+    'Roster growth': 'M12 1l10 11h-6v11H8V12H2z',
+    'Marketing': 'M2 9h4l12-6v18L6 15H2zM20 9h3v6h-3zM6 16h4l1 6H7z',
+    'Business and leadership': 'M2 7l5 5 5-8 5 8 5-5-2 12H4zM4 20h16v3H4z',
+    'Federation': 'M4 1h2v22H4zM7 2h14l-3 5 3 5H7z',
+    'Map': 'M12 1a11 11 0 110 22 11 11 0 010-22zm-1 3.1A8 8 0 004.1 11H8a14 14 0 013-6.9zm2 0A14 14 0 0116 11h3.9A8 8 0 0013 4.1zM10 11h4a12 12 0 00-2-5.5A12 12 0 0010 11zm-5.9 2A8 8 0 0011 19.9 14 14 0 018 13zm5.9 0a12 12 0 002 5.5 12 12 0 002-5.5zm6 0a14 14 0 01-3 6.9 8 8 0 006.9-6.9z',
+    'Community': 'M12 2a4 4 0 110 8 4 4 0 010-8zM4 6a3 3 0 110 6 3 3 0 010-6zm16 0a3 3 0 110 6 3 3 0 010-6zM6 22c0-5 2.7-8 6-8s6 3 6 8zM0 20c0-3.5 1.7-6 4-6 1 0 1.8.3 2.5.9C5.6 16.4 5 18 4.9 20zM24 20h-4.9c-.1-2-.7-3.6-1.6-5.1.7-.6 1.5-.9 2.5-.9 2.3 0 4 2.5 4 6z',
+    'Collection': 'M6 2h12l5 7-11 14L1 9zM6 9h12l-6 10z',
+    'Hall of fame': 'M5 2h14v5a7 7 0 01-5 6.7V17h4v3H6v-3h4v-3.3A7 7 0 015 7zM1 4h3v3a3 3 0 01-3-3zm22 0a3 3 0 01-3 3V4zM5 21h14v2H5z',
+    'Just for fun': 'M3 3h18v18H3zm4 3a1.6 1.6 0 100 3.2A1.6 1.6 0 007 6zm10 0a1.6 1.6 0 100 3.2A1.6 1.6 0 0017 6zM12 10.4a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2zM7 14.8a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2zm10 0a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2z'
+  };
+
+  const PLATE = '60,8 100,24 100,66 60,108 20,66 20,24';
+  const INNER = '60,17 92,30 92,62 60,97 28,62 28,30';
+  const WINGL = '22,30 2,22 8,36 0,44 12,50 6,60 22,62';
+  const WINGR = '98,30 118,22 112,36 120,44 108,50 114,60 98,62';
+  const CREST = '48,14 60,0 72,14 60,10';
+
+  function medalSvg({points, category}, uid = 'm') {
+    const t = TIERS[points] || TIERS[10];
+    const [hi, mid, lo] = t.m;
+    const g = `${uid}g`, s = `${uid}s`, c = `${uid}c`, h = `${uid}h`;
+    const glyph = GLYPHS[category] || GLYPHS['Coaching mastery'];
+    let rays = '';
+    if (t.rays) for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2, b = a + 0.09, r1 = 40, r2 = 60;
+      const p = (r, x) => `${(60 + r * Math.cos(x)).toFixed(1)},${(58 + r * Math.sin(x)).toFixed(1)}`;
+      rays += `<polygon points="${p(r1, a - 0.09)} ${p(r2, a)} ${p(r1, b)}" fill="url(#${g})" opacity=".55"/>`;
+    }
+    let chev = '';
+    for (let i = 0; i < t.chev; i++) {
+      const y = 76 + i * 7;
+      chev += `<polygon points="44,${y} 60,${y + 6} 76,${y} 76,${y + 4} 60,${y + 10} 44,${y + 4}" fill="url(#${g})"/>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">` +
+      `<defs><linearGradient id="${g}" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></linearGradient>` +
+      `<radialGradient id="${h}" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="${mid}" stop-opacity=".55"/><stop offset="1" stop-color="${mid}" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+      `<clipPath id="${c}"><polygon points="${PLATE}"/></clipPath></defs>` +
+      rays +
+      (t.wings ? `<polygon points="${WINGL}" fill="url(#${g})"/><polygon points="${WINGR}" fill="url(#${g})"/>` : '') +
+      (t.crest ? `<polygon points="${CREST}" fill="url(#${g})"/>` : '') +
+      `<polygon points="${PLATE}" fill="url(#${g})"/>` +
+      `<polygon points="${INNER}" fill="#06110b"/>` +
+      `<polygon points="${INNER}" fill="url(#${h})"/>` +
+      `<polygon points="${INNER}" fill="none" stroke="${hi}" stroke-opacity=".7" stroke-width="1.2"/>` +
+      `<path d="${glyph}" transform="translate(38.4 30) scale(1.8)" fill="url(#${g})" stroke="${hi}" stroke-width=".5" stroke-opacity=".8"/>` +
+      chev +
+      `<polygon points="10,0 40,0 120,120 90,120" fill="url(#${s})" clip-path="url(#${c})"/>` +
+      `</svg>`;
+  }
+
+  let medalN = 0;
+  const parser = new DOMParser();
+  const emblem = (p, cat) => {
+    const doc = parser.parseFromString(medalSvg({points: TIERS[p] ? p : 10, category: cat}, 'md' + (medalN++)), 'image/svg+xml');
+    const svg = document.importNode(doc.documentElement, true);
+    svg.setAttribute('aria-hidden', 'true');
+    return svg;
+  };
+
+  dash.draw('p-wall', (box) => {
+    const B = dash.data('badges'), E = dash.data('earned');
+    if (B.status !== 'ok' || E.status !== 'ok') { box.textContent = B.status === 'loading' || E.status === 'loading' ? 'Loading badges…' : '—'; return; }
+    const coach = window.pcaCoach, got = new Map();
+    E.data.filter((e) => e.coach === coach).forEach((e) => got.set(e.badge_id, e.earned_on));
+    const show = window.pcaShow, cat = window.pcaWallCat;
+    const list = B.data.filter((b) => (!cat || b.category === cat) && (show === 'all' || (show === 'on') === got.has(b.badge_id)));
+    const cats = [...new Set(list.map((b) => b.category))];
+    if (!list.length) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = 'No badges match.'; box.replaceChildren(p); return; }
+    box.replaceChildren(...cats.map((c) => {
+      const sec = document.createDocumentFragment();
+      const items = list.filter((b) => b.category === c), on = items.filter((b) => got.has(b.badge_id)).length;
+      const h = document.createElement('h3'); h.textContent = c; const i = document.createElement('i'); i.textContent = on + ' of ' + items.length + ' unlocked'; h.append(i);
+      const g = document.createElement('div'); g.className = 'pca-grid';
+      g.append(...items.map((b) => {
+        const has = got.has(b.badge_id);
+        const t = document.createElement('div'); t.className = 'pca-badge' + (has ? '' : ' off'); t.title = b.description;
+        const nm = document.createElement('b'); nm.textContent = b.badge;
+        const ds = document.createElement('span'); ds.textContent = b.description;
+        const em = document.createElement('em'); em.textContent = b.points + ' pts · ' + (has ? 'unlocked ' + got.get(b.badge_id) : 'locked');
+        t.append(emblem(+b.points, b.category), nm, ds, em); return t;
+      }));
+      sec.append(h, g); return sec;
+    }));
+  });
+
+  // Top 3 badges: most points, then rarest across the roster, then newest
+  dash.draw('p-top', (box) => {
+    const B = dash.data('badges'), E = dash.data('earned');
+    if (B.status !== 'ok' || E.status !== 'ok') { box.replaceChildren(); return; }
+    const holders = {}; E.data.forEach((e) => { holders[e.badge_id] = (holders[e.badge_id] || 0) + 1; });
+    const byId = new Map(B.data.map((b) => [b.badge_id, b]));
+    const mine = E.data.filter((e) => e.coach === window.pcaCoach && byId.has(e.badge_id))
+      .map((e) => ({b: byId.get(e.badge_id), on: e.earned_on, n: holders[e.badge_id]}))
+      .sort((x, y) => (+y.b.points - +x.b.points) || (x.n - y.n) || String(y.on).localeCompare(String(x.on))).slice(0, 3);
+    if (!mine.length) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = 'No badges unlocked yet.'; box.replaceChildren(p); return; }
+    box.replaceChildren(...mine.map(({b, on, n}, i) => {
+      const c = document.createElement('div'); c.className = 'pca-feat-b' + (i === 0 ? ' first' : '');
+      const t = document.createElement('div');
+      const nm = document.createElement('b'); nm.textContent = b.badge;
+      const ds = document.createElement('span'); ds.textContent = b.description;
+      const em = document.createElement('em'); em.textContent = b.points + ' pts · ' + b.category + ' · unlocked ' + on + (n <= 2 ? ' · rare' : '');
+      t.append(nm, ds, em);
+      c.append(emblem(+b.points, b.category), t); return c;
+    }));
+  });
+
+  // ---------- Target editors (save to this dashboard; only editors can) ----------
+  const saveDoc = async (card, path, row) => {
+    let ok = true;
+    try { await window.pcaSave(path, row); } catch (e) { ok = false; console.error(e); }
+    card.querySelectorAll('[data-msg]').forEach((p) => { p.hidden = p.dataset.msg !== (ok ? 'ok' : 'bad'); });
+  };
+  const input = (val, place, label, onSave) => {
+    const i = document.createElement('input'); i.className = 'pca-in'; i.type = 'number'; i.min = '0'; i.step = 'any'; i.inputMode = 'decimal';
+    i.value = val === null || val === undefined ? '' : String(+(+val).toFixed(4));
+    if (place !== null && place !== undefined) i.placeholder = String(place);
+    i.setAttribute('aria-label', label);
+    i.addEventListener('change', () => onSave(i.value === '' ? null : +i.value));
+    const td = document.createElement('td'); td.className = 'num'; td.append(i); return td;
+  };
+  dash.draw('coach-targets', (tb) => {
+    if (tb.contains(document.activeElement)) return;
+    const rows = ready(tb, 'coachGoals');
+    if (!rows) { tb.replaceChildren(); return; }
+    const def = rows.find((r) => r.isDefault) || {};
+    const card = tb.closest('section');
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); if (r.isDefault) tr.className = 'gold';
+      const name = document.createElement('td'); name.textContent = r.coach; if (!r.isDefault) linkify(name, r.coach);
+      const cur = {coach: r.coach}; KPIS.forEach(([k]) => { cur[k] = r[k]; });
+      const save = (k) => (v) => { cur[k] = v; saveDoc(card, 'data/coach_targets/' + (r.isDefault ? 'every-coach' : slug(r.coach)), Object.assign({}, cur)); };
+      tr.append(name, ...KPIS.map(([k, label]) => input(r[k], r.isDefault ? null : def[k], r.coach + ' ' + label + ' target', save(k))));
+      return tr;
+    }));
+  });
+  const PCT = {closeRate: true, churn: true};
+  dash.draw('score-targets', (tb) => {
+    if (tb.contains(document.activeElement)) return;
+    const rows = ready(tb, 'targets');
+    if (!rows) { tb.replaceChildren(); return; }
+    const card = tb.closest('section');
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      const name = document.createElement('td'); name.textContent = r.label;
+      const k = PCT[r.metric] ? 100 : 1;
+      const cur = {good: r.good, great: r.great, weight: r.weight};
+      const save = (f, scale) => (v) => { cur[f] = v === null ? null : v / scale; saveDoc(card, 'data/score_targets/' + r.metric, {metric: r.metric, label: r.label, good: cur.good, great: cur.great, weight: cur.weight}); };
+      tr.append(name,
+        input(r.good * k, null, r.label + ' good at', save('good', k)),
+        input(r.great * k, null, r.label + ' great at', save('great', k)),
+        input(r.weight * 100, null, r.label + ' weight in percent', save('weight', 100)));
+      return tr;
+    }));
+  });
+
+  dash.calc('alerts', {
+    title: 'Who needs the most help',
+    description: 'Alerts per coach from their latest monthly review and the targets you set: urgent counts 3, check-in 2, heads-up 1. Highest total first.',
+    inputs: ['roster', 'profiles'],
+    fn: (roster, profiles) => {
+      const out = [];
+      roster.forEach((r) => {
+        const p = profiles.find((x) => x.coach === r.coach) || {};
+        const a = [];
+        const add = (level, text) => a.push({level, text});
+        if (r.active === null) add(2, 'Hasn\'t sent the monthly review');
+        else {
+          if ((r.leftAthletes || 0) > (r.newAthletes || 0)) add(3, 'Lost ' + r.leftAthletes + ' athletes and signed ' + (r.newAthletes || 0));
+          if (r.nps !== null && r.nps <= 6) add(3, 'Recommend score ' + r.nps + ' of 10');
+          if (r.confidence !== null && r.confidence <= 5) add(2, 'Confidence ' + r.confidence + ' of 10 for next month');
+          if (p.score !== null && p.score !== undefined && p.score < 40) add(2, 'PCA Score ' + p.score + ' (needs work)');
+          if (p.athletesTarget && r.active < p.athletesTarget * 0.8) add(1, r.active + ' athletes vs your target of ' + p.athletesTarget);
+          if (p.revenueTarget && r.revenue !== null && r.revenue < p.revenueTarget * 0.8) add(1, '$' + d3.format(',.0f')(r.revenue) + ' revenue vs your target of $' + d3.format(',.0f')(p.revenueTarget));
+          if (p.dmsTarget && r.dms !== null && r.dms < p.dmsTarget * 0.5) add(1, r.dms + ' DMs vs your target of ' + p.dmsTarget);
+          if (p.postsTarget && r.posts !== null && r.posts < p.postsTarget * 0.5) add(1, r.posts + ' posts vs your target of ' + p.postsTarget);
+          if (p.callsTarget && r.calls !== null && r.calls < p.callsTarget * 0.5) add(1, r.calls + ' sales calls vs your target of ' + p.callsTarget);
+        }
+        if (!a.length) return;
+        a.sort((x, y) => y.level - x.level);
+        out.push({coach: r.coach, team: r.team, helpScore: a.reduce((s, x) => s + x.level, 0), top: a[0].level, alerts: a.map((x) => x.level + '|' + x.text).join('\n'), count: a.length, bottleneck: r.bottleneck || null});
+      });
+      return out.sort((x, y) => (y.helpScore - x.helpScore) || (y.top - x.top));
+    }
+  });
+  dash.draw('help', (box) => {
+    const rows = ready(box, 'alerts');
+    if (!rows) { box.replaceChildren(); return; }
+    const shown = rows.filter((r) => inTeam(r, window.pcaTeam));
+    if (!shown.length) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = 'No alerts. Everyone on this team is on track.'; box.replaceChildren(p); return; }
+    const LV = {3: 'urgent', 2: 'check', 1: 'info'};
+    box.replaceChildren(...shown.map((r, i) => {
+      const c = document.createElement('div'); c.className = 'pca-alert lv' + r.top;
+      const head = document.createElement('div'); head.className = 'hd';
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = i + 1;
+      const nm = document.createElement('b'); nm.append(coachBtn(r.coach));
+      const sc = document.createElement('span'); sc.className = 'sc'; sc.dataset.source = 'alerts'; sc.dataset.field = 'helpScore'; sc.dataset.where = 'coach=' + r.coach.replace(/[&=%]/g, encodeURIComponent); sc.textContent = r.helpScore;
+      const scl = document.createElement('span'); scl.className = 'scl'; scl.textContent = 'alert points';
+      head.append(rk, nm, sc, scl);
+      const ul = document.createElement('ul');
+      r.alerts.split('\n').forEach((line) => {
+        const [lv, ...t] = line.split('|');
+        const li = document.createElement('li'); li.className = LV[lv];
+        li.textContent = t.join('|'); ul.append(li);
+      });
+      c.append(head, ul);
+      if (r.bottleneck) { const bn = document.createElement('p'); bn.className = 'bn'; bn.textContent = 'Their bottleneck: ' + r.bottleneck; c.append(bn); }
+      return c;
+    }));
+  });
+
+  const NAMES = ['podium', 'podium-sub', 'g-nps', 'g-conf', 'g-ret', 'g-done', 'g-tank', 'g-score', 'tops', 'scores', 'standings', 'lede', 'k-active', 'k-net', 'k-rev', 'k-revchg', 'k-nps', 'k-in', 'k-att', 'roster', 'athletes', 'revenue', 'bottlenecks', 'help', 'client-results'];
+  const PNAMES = ['p-name', 'p-meta', 'p-athletes', 'p-athletes-t', 'p-revenue', 'p-revenue-t', 'p-new', 'p-new-t', 'p-score', 'p-level', 'p-badges', 'p-points', 'pg-ath', 'pg-rev', 'pg-new', 'pg-badges', 'p-scorecard', 'p-top', 'p-wall'];
+  const pick = (team) => {
+    if (!TEAMS.includes(team)) team = 'All PCA';
+    window.pcaTeam = team;
+    document.querySelectorAll('#teams button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.team === team)));
+    NAMES.forEach((n) => dash.draw(n));
+  };
+  document.querySelectorAll('#teams button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.team)));
+  document.querySelectorAll('#cats button').forEach((b) => b.addEventListener('click', () => {
+    window.pcaCat = b.dataset.cat;
+    document.querySelectorAll('#cats button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    ['podium', 'podium-sub', 'tops', 'scores', 'client-results'].forEach((n) => dash.draw(n));
+  }));
+  const VIEWS = ['overview', 'leaderboard', 'coaches', 'learn', 'targets'];
+  const show = (view) => {
+    if (!VIEWS.includes(view)) view = 'overview';
+    document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    document.querySelectorAll('#overview, #leaderboard, #coaches, #learn, #targets').forEach((s) => { s.hidden = s.id !== view; });
+    const teamWise = view === 'overview' || view === 'leaderboard';
+    document.querySelectorAll('#teams, #takeaway').forEach((x) => { x.hidden = !teamWise; });
+    dash.setLink(view);
+  };
+  document.querySelectorAll('#views button').forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
+  document.querySelectorAll('#coach-pick').forEach((sel) => {
+    sel.value = window.pcaCoach;
+    sel.addEventListener('change', () => { window.pcaCoach = sel.value; PNAMES.forEach((n) => dash.draw(n)); });
+  });
+  document.querySelectorAll('#wall-filter button').forEach((b) => b.addEventListener('click', () => {
+    window.pcaShow = b.dataset.show;
+    document.querySelectorAll('#wall-filter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('p-wall');
+  }));
+  document.querySelectorAll('#wall-cat').forEach((sel) => sel.addEventListener('change', () => { window.pcaWallCat = sel.value; dash.draw('p-wall'); }));
+  document.querySelectorAll('.pca').forEach((root) => root.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button.pca-coach');
+    if (!b) return;
+    window.pcaCoach = b.dataset.coach;
+    document.querySelectorAll('#coach-pick').forEach((sel) => {
+      sel.value = b.dataset.coach;
+    });
+    show('coaches');
+    PNAMES.forEach((n) => dash.draw(n));
+    document.querySelectorAll('#profile-card').forEach((c) => c.scrollIntoView({behavior: 'smooth', block: 'start'}));
+  }));
+  const h = location.hash.slice(1);
+  if (VIEWS.includes(h) && h !== 'overview') show(h);
+}
+</script>
+
+<script>
+{
+  const supaRows = ({answer}) => {
+    const t = typeof answer === 'string' ? answer : (answer && answer.result) || '';
+    const m = t.match(/^<untrusted-data-[^>]+>\n([\s\S]*)\n<\/untrusted-data-/m);
+    if (!m) throw new Error(t.slice(0, 300) || 'Supabase gave no rows');
+    return JSON.parse(m[1]);
+  };
+
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; };
+  const empty = (tb, n, text) => { const tr = document.createElement('tr'); const td = cell(tr, text); td.colSpan = n; td.style.color = 'var(--m)'; tb.replaceChildren(tr); };
+
+  // Same levels as the app (src/course.js).
+  const COURSE_LEVELS = [[0, 'Empty Bar'], [100, 'Warm-Up'], [300, 'Working Set'], [700, 'Top Single'], [1500, 'New PR'], [3000, 'Meet Day'], [5000, 'Elite Total'], [8000, 'Head Coach']].map(([at, name]) => ({at, name}));
+  const courseLevel = (xp) => {
+    let i = 0;
+    while (i + 1 < COURSE_LEVELS.length && xp >= COURSE_LEVELS[i + 1].at) i++;
+    return {n: i + 1, name: COURSE_LEVELS[i].name, next: COURSE_LEVELS[i + 1] || null};
+  };
+
+  dash.draw('course-sub', (el) => {
+    const d = dash.data('courseProgress');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const r = d.data[0];
+    el.textContent = (+r.lessons_total ? r.lessons_total + ' lessons are up' : 'No lesson videos are up yet') + ' across ' + r.modules_total + ' modules.';
+  });
+
+  dash.draw('course-table', (tb) => {
+    const d = dash.data('courseProgress');
+    if (d.status === 'error') return empty(tb, 10, 'Course progress didn\'t load.');
+    if (d.status !== 'ok') return tb.replaceChildren();
+    if (!d.data.length) return empty(tb, 10, 'No approved coaches yet.');
+    tb.replaceChildren(...d.data.map((r, i) => {
+      const tr = document.createElement('tr');
+      const lv = courseLevel(+r.xp);
+      cell(tr, String(i + 1), 'num');
+      const nc = cell(tr, r.coach);
+      if (r.ship_name) { const sm = document.createElement('div'); sm.style.cssText = 'font-size:11px;color:var(--m)'; sm.textContent = '🚀 ' + r.ship_name; nc.appendChild(sm); }
+      const lc = cell(tr, 'Lv ' + lv.n + ' ' + lv.name);
+      lc.title = lv.next ? (lv.next.at - +r.xp) + ' XP to ' + lv.next.name : 'Top level';
+      cell(tr, d3.format(',')(+r.xp), 'num');
+      cell(tr, String(+r.lessons_done), 'num');
+      cell(tr, String(+r.tasks_done), 'num');
+      cell(tr, +r.perfect_quizzes ? +r.quizzes_passed + ' (' + r.perfect_quizzes + '★)' : String(+r.quizzes_passed), 'num');
+      cell(tr, String(+r.modules_done), 'num');
+      cell(tr, String(+r.live_attended), 'num');
+      cell(tr, r.last_active ? d3.utcFormat('%b %-d')(new Date(r.last_active + 'T00:00:00Z')) : '—', 'num');
+      return tr;
+    }));
+  });
+
+  dash.draw('live-table', (tb) => {
+    const d = dash.data('liveSessions');
+    if (d.status === 'error') return empty(tb, 5, 'The schedule didn\'t load.');
+    if (d.status !== 'ok') return tb.replaceChildren();
+    if (!d.data.length) return empty(tb, 5, 'No sessions scheduled yet. Add one in the app: Learn, then Live guests.');
+    const rows = d.data.slice().sort((a, b) => (a.status === b.status ? (a.status === 'Upcoming' ? a.starts_pt.localeCompare(b.starts_pt) : b.starts_pt.localeCompare(a.starts_pt)) : (a.status === 'Upcoming' ? -1 : 1)));
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.id;
+      const dt = new Date(r.starts_pt.replace(' ', 'T') + ':00Z');
+      cell(tr, d3.utcFormat('%a %b %-d, %-I:%M %p')(dt));
+      cell(tr, r.guest_name + (r.guest_title ? ' · ' + r.guest_title : ''));
+      cell(tr, r.topic);
+      cell(tr, r.status);
+      const td = cell(tr, '');
+      const url = r.status === 'Upcoming' ? r.meet_url : r.replay_url;
+      if (url && /^https?:\/\//.test(url)) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = r.status === 'Upcoming' ? 'Google Meet' : 'Replay';
+        a.style.color = 'var(--g)';
+        td.appendChild(a);
+      } else td.textContent = r.status === 'Upcoming' ? 'No link yet' : 'Replay coming';
+      return tr;
+    }));
+  });
+}
+</script>
+
+</div>
+<script>
+// Sign-in and data for the PCA Command Center on powerliftingcoachacademy.com/command.
+// Same accounts as the PCA app. Admins see every coach; head coaches see only their own team
+// (enforced by the database's row-level security, not just this page).
+(() => {
+  const sb = supabase.createClient('https://swzsxclulrwfhzsfoawa.supabase.co', 'sb_publishable_wp5jWNFslbbLbnnhIw1vqA_pbUQBZUs',
+    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  window.pcaSb = sb;
+  const $ = (s) => document.querySelector(s);
+  const q = async (p) => { const { data, error } = await p; if (error) throw new Error(error.message); return data; };
+  const slug = (c) => String(c).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'coach';
+  let me = null;
+
+  const gate = (msg) => { $('#gate').hidden = false; $('#app').hidden = true; $('#gate-msg').textContent = msg || ''; };
+
+  async function start() {
+    const { data } = await sb.auth.getSession();
+    const user = data && data.session && data.session.user;
+    if (!user) return gate('');
+    me = await q(sb.from('coaches').select('id,name,nickname,is_admin,lead_team,approved').eq('id', user.id).maybeSingle()).catch(() => null);
+    if (!me || !(me.is_admin || me.lead_team)) {
+      $('#gate').hidden = false; $('#app').hidden = true;
+      $('#gate-form').hidden = true; $('#gate-out').hidden = false;
+      $('#gate-msg').textContent = 'The Command Center is for Andrés and the head coaches. Your coach view is in the PCA app.';
+      return;
+    }
+    window.pcaLead = me.is_admin ? null : me.lead_team;
+    $('#gate').hidden = true; $('#app').hidden = false;
+    $('#who').textContent = 'Signed in as ' + me.name + (me.is_admin ? ' · all teams' : ' · Team ' + me.lead_team);
+    if (window.pcaLead) {
+      document.querySelectorAll('#teams button').forEach((b) => { b.hidden = b.dataset.team !== 'Team ' + window.pcaLead; });
+    }
+    load();
+  }
+
+  async function load() {
+    const fail = (n) => (e) => { console.error(n, e); window.pcaSet(n, 'error', null); };
+    fetch('badges.csv').then((r) => r.text()).then((t) => window.pcaSet('badges', 'ok', d3.csvParse(t))).catch(fail('badges'));
+    q(sb.from('pca_reviews').select('*').order('month')).then((rows) => {
+      window.pcaSet('reviews', 'ok', rows);
+      fillCoachPick();
+      if (window.pcaLead) { const b = document.querySelector('#teams button[data-team="Team ' + window.pcaLead + '"]'); if (b) b.click(); }
+    }).catch(fail('reviews'));
+    q(sb.from('pca_badges_earned').select('coach,badge_id,earned_on')).then((r) => window.pcaSet('earned', 'ok', r.map((e) => ({ ...e, earned_on: String(e.earned_on || '') })))).catch(fail('earned'));
+    loadTargets();
+    Promise.all([
+      q(sb.rpc('pca_course_board')),
+      q(sb.from('course_lessons').select('id,module_id')),
+      q(sb.from('course_modules').select('id').eq('published', true)),
+    ]).then(([board, lessons, mods]) => {
+      const rows = board.filter((r) => !window.pcaLead || r.team === window.pcaLead).map((r) => ({
+        coach: r.name, team: r.team, xp: r.xp, lessons_done: r.lessons, tasks_done: r.tasks, quizzes_passed: r.quizzes,
+        perfect_quizzes: r.perfects, modules_done: r.modules, live_attended: r.live, lessons_total: lessons.length,
+        modules_total: mods.length, ship_name: (r.ship && r.ship.name) || null,
+        last_active: r.last_at ? new Date(r.last_at).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) : null,
+      }));
+      window.pcaSet('courseProgress', 'ok', rows);
+    }).catch(fail('courseProgress'));
+    q(sb.from('live_sessions').select('*').order('starts_at')).then((rows) => {
+      const fmt = (d) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value])); return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute; };
+      window.pcaSet('liveSessions', 'ok', rows.map((r) => {
+        const s = new Date(r.starts_at);
+        return { id: r.id, starts_pt: fmt(s), guest_name: r.guest_name, guest_title: r.guest_title, topic: r.topic, meet_url: r.meet_url, replay_url: r.replay_url,
+          status: s.getTime() + r.duration_min * 60000 >= Date.now() ? 'Upcoming' : 'Past' };
+      }));
+    }).catch(fail('liveSessions'));
+  }
+
+  async function loadTargets() {
+    try {
+      const rows = await q(sb.from('pca_targets').select('*'));
+      const as = (k) => rows.filter((r) => r.kind === k).map((r) => ({ ...r.data, id: r.id }));
+      window.pcaSet('coachTargets', 'ok', as('coach'));
+      window.pcaSet('scoreTargets', 'ok', as('score'));
+    } catch (e) { console.error(e); window.pcaSet('coachTargets', 'error', null); window.pcaSet('scoreTargets', 'error', null); }
+  }
+
+  function fillCoachPick() {
+    const R = dash.data('roster');
+    if (R.status !== 'ok') return;
+    const names = R.data.map((r) => r.coach);
+    if (!window.pcaLead) names.push('Andres');
+    document.querySelectorAll('#coach-pick').forEach((sel) => {
+      sel.replaceChildren(...names.map((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n === 'Andres' ? 'Andres (head coach)' : n; return o; }));
+      if (!names.includes(window.pcaCoach)) window.pcaCoach = names[0];
+      sel.value = window.pcaCoach;
+    });
+    window.pcaRefresh();
+  }
+
+  // Targets tab saves here instead of the Claude dashboard's store.
+  window.pcaSave = async (path, row) => {
+    const [, coll, id] = path.split('/');
+    const kind = coll === 'score_targets' ? 'score' : 'coach';
+    let team = null;
+    if (kind === 'coach' && id !== 'every-coach') {
+      const R = dash.data('roster');
+      const r = R.status === 'ok' && R.data.find((x) => slug(x.coach) === id);
+      team = r ? String(r.team).replace(/^Team /, '') : null;
+    }
+    await q(sb.from('pca_targets').upsert({ id, kind, team, data: row, updated_at: new Date().toISOString() }));
+    await loadTargets();
+  };
+
+  // Sign-in form
+  $('#gate-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('#g-email').value.trim().toLowerCase(), password = $('#g-pass').value;
+    $('#gate-msg').textContent = 'Signing in…';
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) { $('#gate-msg').textContent = /invalid/i.test(error.message) ? 'Wrong email or password.' : error.message; return; }
+    $('#g-pass').value = '';
+    start();
+  });
+  $('#g-google').addEventListener('click', async () => {
+    await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/command/' } });
+  });
+  const out = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
+  $('#signout').addEventListener('click', out);
+  $('#gate-out').addEventListener('click', out);
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' && !me) start(); });
+  start();
+})();
+
+</script>
+</body></html>
