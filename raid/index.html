@@ -124,6 +124,12 @@
   #gate a { color: #2fe37a; }
   /* Phones: weapon buttons wrap onto two rows. */
   @media (max-width: 700px) { #weap { flex-wrap: wrap; gap: 6px; padding: 0 8px; } #weap button { flex: 1 1 22%; padding: 9px 2px; font-size: 10px; letter-spacing: 0; } }
+  .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+  .si { border: 1px solid #1f3a2a; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; background: #0b120e; }
+  .si b { font-size: 13px; } .si span { font-size: 12px; color: #9dbfaa; } .si i { color: #ffcc4d; font-style: normal; } .si em { font-style: normal; font-size: 12px; color: #6f8f7c; }
+  .si button { background: linear-gradient(#ffcc4d, #d9921a); color: #2a1600; border: 0; border-radius: 9px; padding: 7px; font-weight: 800; font-size: 12px; } .si button:disabled { background: #1a2a20; color: #6f8f7c; }
+  #mentor select, #mentor input { width: 100%; box-sizing: border-box; background: #0b0f0d; border: 1px solid #2a4a36; color: #e7fff0; border-radius: 10px; padding: 10px; font-size: 15px; margin: 4px 0; }
+  .mrow { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
 </style>
 </head>
 <body>
@@ -142,7 +148,9 @@
   <div class="card" id="shout" style="display:none"></div>
   <div class="card" id="chal" style="display:none"></div>
   <div class="card" id="trainc" style="display:none"></div>
+  <div class="card" id="shopc" style="display:none"></div>
   <div class="card" id="shipc" style="display:none"></div>
+  <div class="card" id="mentor" style="display:none"></div>
   <div class="card" id="stock"></div>
   <div class="card">
     <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="team">TEAM</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button><button data-tab="ach" id="achTab">BADGES</button></div>
@@ -158,6 +166,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261220f"></script>
+<script src="raid.js?v=20261220h"></script>
 </body>
 </html>
