@@ -36,6 +36,14 @@
     #keys { display: block !important; }
   }
   #keys { display: none; text-align: center; color: #6f8f7c; font: 12px monospace; margin-top: 8px; }
+  #sb { background: linear-gradient(#bfe6ff, #5aa9ff) !important; color: #041a33 !important; font-weight: 900; }
+  #def { position: fixed; left: 0; right: 0; bottom: 18px; justify-content: center; gap: 10px; }
+  #def button { background: #2b1a05; border: 2px solid #ffcc4d; color: #ffdf7a; border-radius: 14px; padding: 14px 20px; font-weight: 900; font-size: 16px; touch-action: none; }
+  #defend { border-color: #ff4d5e; background: #2a0a0e; animation: pulse 1.2s infinite; } #defend .big { margin-top: 10px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 22px rgba(255,77,94,.55); } }
+  #trainc .oplf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; } #trainc .oplf label:first-child { grid-column: 1 / -1; }
+  #trainc label { font-size: 12px; color: #9dbfaa; display: flex; flex-direction: column; gap: 4px; } #trainc input { width: 100%; box-sizing: border-box; min-width: 0; background: #0b0f0d; border: 1px solid #2a4a36; color: #e7fff0; border-radius: 8px; padding: 8px; font-size: 15px; }
+  #trainc summary { cursor: pointer; color: #9dffc8; margin-top: 8px; } #trainc .grid { grid-template-columns: repeat(3, 1fr); }
   #chal { border-color: #b8860b; background: linear-gradient(#1a1405, #0b0f0d); }
   #chal h2 { color: #ffd34d; margin: 0 0 4px; } #chal .crow { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #2a2410; font-size: 14px; }
   #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
@@ -85,7 +93,9 @@
   <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. Rocket fuel sets how many raids you get a day; your ammo stockpile defends you. Teammates can lend support or add firepower.</p>
   <p id="left"></p>
   <div class="card" id="mine"></div>
+  <div class="card" id="defend" style="display:none"></div>
   <div class="card" id="chal" style="display:none"></div>
+  <div class="card" id="trainc" style="display:none"></div>
   <div class="card" id="stock"></div>
   <div class="card">
     <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="team">TEAM</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button></div>
@@ -95,8 +105,9 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button></div>
-  <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM</div>
+  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button></div>
+  <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">🎯 FIRE MAIN GUN</button><button id="drr">▶</button></div>
+  <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · 7 Sonic bomb</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
