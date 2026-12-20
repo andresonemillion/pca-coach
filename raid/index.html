@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02060a">
+<title>Spaceport Raids · Powerlifting Coach Academy</title>
+<link rel="icon" href="/logo-small.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: #02060a; color: #e9f6ff; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  #lobby { max-width: 640px; margin: 0 auto; padding: 16px 16px 60px; }
+  .nav { display: flex; gap: 8px; margin-bottom: 14px; }
+  .nav button { background: rgba(2,10,6,.75); color: #b6ffd6; border: 1px solid #1f5a3a; border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+  body.embed .nav { padding-right: 150px; }
+  h1 { font-size: 26px; margin: 4px 0 2px; letter-spacing: 1px; color: #e9f6ff; text-shadow: 0 0 14px rgba(47,227,122,.5); }
+  h2 { margin: 0 0 6px; font-size: 19px; color: #b6ffd6; }
+  .card { background: #06140c; border: 1px solid #1f5a3a; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .sub { color: #9fb8a8; font-size: 13px; line-height: 1.45; }
+  .row.top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .gold { font-size: 24px; font-weight: 800; color: #f5c542; text-align: right; }
+  .gold span { display: block; font-size: 11px; color: #9fb8a8; font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .st { background: rgba(47,227,122,.08); border-radius: 12px; padding: 8px 4px; text-align: center; }
+  .st b { display: block; font-size: 20px; color: #b6ffd6; } .st span { display: block; font-size: 11px; } .st i { display: block; font-size: 9px; color: #9fb8a8; font-style: normal; }
+  .dmg { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .bar { flex: 1; min-width: 120px; height: 8px; background: #3a1a1a; border-radius: 8px; overflow: hidden; } .bar div { height: 100%; background: #2fe37a; }
+  .dmg button, .tg button { background: linear-gradient(#ff7a5c, #ff4d5e); color: #fff; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; }
+  .dmg button { background: linear-gradient(#ffd66b, #f5c542); color: #3a2a00; }
+  .tg { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #12301f; }
+  .tg em { color: #7dffc4; font-style: normal; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tabs button { flex: 1; background: transparent; color: #9fb8a8; border: 1px solid #1f5a3a; border-radius: 999px; padding: 7px; font-size: 12px; letter-spacing: 1px; }
+  .tabs button.on { background: #2fe37a; color: #022010; border-color: #2fe37a; font-weight: 800; }
+  .hrow { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid #12301f; font-size: 13px; }
+  .hrow.me { color: #f5c542; font-weight: 700; }
+  #left { color: #7dffc4; font-size: 13px; margin: 4px 0 0; }
+  #battle { display: none; position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; position: fixed; inset: 0; }
+  #bname { position: fixed; top: 10px; left: 12px; font-weight: 800; color: #ff7a5c; text-shadow: 0 0 10px #000; }
+  #weap { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 0 14px; }
+  #weap button { flex: 1; padding: 16px 8px; border-radius: 16px; border: 2px solid #5a3a1a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; letter-spacing: 1px; touch-action: none; }
+  #weap button.ready { border-color: #ffbf00; color: #ffe7b0; background: rgba(255,154,31,.25); box-shadow: 0 0 16px rgba(255,154,31,.4); }
+  #modal, #gate { position: fixed; inset: 0; background: rgba(1,6,3,.82); display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
+  #modalBody, #gateBox { background: #06140c; border: 1px solid #1f5a3a; border-radius: 20px; padding: 20px; width: min(480px, 100%); box-shadow: 0 0 40px rgba(255,77,94,.2); }
+  #modalBody > button:not(.big) { display: block; width: 100%; margin-top: 8px; background: transparent; color: #9fb8a8; border: 1px solid #1f5a3a; border-radius: 12px; padding: 11px; }
+  button.big { display: block; width: 100%; margin-top: 12px; background: linear-gradient(#ff7a5c, #ff4d5e); color: #fff; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; letter-spacing: 1px; }
+  .stars { font-size: 42px; color: #f5c542; text-align: center; letter-spacing: 6px; }
+  #gate a { color: #2fe37a; }
+</style>
+</head>
+<body>
+<div id="lobby">
+  <div class="nav"><button id="exit">‹ Exit</button><button id="sky">🚀 Skybreaker</button></div>
+  <h1>⚔️ SPACEPORT RAIDS</h1>
+  <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. One raid a day.</p>
+  <p id="left"></p>
+  <div class="card" id="mine"></div>
+  <div class="card">
+    <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button></div>
+    <div id="targets"></div><div id="hist" style="display:none"></div><div id="board" style="display:none"></div>
+  </div>
+</div>
+<div id="battle">
+  <canvas id="cv"></canvas>
+  <div id="bname"></div>
+  <div id="weap"><button id="rk">ROCKETS</button><button id="ms">MISSILE</button></div>
+</div>
+<div id="modal"><div id="modalBody"></div></div>
+<div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
+<script src="raid.js"></script>
+</body>
+</html>
