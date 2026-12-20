@@ -71,7 +71,7 @@
   .bnt button { background: linear-gradient(#2fe37a, #1aa85a); color: #022010; border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 800; } .bnt button:disabled { background: #1a2a20; color: #6f8f7c; }
   .bossbar { position: relative; height: 22px; background: #2a0a24; border-radius: 11px; overflow: hidden; border: 1px solid #ff4df0; margin-top: 8px; }
   .bossbar div { height: 100%; background: linear-gradient(90deg, #ff2e7a, #ff4df0); } .bossbar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
-  #bossc { border-color: #ff4df0; } .big.boss { background: linear-gradient(#ff4df0, #8b3dff) !important; margin-top: 10px; }
+  #bossc { border-color: #ff4df0; } .beast { border: 1px solid var(--bc); border-radius: 14px; padding: 10px 12px; margin-top: 10px; background: rgba(255,255,255,.02); } .beast .bossbar { border-color: var(--bc); } .beast b { color: var(--bc); } .big.boss { background: linear-gradient(#ff4df0, #8b3dff) !important; margin-top: 10px; }
   .crow2 { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #16301f; font-size: 14px; } .crow2.me { color: #ffcc4d; font-weight: 800; }
   .war { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 10px; align-items: center; padding: 6px 0; } .war i { color: #6f8f7c; font-size: 11px; font-style: normal; }
   .shtxt { white-space: pre-wrap; background: #0b120e; border: 1px solid #1f3a2a; border-radius: 10px; padding: 10px; font-size: 13px; color: #cfe; }
@@ -169,11 +169,11 @@
   <canvas id="cv"></canvas>
   <div id="bname"></div>
   <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button><button id="sp1" style="display:none">⚡ SHIELD BREAKER</button><button id="sp2" style="display:none">💣 BUNKER BUSTER</button></div>
-  <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">🎯 FIRE MAIN GUN</button><button id="drr">▶</button></div>
+  <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">⚡ FIRE RAILGUN</button><button id="drr">▶</button></div>
   <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · 7 Sonic bomb · 8 or T Target train · 9 Shield breaker · 0 Bunker buster · Z X C F Q Y U I O P superweapons</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261220l"></script>
+<script src="raid.js?v=20261220o"></script>
 </body>
 </html>
