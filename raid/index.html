@@ -40,7 +40,8 @@
   #battle { display: none; position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas { display: block; position: fixed; inset: 0; }
   #bname { position: fixed; top: 10px; left: 12px; font-weight: 800; color: #ff7a5c; text-shadow: 0 0 10px #000; }
-  #weap { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 0 14px; }
+  .basepic svg { width: 100%; height: auto; display: block; border-radius: 14px; margin: 10px 0; }
+  #weap { position: fixed; left: 0; right: 0; max-width: 900px; margin: 0 auto; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 0 14px; }
   #weap button { flex: 1; padding: 16px 8px; border-radius: 16px; border: 2px solid #5a3a1a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; letter-spacing: 1px; touch-action: none; }
   #weap button.ready { border-color: #ffbf00; color: #ffe7b0; background: rgba(255,154,31,.25); box-shadow: 0 0 16px rgba(255,154,31,.4); }
   #modal, #gate { position: fixed; inset: 0; background: rgba(1,6,3,.82); display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
@@ -66,7 +67,7 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="rk">ROCKETS</button><button id="ms">MISSILE</button></div>
+  <div id="weap"><button id="dr">DRONES</button><button id="rk">ROCKETS</button><button id="ms">MISSILE</button></div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
