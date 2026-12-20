@@ -87,6 +87,9 @@
   #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
   #chal .prize div { flex: 1; border: 1px solid #3a3215; border-radius: 12px; padding: 10px; font-size: 13px; color: #e8dcb0; }
   #chal .prize b { display: block; font-size: 15px; color: #fff; } .pick { display: flex; gap: 8px; margin-top: 10px; } .pick button { flex: 1; }
+  #mop { background: linear-gradient(#3a4148, #14181c) !important; color: #ffd76a !important; font-weight: 900; border: 1px solid #ffd76a !important; }
+  .gi.prem { border: 1px solid #ffd76a; background: linear-gradient(135deg, rgba(255,215,106,0.12), rgba(40,30,0,0.4)); }
+  .premt { font-size: 10px; letter-spacing: .1em; color: #1a1200; background: #ffd76a; border-radius: 4px; padding: 1px 5px; }
   #ic { background: linear-gradient(#ffe14d, #ff7a1f) !important; color: #2a0a00 !important; font-weight: 900; }
   .tg .btns { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
   .tg button.team { background: linear-gradient(#7c6bff, #4d5bff); }
@@ -208,12 +211,12 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="pc">PLASMA CASTER</button><button id="sd">💥 SELF-DESTRUCT</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button><button id="sp1" style="display:none">⚡ SHIELD BREAKER</button><button id="sp2" style="display:none">💣 BUNKER BUSTER</button></div>
+  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="pc">PLASMA CASTER</button><button id="sd">💥 SELF-DESTRUCT</button><button id="mop" style="display:none">💣 MOP</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button><button id="sp1" style="display:none">⚡ SHIELD BREAKER</button><button id="sp2" style="display:none">💣 BUNKER BUSTER</button></div>
   <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">⚡ FIRE RAILGUN</button><button id="drr">▶</button><button id="demp" style="display:none">🌀 EMP</button><button id="dbk">📣 CALL BACKUP</button><span id="dhelp" style="display:none;color:#ffcc4d;font-weight:800;align-self:center;text-align:center;flex:1">🎯 Tap the sky to fire flak bursts</span></div>
   <div id="keys">Move: arrows / WASD · Plasma caster fires itself · K Self-destruct · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · 7 Sonic bomb · 8 or T Target train · 9 Shield breaker · 0 Bunker buster · Z X C F Q superweapons</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261222u"></script>
+<script src="raid.js?v=20261222v"></script>
 </body>
 </html>
