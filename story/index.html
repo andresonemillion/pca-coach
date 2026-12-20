@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Share your badge · Powerlifting Coach Academy</title>
+<style>
+  body { margin: 0; background: #050806; color: #e7fff0; font-family: -apple-system, system-ui, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 18px 14px 40px; }
+  h1 { font-size: 18px; letter-spacing: 2px; color: #9dffc8; margin: 4px 0 12px; }
+  #img { width: min(92vw, 420px); aspect-ratio: 9/16; border-radius: 18px; border: 1px solid #2a5a3e; background: #0b120e; object-fit: contain; }
+  #cv { display: none; } p { color: #8aa898; font-size: 14px; max-width: 420px; text-align: center; }
+  .row { display: flex; gap: 10px; width: min(92vw, 420px); } button, a.b { flex: 1; border: 0; border-radius: 14px; padding: 15px; font-weight: 800; font-size: 16px; text-align: center; text-decoration: none; }
+  #share { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); color: #fff; } #share:disabled { opacity: .5; }
+  a.b { background: transparent; border: 1px solid #2fe37a; color: #9dffc8; }
+</style></head><body>
+<h1>📸 SHARE TO YOUR STORY</h1>
+<img id="img" alt="Your story card"><canvas id="cv"></canvas>
+<p id="msg">Making your story card…</p>
+<div class="row"><button id="share" disabled>📸 Share</button><a class="b" id="dl">⬇ Save</a></div>
+<script src="story.js?v=1"></script>
+</body></html>
