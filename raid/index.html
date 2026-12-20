@@ -41,6 +41,12 @@
   canvas { display: block; position: fixed; inset: 0; }
   #bname { position: fixed; top: 10px; left: 12px; font-weight: 800; color: #ff7a5c; text-shadow: 0 0 10px #000; }
   .basepic svg { width: 100%; height: auto; display: block; border-radius: 14px; margin: 10px 0; }
+  .res { display: grid; grid-template-columns: 1fr 110px 54px; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+  .res i { color: #6f8f7c; font-style: normal; font-size: 11px; margin-left: 4px; } .res em { font-style: normal; text-align: right; font-weight: 800; }
+  .res .bar { height: 8px; min-width: 0; background: #1d2a24; } .two { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .two button { padding: 9px 10px; font-size: 12px; }
+  button.ghost { background: transparent; border: 1px solid #2fe37a; color: #9dffc8; }
+  .give { display: grid; grid-template-columns: 1fr 40px 48px 40px; align-items: center; gap: 8px; margin: 8px 0; } .give i { display: block; color: #6f8f7c; font-style: normal; font-size: 11px; }
+  .give b { text-align: center; } .give button { padding: 8px 0; }
   #weap { position: fixed; left: 0; right: 0; max-width: 900px; margin: 0 auto; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 0 14px; }
   #weap button { flex: 1; padding: 16px 8px; border-radius: 16px; border: 2px solid #5a3a1a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; letter-spacing: 1px; touch-action: none; }
   #weap button.ready { border-color: #ffbf00; color: #ffe7b0; background: rgba(255,154,31,.25); box-shadow: 0 0 16px rgba(255,154,31,.4); }
@@ -56,12 +62,13 @@
 <div id="lobby">
   <div class="nav"><button id="exit">‹ Exit</button><button id="sky">🚀 Skybreaker</button></div>
   <h1>⚔️ SPACEPORT RAIDS</h1>
-  <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. One raid a day.</p>
+  <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. Rocket fuel sets how many raids you get a day; your ammo stockpile defends you. Teammates can lend support or add firepower.</p>
   <p id="left"></p>
   <div class="card" id="mine"></div>
+  <div class="card" id="stock"></div>
   <div class="card">
-    <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button></div>
-    <div id="targets"></div><div id="hist" style="display:none"></div><div id="board" style="display:none"></div>
+    <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="team">TEAM</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button></div>
+    <div id="targets"></div><div id="team" style="display:none"></div><div id="hist" style="display:none"></div><div id="board" style="display:none"></div>
   </div>
 </div>
 <div id="battle">
