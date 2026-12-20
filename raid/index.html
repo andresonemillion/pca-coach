@@ -64,6 +64,21 @@
   .shipline { display: flex; align-items: center; gap: 14px; margin: 10px 0; } .shipline img { width: 92px; height: 92px; transform: rotate(90deg); filter: drop-shadow(0 0 10px #2fe37a55); }
   .shipline img.wreck { filter: grayscale(1) brightness(.5); transform: rotate(120deg); } .shipline .bar { height: 12px; background: #1a2a20; border-radius: 6px; overflow: hidden; } .shipline .bar div { height: 100%; }
   #shipc .two { display: flex; gap: 8px; } #shipc .two button { flex: 1; }
+  .evt { border-color: #ffcc4d; background: linear-gradient(90deg, #2a1d05, #0b0f0d); color: #ffe7a8; }
+  .bnt { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #16301f; } .bnt b { font-size: 14px; } .bnt.claimed { opacity: .55; }
+  .bnt button { background: linear-gradient(#2fe37a, #1aa85a); color: #022010; border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 800; } .bnt button:disabled { background: #1a2a20; color: #6f8f7c; }
+  .bossbar { position: relative; height: 22px; background: #2a0a24; border-radius: 11px; overflow: hidden; border: 1px solid #ff4df0; margin-top: 8px; }
+  .bossbar div { height: 100%; background: linear-gradient(90deg, #ff2e7a, #ff4df0); } .bossbar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+  #bossc { border-color: #ff4df0; } .big.boss { background: linear-gradient(#ff4df0, #8b3dff) !important; margin-top: 10px; }
+  .crow2 { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #16301f; font-size: 14px; } .crow2.me { color: #ffcc4d; font-weight: 800; }
+  .war { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 10px; align-items: center; padding: 6px 0; } .war i { color: #6f8f7c; font-size: 11px; font-style: normal; }
+  .shtxt { white-space: pre-wrap; background: #0b120e; border: 1px solid #1f3a2a; border-radius: 10px; padding: 10px; font-size: 13px; color: #cfe; }
+  #shout .two, #bounty .two { display: flex; gap: 8px; } #shout .two button { flex: 1; }
+  .streak { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: #1a1405; color: #ffd27a; font-size: 13px; } .streak.bad { background: #2a0a0e; color: #ff9aa4; }
+  .bp { margin-top: 10px; } .bp div { display: flex; gap: 6px; margin: 4px 0; } .bp button { flex: 1; background: #0b120e; border: 1px solid #2a5a3e; color: #9dffc8; border-radius: 10px; padding: 8px 4px; font-size: 13px; } .bp button.on { background: #2fe37a; color: #022010; font-weight: 800; }
+  .bd { font-size: 11px; color: #9dbfaa; } .bd.up { color: #ffcc4d; } .bd.dn { color: #ff9aa4; }
+  .tg button.rev { background: linear-gradient(#ff4d5e, #8b0d1e); }
+  .lvl { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .lv { font-weight: 900; font-size: 12px; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
   #chal { border-color: #b8860b; background: linear-gradient(#1a1405, #0b0f0d); }
   #chal h2 { color: #ffd34d; margin: 0 0 4px; } #chal .crow { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #2a2410; font-size: 14px; }
   #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
@@ -112,8 +127,14 @@
   <h1>⚔️ SPACEPORT RAIDS</h1>
   <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. Rocket fuel sets how many raids you get a day; your ammo stockpile defends you. Teammates can lend support or add firepower.</p>
   <p id="left"></p>
+  <div class="card evt" id="event" style="display:none"></div>
+  <div class="card" id="bounty" style="display:none"></div>
   <div class="card" id="mine"></div>
   <div class="card" id="defend" style="display:none"></div>
+  <div class="card" id="bossc" style="display:none"></div>
+  <div class="card" id="warc" style="display:none"></div>
+  <div class="card" id="seasonc" style="display:none"></div>
+  <div class="card" id="shout" style="display:none"></div>
   <div class="card" id="chal" style="display:none"></div>
   <div class="card" id="trainc" style="display:none"></div>
   <div class="card" id="shipc" style="display:none"></div>
@@ -132,6 +153,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261219l"></script>
+<script src="raid.js?v=20261219n"></script>
 </body>
 </html>
