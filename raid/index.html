@@ -168,6 +168,7 @@
   .bgrp { display: flex; gap: 6px; margin-top: 6px; } .bgrp button { flex: 1; padding: 9px 6px; font-weight: 800; border-radius: 10px; border: 0; } .bgrp .pcar { background: linear-gradient(#b48cff, #6a3fd0); color: #fff; } .bgrp button:disabled { opacity: .45; }
   .ally { font-weight: 900; color: #7dffb0; border: 1px solid #7dffb055; border-radius: 9px; padding: 6px 10px; }
   .gshop { display: grid; gap: 8px; margin-top: 10px; } .gi { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #ffffff0a; border: 1px solid #ffffff14; } .gi > div { flex: 1; } .gic { font-size: 22px; } .gi button { white-space: nowrap; background: linear-gradient(#ffdf7a, #d99a1a); color: #2a1600; border: 0; border-radius: 9px; padding: 7px 10px; font-weight: 800; } .gi button:disabled { opacity: .45; }
+  .erow { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid #ffffff10; font-size: 13px; } .erow i { font-style: normal; color: #9fb8a8; font-size: 11px; } .erow b.pos { color: #7dffb0; } .erow b.neg { color: #ff8a7a; } .erow.tot { font-weight: 900; border-top: 1px solid #ffffff33; }
 </style>
 </head>
 <body>
@@ -199,6 +200,7 @@
   <div class="card" id="stock"></div>
   <div class="card" id="shout" style="display:none"></div>
   <div class="card" id="vaultc" style="display:none"></div>
+  <div class="card" id="econc" style="display:none"></div>
   <div class="card" id="shopc" style="display:none"></div>
   <div class="card" id="superc" style="display:none"></div>
 </div>
@@ -211,6 +213,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261222o"></script>
+<script src="raid.js?v=20261222p"></script>
 </body>
 </html>
