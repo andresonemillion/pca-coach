@@ -142,6 +142,15 @@
   .phead b { display: block; font-size: 17px; color: var(--p1); letter-spacing: .5px; } .phead .sub { font-size: 12px; }
   .orb { width: 36px; height: 36px; flex: none; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff8 0, var(--p1) 22%, var(--p2) 78%); box-shadow: 0 0 16px color-mix(in srgb, var(--p1) 60%, transparent); position: relative; }
   .orb.ring::after { content: ''; position: absolute; left: -9px; right: -9px; top: 13px; height: 9px; border: 2px solid color-mix(in srgb, var(--p1) 80%, #fff); border-radius: 50%; transform: rotate(-16deg); }
+  /* Phone sideways: weapon buttons stack in a column on the right edge. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    #battle #weap { left: auto; right: 0; top: 6px; bottom: 6px; width: 132px; max-width: none; margin: 0; flex-direction: column; flex-wrap: nowrap; overflow-y: auto; gap: 5px;
+      padding: 0 max(6px, env(safe-area-inset-right)) 0 6px; -webkit-overflow-scrolling: touch; }
+    #battle #weap button, #battle #weap button.swb { flex: 0 0 auto; padding: 8px 2px; font-size: 9px; letter-spacing: 0; border-radius: 10px; }
+    #battle .swbreak { display: none; }
+    #bname { font-size: 12px; top: 4px; } #keys { display: none !important; }
+    body.embed #battle #weap { top: 52px; }
+  }
 </style>
 </head>
 <body>
@@ -180,6 +189,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261221c"></script>
+<script src="raid.js?v=20261221e"></script>
 </body>
 </html>
