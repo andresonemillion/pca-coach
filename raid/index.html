@@ -61,6 +61,9 @@
   .toast div { padding: 3px 0; font-size: 13px; color: #cfe; } .toast span { color: #8aa898; } .toast.out { opacity: 0; transform: translate(-50%, -20px); }
   .tshare { margin-top: 6px; width: 100%; background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); color: #fff; border: 0; border-radius: 10px; padding: 9px; font-weight: 800; }
   .ach.got { cursor: pointer; } .ghostlink { color: #9dffc8; margin: 0 10px; }
+  .shipline { display: flex; align-items: center; gap: 14px; margin: 10px 0; } .shipline img { width: 92px; height: 92px; transform: rotate(90deg); filter: drop-shadow(0 0 10px #2fe37a55); }
+  .shipline img.wreck { filter: grayscale(1) brightness(.5); transform: rotate(120deg); } .shipline .bar { height: 12px; background: #1a2a20; border-radius: 6px; overflow: hidden; } .shipline .bar div { height: 100%; }
+  #shipc .two { display: flex; gap: 8px; } #shipc .two button { flex: 1; }
   #chal { border-color: #b8860b; background: linear-gradient(#1a1405, #0b0f0d); }
   #chal h2 { color: #ffd34d; margin: 0 0 4px; } #chal .crow { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #2a2410; font-size: 14px; }
   #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
@@ -113,6 +116,7 @@
   <div class="card" id="defend" style="display:none"></div>
   <div class="card" id="chal" style="display:none"></div>
   <div class="card" id="trainc" style="display:none"></div>
+  <div class="card" id="shipc" style="display:none"></div>
   <div class="card" id="stock"></div>
   <div class="card">
     <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="team">TEAM</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button><button data-tab="ach" id="achTab">BADGES</button></div>
@@ -128,6 +132,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261219k"></script>
+<script src="raid.js?v=20261219l"></script>
 </body>
 </html>
