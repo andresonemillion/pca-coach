@@ -29,6 +29,19 @@
   .bar { flex: 1; min-width: 120px; height: 8px; background: #3a1a1a; border-radius: 8px; overflow: hidden; } .bar div { height: 100%; background: #2fe37a; }
   .dmg button, .tg button { background: linear-gradient(#ff7a5c, #ff4d5e); color: #fff; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; }
   .dmg button { background: linear-gradient(#ffd66b, #f5c542); color: #3a2a00; }
+  #weap button { position: relative; }
+  @media (hover: hover) and (pointer: fine) {
+    #weap button[data-k]::before { content: attr(data-k); position: absolute; top: -7px; left: -7px; width: 18px; height: 18px; line-height: 18px; border-radius: 5px;
+      background: #0b0f0d; border: 1px solid #2fe37a; color: #b6ffd6; font: 700 11px/18px monospace; }
+    #keys { display: block !important; }
+  }
+  #keys { display: none; text-align: center; color: #6f8f7c; font: 12px monospace; margin-top: 8px; }
+  #chal { border-color: #b8860b; background: linear-gradient(#1a1405, #0b0f0d); }
+  #chal h2 { color: #ffd34d; margin: 0 0 4px; } #chal .crow { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #2a2410; font-size: 14px; }
+  #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
+  #chal .prize div { flex: 1; border: 1px solid #3a3215; border-radius: 12px; padding: 10px; font-size: 13px; color: #e8dcb0; }
+  #chal .prize b { display: block; font-size: 15px; color: #fff; } .pick { display: flex; gap: 8px; margin-top: 10px; } .pick button { flex: 1; }
+  #ic { background: linear-gradient(#ffe14d, #ff7a1f) !important; color: #2a0a00 !important; font-weight: 900; }
   .tg .btns { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
   .tg button.team { background: linear-gradient(#7c6bff, #4d5bff); }
   .tg button.ghost { background: transparent; border: 1px solid #2fe37a; color: #b6ffd6; }
@@ -72,6 +85,7 @@
   <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. Rocket fuel sets how many raids you get a day; your ammo stockpile defends you. Teammates can lend support or add firepower.</p>
   <p id="left"></p>
   <div class="card" id="mine"></div>
+  <div class="card" id="chal" style="display:none"></div>
   <div class="card" id="stock"></div>
   <div class="card">
     <div class="tabs"><button class="on" data-tab="targets">TARGETS</button><button data-tab="team">TEAM</button><button data-tab="hist">RAID LOG</button><button data-tab="board">MONTH BOARD</button></div>
@@ -81,7 +95,8 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button></div>
+  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button></div>
+  <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
