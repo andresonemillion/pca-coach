@@ -152,6 +152,10 @@
     body.embed #battle #weap { top: 52px; }
   }
   #weap button#sd.ready { border-color: #ff3b30; color: #ffd0cc; background: rgba(255,59,48,.18); box-shadow: 0 0 14px rgba(255,59,48,.35); } #weap button#sd.arm { background: #ff3b30; color: #fff; animation: sdpulse .4s infinite alternate; } @keyframes sdpulse { to { opacity: .6; } }
+  .flair { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
+  .flair.mm { color: #1a0b2e; background: linear-gradient(90deg, #ffe680, #c08bff, #7fd8ff); box-shadow: 0 0 10px rgba(192,139,255,.55); }
+  .flair.hc { color: #2a1d00; background: linear-gradient(90deg, #ffd66b, #f5c542); box-shadow: 0 0 10px rgba(245,197,66,.45); }
+  .mmname { background: linear-gradient(90deg, #ffe680, #c08bff, #7fd8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 </style>
 </head>
 <body>
@@ -190,6 +194,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261221l"></script>
+<script src="raid.js?v=20261221m"></script>
 </body>
 </html>
