@@ -50,7 +50,7 @@
   .av { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: #0b2316; border: 1.5px solid #1d3a2a; color: #9dffc8; font-style: normal; font-weight: 800; }
   .av.ig { border-color: #2fe37a; } .av img { width: 100%; height: 100%; object-fit: cover; } .tg .who { flex: 1; }
   #weap { position: fixed; left: 0; right: 0; max-width: 900px; margin: 0 auto; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 0 14px; }
-  #weap button { flex: 1; padding: 16px 8px; border-radius: 16px; border: 2px solid #5a3a1a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; letter-spacing: 1px; touch-action: none; }
+  #weap button { flex: 1; min-width: 0; padding: 14px 4px; font-size: 11px; border-radius: 16px; border: 2px solid #5a3a1a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; letter-spacing: 1px; touch-action: none; }
   #weap button.ready { border-color: #ffbf00; color: #ffe7b0; background: rgba(255,154,31,.25); box-shadow: 0 0 16px rgba(255,154,31,.4); }
   #modal, #gate { position: fixed; inset: 0; background: rgba(1,6,3,.82); display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
   #modalBody, #gateBox { background: #06140c; border: 1px solid #1f5a3a; border-radius: 20px; padding: 20px; width: min(480px, 100%); box-shadow: 0 0 40px rgba(255,77,94,.2); }
@@ -76,7 +76,7 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="dr">DRONES</button><button id="rk">ROCKETS</button><button id="ms">MISSILE</button></div>
+  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button></div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
