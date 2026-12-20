@@ -12,6 +12,8 @@
   button { font: inherit; cursor: pointer; }
   button:disabled { opacity: .4; cursor: default; }
   #lobby { max-width: 640px; margin: 0 auto; padding: 16px 16px 60px; }
+  /* Inside the phone app the page can't scroll itself, so the lobby scrolls as its own panel. */
+  body.embed #lobby { position: fixed; inset: 0; max-width: none; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 16px max(16px, calc((100vw - 640px) / 2)) calc(80px + env(safe-area-inset-bottom)); box-sizing: border-box; }
   .nav { display: flex; gap: 8px; margin-bottom: 14px; }
   .nav button { background: rgba(2,10,6,.75); color: #b6ffd6; border: 1px solid #1f5a3a; border-radius: 999px; padding: 7px 12px; font-size: 13px; }
   body.embed .nav { padding-right: 150px; }
@@ -153,6 +155,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261219n"></script>
+<script src="raid.js?v=20261220a"></script>
 </body>
 </html>
