@@ -81,6 +81,7 @@
   .bd { font-size: 11px; color: #9dbfaa; } .bd.up { color: #ffcc4d; } .bd.dn { color: #ff9aa4; }
   .tg button.rev { background: linear-gradient(#ff4d5e, #8b0d1e); }
   .lvl { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .lv { font-weight: 900; font-size: 12px; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+  #sp1.ready { background: linear-gradient(#9ff3ff, #2a8fd6) !important; color: #021a2a !important; } #sp2.ready { background: linear-gradient(#ffb04d, #b4451a) !important; color: #2a0a00 !important; }
   #chal { border-color: #b8860b; background: linear-gradient(#1a1405, #0b0f0d); }
   #chal h2 { color: #ffd34d; margin: 0 0 4px; } #chal .crow { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #2a2410; font-size: 14px; }
   #chal .crow.me { color: #ffd34d; font-weight: 800; } #chal .prize { display: flex; gap: 10px; margin-top: 10px; }
@@ -121,6 +122,8 @@
   button.big { display: block; width: 100%; margin-top: 12px; background: linear-gradient(#ff7a5c, #ff4d5e); color: #fff; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; letter-spacing: 1px; }
   .stars { font-size: 42px; color: #f5c542; text-align: center; letter-spacing: 6px; }
   #gate a { color: #2fe37a; }
+  /* Phones: weapon buttons wrap onto two rows. */
+  @media (max-width: 700px) { #weap { flex-wrap: wrap; gap: 6px; padding: 0 8px; } #weap button { flex: 1 1 22%; padding: 9px 2px; font-size: 10px; letter-spacing: 0; } }
 </style>
 </head>
 <body>
@@ -149,12 +152,12 @@
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div>
-  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button></div>
+  <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button><button id="sp1" style="display:none">⚡ SHIELD BREAKER</button><button id="sp2" style="display:none">💣 BUNKER BUSTER</button></div>
   <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">🎯 FIRE MAIN GUN</button><button id="drr">▶</button></div>
-  <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · 7 Sonic bomb · 8 or T Target train</div>
+  <div id="keys">Move: arrows / WASD · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · 7 Sonic bomb · 8 or T Target train · 9 Shield breaker · 0 Bunker buster</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261220d"></script>
+<script src="raid.js?v=20261220f"></script>
 </body>
 </html>
