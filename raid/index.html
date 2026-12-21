@@ -76,6 +76,9 @@
   #yardc .yrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #ffffff12; } #yardc .yrow .who { flex: 1; min-width: 0; } #yardc .yrow button { padding: 7px 10px; font-size: 12px; }
   #yardc .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; } #yardc .w { border: 1px solid #ffffff1a; border-radius: 10px; padding: 7px 8px; font-size: 12px; }
   #yardc .w.own { border-color: #2fe37a88; } #yardc .w.lock { opacity: .55; } #yardc .w button { width: 100%; margin-top: 5px; padding: 6px; font-size: 12px; }
+  #firec .yrow, #yardc .yrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #ffffff12; } #firec .yrow .who { flex: 1; min-width: 0; } #firec .yrow button { padding: 7px 10px; font-size: 12px; }
+  #firec .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; } #firec .w { border: 1px solid #ffffff1a; border-radius: 10px; padding: 7px 8px; font-size: 12px; }
+  #firec .w.own { border-color: #2fe37a88; } #firec .w.sel { border-color: #ffcc4d; box-shadow: 0 0 0 1px #ffcc4d inset; } #firec .w.lock { opacity: .55; } #firec .w button { width: 100%; margin-top: 5px; padding: 6px; font-size: 12px; }
   #shipc .two { display: flex; gap: 8px; } #shipc .two button { flex: 1; }
   .evt { border-color: #ffcc4d; background: linear-gradient(90deg, #2a1d05, #0b0f0d); color: #ffe7a8; }
   .bnt { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #16301f; } .bnt b { font-size: 14px; } .bnt.claimed { opacity: .55; }
@@ -249,7 +252,7 @@
   <p class="sub">Your coaching builds your base. Raid other coaches for gold, defend your own.</p>
   <p id="left"></p>
   <div class="card" id="rankstrip" style="display:none"></div>
-  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="rank">📈 Progress</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
+  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="rank">📈 Progress</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="fire">💥 Firepower</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
   <div class="lgrp" data-g="raid">
   <div class="card evt" id="event" style="display:none"></div>
   <div id="launchb" style="display:none;margin:0 0 12px"></div>
@@ -290,6 +293,9 @@
   <div class="card" id="vaultc" style="display:none"></div>
   <div class="card" id="econc" style="display:none"></div>
   </div>
+  <div class="lgrp" data-g="fire" style="display:none">
+  <div class="card" id="firec" style="display:none"></div>
+  </div>
   <div class="lgrp" data-g="shop" style="display:none">
   <div class="card" id="goldc" style="display:none"></div>
   <div class="card" id="yardc" style="display:none"></div>
@@ -307,6 +313,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261221f"></script>
+<script src="raid.js?v=20261221g"></script>
 </body>
 </html>
