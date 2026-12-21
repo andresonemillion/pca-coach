@@ -23,7 +23,7 @@ c-listening-ear,Athlete care,Athlete experience,Listening Ear,Make a change from
 c-mission-statement,Business and leadership,Leading a team,Mission Statement,Write your coaching mission,10,Head coach
 c-set-your-price,Business and leadership,Leading a team,Set Your Price,Set your coaching price and stand behind it,10,Head coach
 c-separate-accounts,Business and leadership,Running the business,Separate Accounts,Open a business bank account,10,Head coach
-c-weekend-warrior,Daily work,Daily minimum,Weekend Warrior,Hit the daily minimum on a Saturday and Sunday,10,Coach hub
+c-weekend-warrior,Daily work,Daily minimum,Weekend Warrior,Log your day on a Saturday and Sunday,10,Coach hub
 c-personal-thanks,Athlete care,Athlete experience,Personal Thanks,Send every athlete a personal thank-you,10,Head coach
 c-wrong-chat,Just for fun,,Wrong Chat,Send a message to the wrong chat,10,Head coach
 c-youre-on-mute,Just for fun,,You're on Mute,Give a full answer on mute,10,Head coach
@@ -224,19 +224,19 @@ c-liftoff,Daily work,3-2-1s,Liftoff,Send your first 3-2-1,10,Coach hub
 c-birthday-club,Athlete care,Athlete experience,Birthday Club,Remember every athlete birthday for 3 months,10,Head coach
 c-trio,Roster growth,Roster size,Trio,Coach 3 athletes at once,10,Head coach
 c-ten-liftoffs,Daily work,3-2-1s,Ten Liftoffs,Send ten 3-2-1s,10,Coach hub
-c-three-straight,Daily work,Daily minimum,Three Straight,Hit the daily minimum 3 days in a row,10,Coach hub
+c-three-straight,Daily work,Daily minimum,Three Straight,Log your day 3 days in a row,10,Coach hub
 c-third-lecture,Coaching mastery,Lectures,Third Lecture,Attend 3 weekly lectures,10,Coach hub
 c-clean-start,Athlete care,Client inbox,Clean Start,Clear your client inbox 3 days in a row,10,Coach hub
 c-five-liftoffs,Daily work,3-2-1s,Five Liftoffs,Send five 3-2-1s,10,Coach hub
 c-four-lectures-deep,Coaching mastery,Lectures,Four Lectures Deep,Attend 4 weekly lectures,10,Coach hub
 c-week-four-check,Business track,Stage 1: Service,Week Four Check,Run a satisfaction check after week 4,10,Head coach
-c-4-day-run,Daily work,Daily minimum,4 Day Run,Hit the daily minimum 4 days in a row,10,Coach hub
+c-4-day-run,Daily work,Daily minimum,4 Day Run,Log your day 4 days in a row,10,Coach hub
 c-five-lectures,Coaching mastery,Lectures,Five Lectures,Attend 5 weekly lectures,10,Coach hub
 c-first-five,Collection,Badges,First Five,Unlock 5 badges,10,Coach hub
 c-voice-note-podcast,Just for fun,,Voice Note Podcast,Send a voice note longer than 5 minutes,10,Head coach
 c-typo-program,Just for fun,,Typo Program,Program 5 sets of 500 by accident,10,Head coach
 c-five-posts,Daily work,Posts,Five Posts,Publish 5 posts,10,Coach hub
-c-five-straight-days,Daily work,Daily minimum,Five Straight Days,Hit the daily minimum 5 days in a row,10,Coach hub
+c-five-straight-days,Daily work,Daily minimum,Five Straight Days,Log your day 5 days in a row,10,Coach hub
 c-five-clean-days,Athlete care,Client inbox,Five Clean Days,Clear your client inbox 5 days in a row,10,Coach hub
 c-new-coach-welcome,Community,Academy community,New Coach Welcome,Welcome 5 new coaches,10,Head coach
 c-five-interviews,Business track,Stage 2: Offer,Five Interviews,Interview 5 clients for their exact words,10,Head coach
@@ -244,7 +244,7 @@ c-2-week-content-streak,Daily work,Weekly streaks,2 Week Content Streak,Post 5 t
 c-5-perfect-days,Daily work,Perfect days,5 Perfect Days,Complete every daily task on 5 days,10,Coach hub
 c-5-sales-calls,Roster growth,Sales and sign-ups,5 Sales Calls,Take 5 sales calls,10,Head coach
 c-six-lectures-deep,Coaching mastery,Lectures,Six Lectures Deep,Attend 6 weekly lectures,10,Coach hub
-c-6-day-run,Daily work,Daily minimum,6 Day Run,Hit the daily minimum 6 days in a row,10,Coach hub
+c-6-day-run,Daily work,Daily minimum,6 Day Run,Log your day 6 days in a row,10,Coach hub
 c-zeroed-out,Athlete care,Client inbox,Zeroed Out,Clear your client inbox 7 days in a row,10,Coach hub
 c-study-week,Coaching mastery,Daily education,Study Week,Log daily education 7 days in a row,10,Coach hub
 c-seven-strong,Roster growth,Roster size,Seven Strong,Coach 7 athletes at once,10,Head coach
@@ -472,19 +472,19 @@ c-starting-five,Roster growth,Roster size,Starting Five,Coach 5 athletes at once
 c-systems-go,Business and leadership,Running the business,Systems Go,Document 5 repeatable systems,25,Head coach
 c-climber,Daily work,Points and rankings,Climber,Climb 5 places on the board in one week,25,Coach hub
 c-month-five,Business and leadership,Accelerator milestones,Month Five,Finish month 5 of the Accelerator,25,Head coach
-c-week-one-coach,First week,,Week One Coach,Hit the daily minimum 5 days in your first week,25,Coach hub
+c-week-one-coach,First week,,Week One Coach,Log your day 5 days in your first week,25,Coach hub
 c-five-testimonials,Athlete care,Retention and proof,Five Testimonials,Collect 5 athlete testimonials,25,Head coach
 c-evidence-reader,Coaching track,People,Evidence Reader,Read and summarize 5 studies,25,Head coach
 c-five-day-scorecard,Business track,Prelaunch,Five Day Scorecard,Fill in your daily scorecard 5 days straight,25,Head coach
 c-4-week-content-streak,Daily work,Weekly streaks,4 Week Content Streak,Post 5 times a week for 4 weeks in a row,25,Coach hub
-c-seven-straight,Daily work,Daily minimum,Seven Straight,Hit the daily minimum 7 days in a row,25,Coach hub
+c-seven-straight,Daily work,Daily minimum,Seven Straight,Log your day 7 days in a row,25,Coach hub
 c-posting-week,Daily work,Posts,Posting Week,Post 7 days in a row,25,Coach hub
-c-8-day-run,Daily work,Daily minimum,8 Day Run,Hit the daily minimum 8 days in a row,25,Coach hub
+c-8-day-run,Daily work,Daily minimum,8 Day Run,Log your day 8 days in a row,25,Coach hub
 c-nine-lectures-deep,Coaching mastery,Lectures,Nine Lectures Deep,Attend 9 weekly lectures,25,Coach hub
 c-double-figures,Roster growth,Roster size,Double Figures,Coach 10 athletes at once,25,Head coach
 c-ten-conversations,Roster growth,Sales and sign-ups,Ten Conversations,Take 10 sales calls,25,Head coach
 c-ten-lectures,Coaching mastery,Lectures,Ten Lectures,Attend 10 weekly lectures,25,Coach hub
-c-ten-straight-days,Daily work,Daily minimum,Ten Straight Days,Hit the daily minimum 10 days in a row,25,Coach hub
+c-ten-straight-days,Daily work,Daily minimum,Ten Straight Days,Log your day 10 days in a row,25,Coach hub
 c-ten-reels,Marketing,Content,Ten Reels,Post 10 reels,25,Head coach
 c-proof-library,Marketing,Reviews and testimonials,Proof Library,Organize 10 client wins by lifter type,25,Head coach
 c-ten-wins-posted,Community,Academy community,Ten Wins Posted,Post 10 wins,25,Head coach
@@ -497,9 +497,9 @@ c-student-of-the-game,Coaching mastery,Lectures,Student of the Game,Attend 12 we
 c-load-manager,Coaching mastery,Coaching skill,Load Manager,Write a 12 week block sequence,25,Head coach
 c-dozen,Roster growth,Roster size,Dozen,Coach 12 athletes at once,25,Head coach
 c-annual-plan,Business and leadership,Running the business,Annual Plan,Write a 12 month business plan,25,Head coach
-c-12-day-run,Daily work,Daily minimum,12 Day Run,Hit the daily minimum 12 days in a row,25,Coach hub
+c-12-day-run,Daily work,Daily minimum,12 Day Run,Log your day 12 days in a row,25,Coach hub
 c-thirteen-lectures-deep,Coaching mastery,Lectures,Thirteen Lectures Deep,Attend 13 weekly lectures,25,Coach hub
-c-two-straight-weeks,Daily work,Daily minimum,Two Straight Weeks,Hit the daily minimum 14 days in a row,25,Coach hub
+c-two-straight-weeks,Daily work,Daily minimum,Two Straight Weeks,Log your day 14 days in a row,25,Coach hub
 c-two-clean-weeks,Athlete care,Client inbox,Two Clean Weeks,Clear your client inbox 14 days in a row,25,Coach hub
 c-fourteen-days-of-study,Coaching mastery,Daily education,Fourteen Days of Study,Log daily education 14 days in a row,25,Coach hub
 c-fourteen-lectures-deep,Coaching mastery,Lectures,Fourteen Lectures Deep,Attend 14 weekly lectures,25,Coach hub
@@ -507,12 +507,12 @@ c-fifteen-strong,Roster growth,Roster size,Fifteen Strong,Coach 15 athletes at o
 c-fifteen-lectures,Coaching mastery,Lectures,Fifteen Lectures,Attend 15 weekly lectures,25,Coach hub
 c-eighteen-strong,Roster growth,Roster size,Eighteen Strong,Coach 18 athletes at once,25,Head coach
 c-goal-getter,Daily work,DMs,Goal Getter,"Send 20 DMs a day, 5 days in a row",25,Coach hub
-c-three-week-run,Daily work,Daily minimum,Three Week Run,Hit the daily minimum 21 days in a row,25,Coach hub
+c-three-week-run,Daily work,Daily minimum,Three Week Run,Log your day 21 days in a row,25,Coach hub
 c-three-clean-weeks,Athlete care,Client inbox,Three Clean Weeks,Clear your client inbox 21 days in a row,25,Coach hub
 c-twenty-one-days-in-the-books,Coaching mastery,Daily education,Twenty-One Days in the Books,Log daily education 21 days in a row,25,Coach hub
 c-twenty-five-calls,Roster growth,Sales and sign-ups,Twenty-Five Calls,Take 25 sales calls,25,Head coach
 c-quarter-vault,Collection,Badges,Quarter Vault,Unlock 25 badges,25,Coach hub
-c-twenty-five-day-minimum,Daily work,Daily minimum,Twenty-Five Day Minimum,Hit the daily minimum 25 days in a row,25,Coach hub
+c-twenty-five-day-minimum,Daily work,Daily minimum,Twenty-Five Day Minimum,Log your day 25 days in a row,25,Coach hub
 c-twenty-five-days-of-inbox-zero,Athlete care,Client inbox,Twenty-Five Days of Inbox Zero,Clear your client inbox 25 days in a row,25,Coach hub
 c-cue-collector,Coaching track,Foundations,Cue Collector,Build a list of 25 cues that work,25,Head coach
 c-content-engine,Daily work,Posts,Content Engine,Publish 30 posts,25,Coach hub
@@ -654,12 +654,12 @@ c-14-day-posting-streak,Daily work,Posts,14 Day Posting Streak,Post 14 days in a
 c-phase-15-pipeline-and-crm,Business track,Stage 4: Sales,Phase 15: Pipeline and CRM,"Finish Phase 15, Pipeline and CRM",50,Head coach
 c-sixteen-lectures-deep,Coaching mastery,Lectures,Sixteen Lectures Deep,Attend 16 weekly lectures,50,Coach hub
 c-phase-16-referrals-and-partnerships,Business track,Stage 4: Sales,Phase 16: Referrals and Partnerships,"Finish Phase 16, Referrals and Partnerships",50,Head coach
-c-16-day-run,Daily work,Daily minimum,16 Day Run,Hit the daily minimum 16 days in a row,50,Coach hub
+c-16-day-run,Daily work,Daily minimum,16 Day Run,Log your day 16 days in a row,50,Coach hub
 c-seventeen-lectures-deep,Coaching mastery,Lectures,Seventeen Lectures Deep,Attend 17 weekly lectures,50,Coach hub
 c-phase-17-retention,Business track,Stage 5: Retention and growth,Phase 17: Retention,"Finish Phase 17, Retention",50,Head coach
 c-eighteen-lectures,Coaching mastery,Lectures,Eighteen Lectures,Attend 18 weekly lectures,50,Coach hub
 c-phase-18-community,Business track,Stage 5: Retention and growth,Phase 18: Community,"Finish Phase 18, Community",50,Head coach
-c-18-day-run,Daily work,Daily minimum,18 Day Run,Hit the daily minimum 18 days in a row,50,Coach hub
+c-18-day-run,Daily work,Daily minimum,18 Day Run,Log your day 18 days in a row,50,Coach hub
 c-phase-19-know-the-numbers,Business track,Stage 5: Retention and growth,Phase 19: Know the Numbers,"Finish Phase 19, Know the Numbers",50,Head coach
 c-full-squad,Roster growth,Roster size,Full Squad,Coach 20 athletes at once,50,Head coach
 c-system-library,Business and leadership,Running the business,System Library,Document 20 repeatable systems,50,Head coach
@@ -673,25 +673,25 @@ c-attempt-architect,Coaching mastery,Meet coaching,Attempt Architect,Pick attemp
 c-25-perfect-days,Daily work,Perfect days,25 Perfect Days,Complete every daily task on 25 days,50,Coach hub
 c-25-pr-week,Coaching mastery,Meet coaching,25 PR Week,Have your roster hit 25 PRs in one week,50,Head coach
 c-twenty-eight-strong,Roster growth,Roster size,Twenty-Eight Strong,Coach 28 athletes at once,50,Head coach
-c-thirty-straight,Daily work,Daily minimum,Thirty Straight,Hit the daily minimum 30 days in a row,50,Coach hub
+c-thirty-straight,Daily work,Daily minimum,Thirty Straight,Log your day 30 days in a row,50,Coach hub
 c-thirty-strong,Roster growth,Roster size,Thirty Strong,Coach 30 athletes at once,50,Head coach
 c-sharpening,Coaching mastery,Daily education,Sharpening,Log daily education 30 days in a row,50,Coach hub
 c-never-left-on-read,Athlete care,Client inbox,Never Left on Read,Clear your client inbox 30 days in a row,50,Coach hub
 c-first-thirty,First week,,First Thirty,Finish your first 30 days in the Accelerator,50,Head coach
 c-thirty-three-strong,Roster growth,Roster size,Thirty-Three Strong,Coach 33 athletes at once,50,Head coach
 c-thirty-five-up,Roster growth,Roster size,Thirty-Five Up,Coach 35 athletes at once,50,Head coach
-c-thirty-five-day-minimum,Daily work,Daily minimum,Thirty-Five Day Minimum,Hit the daily minimum 35 days in a row,50,Coach hub
+c-thirty-five-day-minimum,Daily work,Daily minimum,Thirty-Five Day Minimum,Log your day 35 days in a row,50,Coach hub
 c-forty-deep,Roster growth,Roster size,Forty Deep,Coach 40 athletes at once,50,Head coach
-c-40-day-run,Daily work,Daily minimum,40 Day Run,Hit the daily minimum 40 days in a row,50,Coach hub
-c-forty-five-straight,Daily work,Daily minimum,Forty-Five Straight,Hit the daily minimum 45 days in a row,50,Coach hub
+c-40-day-run,Daily work,Daily minimum,40 Day Run,Log your day 40 days in a row,50,Coach hub
+c-forty-five-straight,Daily work,Daily minimum,Forty-Five Straight,Log your day 45 days in a row,50,Coach hub
 c-forty-five-clean-days,Athlete care,Client inbox,Forty-Five Clean Days,Clear your client inbox 45 days in a row,50,Coach hub
 c-forty-five-days-in-the-books,Coaching mastery,Daily education,Forty-Five Days in the Books,Log daily education 45 days in a row,50,Coach hub
 c-fifty-kilo-coach,Coaching mastery,Meet coaching,Fifty Kilo Coach,Add 50 kg to an athlete's total,50,Head coach
 c-half-vault,Collection,Badges,Half Vault,Unlock 50 badges,50,Coach hub
 c-fifty-calls,Roster growth,Sales and sign-ups,Fifty Calls,Take 50 sales calls,50,Head coach
-c-fifty-day-minimum,Daily work,Daily minimum,Fifty Day Minimum,Hit the daily minimum 50 days in a row,50,Coach hub
+c-fifty-day-minimum,Daily work,Daily minimum,Fifty Day Minimum,Log your day 50 days in a row,50,Coach hub
 c-fifty-days-of-inbox-zero,Athlete care,Client inbox,Fifty Days of Inbox Zero,Clear your client inbox 50 days in a row,50,Coach hub
-c-55-day-run,Daily work,Daily minimum,55 Day Run,Hit the daily minimum 55 days in a row,50,Coach hub
+c-55-day-run,Daily work,Daily minimum,55 Day Run,Log your day 55 days in a row,50,Coach hub
 c-sixty-clean-days,Athlete care,Client inbox,Sixty Clean Days,Clear your client inbox 60 days in a row,50,Coach hub
 c-sixty-days-of-study,Coaching mastery,Daily education,Sixty Days of Study,Log daily education 60 days in a row,50,Coach hub
 c-sixty-coach-badges,Collection,Badges,Sixty Coach Badges,Unlock 60 badges,50,Coach hub
@@ -831,18 +831,18 @@ c-fifty-wins-posted,Community,Academy community,Fifty Wins Posted,Post 50 wins,1
 c-50-perfect-days,Daily work,Perfect days,50 Perfect Days,Complete every daily task on 50 days,100,Coach hub
 c-50-pr-week,Coaching mastery,Meet coaching,50 PR Week,Have your roster hit 50 PRs in one week,100,Head coach
 c-fifty-five-strong,Roster growth,Roster size,Fifty-Five Strong,Coach 55 athletes at once,100,Head coach
-c-sixty-straight,Daily work,Daily minimum,Sixty Straight,Hit the daily minimum 60 days in a row,100,Coach hub
+c-sixty-straight,Daily work,Daily minimum,Sixty Straight,Log your day 60 days in a row,100,Coach hub
 c-sixty-pack,Roster growth,Roster size,Sixty Pack,Coach 60 athletes at once,100,Head coach
 c-60-day-posting-streak,Daily work,Posts,60 Day Posting Streak,Post 60 days in a row,100,Coach hub
-c-65-day-run,Daily work,Daily minimum,65 Day Run,Hit the daily minimum 65 days in a row,100,Coach hub
+c-65-day-run,Daily work,Daily minimum,65 Day Run,Log your day 65 days in a row,100,Coach hub
 c-seventy-strong,Roster growth,Roster size,Seventy Strong,Coach 70 athletes at once,100,Head coach
 c-big-table,Roster growth,Roster size,Big Table,Coach 75 athletes at once,100,Head coach
 c-golden-shelf,Collection,Badges,Golden Shelf,Unlock 75 badges,100,Coach hub
-c-seventy-five-straight,Daily work,Daily minimum,Seventy-Five Straight,Hit the daily minimum 75 days in a row,100,Coach hub
+c-seventy-five-straight,Daily work,Daily minimum,Seventy-Five Straight,Log your day 75 days in a row,100,Coach hub
 c-seventy-five-clean-days,Athlete care,Client inbox,Seventy-Five Clean Days,Clear your client inbox 75 days in a row,100,Coach hub
 c-eighty-strong,Roster growth,Roster size,Eighty Strong,Coach 80 athletes at once,100,Head coach
-c-80-day-run,Daily work,Daily minimum,80 Day Run,Hit the daily minimum 80 days in a row,100,Coach hub
-c-ninety-straight,Daily work,Daily minimum,Ninety Straight,Hit the daily minimum 90 days in a row,100,Coach hub
+c-80-day-run,Daily work,Daily minimum,80 Day Run,Log your day 80 days in a row,100,Coach hub
+c-ninety-straight,Daily work,Daily minimum,Ninety Straight,Log your day 90 days in a row,100,Coach hub
 c-perfect-quarter,Athlete care,Retention and proof,Perfect Quarter,Lose no athletes for 90 days,100,Head coach
 c-ninety-strong,Roster growth,Roster size,Ninety Strong,Coach 90 athletes at once,100,Head coach
 c-ninety-days-of-inbox-zero,Athlete care,Client inbox,Ninety Days of Inbox Zero,Clear your client inbox 90 days in a row,100,Coach hub
@@ -854,15 +854,15 @@ c-hundred-days-of-study,Coaching mastery,Daily education,Hundred Days of Study,L
 c-hundred-kilo-coach,Coaching mastery,Meet coaching,Hundred Kilo Coach,Add 100 kg to an athlete's total,100,Head coach
 c-hundred-clean-days,Athlete care,Client inbox,Hundred Clean Days,Clear your client inbox 100 days in a row,100,Coach hub
 c-full-vault,Collection,Badges,Full Vault,Unlock 100 badges,100,Coach hub
-c-hundred-day-minimum,Daily work,Daily minimum,Hundred Day Minimum,Hit the daily minimum 100 days in a row,100,Coach hub
-c-110-day-run,Daily work,Daily minimum,110 Day Run,Hit the daily minimum 110 days in a row,100,Coach hub
+c-hundred-day-minimum,Daily work,Daily minimum,Hundred Day Minimum,Log your day 100 days in a row,100,Coach hub
+c-110-day-run,Daily work,Daily minimum,110 Day Run,Log your day 110 days in a row,100,Coach hub
 c-110-badge-coach,Collection,Badges,110 Badge Coach,Unlock 110 badges,100,Coach hub
-c-four-month-run,Daily work,Daily minimum,Four Month Run,Hit the daily minimum 120 days in a row,100,Coach hub
+c-four-month-run,Daily work,Daily minimum,Four Month Run,Log your day 120 days in a row,100,Coach hub
 c-one-twenty-days-of-inbox-zero,Athlete care,Client inbox,One Twenty Days of Inbox Zero,Clear your client inbox 120 days in a row,100,Coach hub
 c-one-twenty-five-coach-badges,Collection,Badges,One Twenty-Five Coach Badges,Unlock 125 badges,100,Coach hub
 c-one-twenty-five-strong,Roster growth,Roster size,One Twenty-Five Strong,Coach 125 athletes across your team,100,Head coach
 c-hundred-fifty-days-of-study,Coaching mastery,Daily education,Hundred Fifty Days of Study,Log daily education 150 days in a row,100,Coach hub
-c-one-fifty-day-minimum,Daily work,Daily minimum,One Fifty Day Minimum,Hit the daily minimum 150 days in a row,100,Coach hub
+c-one-fifty-day-minimum,Daily work,Daily minimum,One Fifty Day Minimum,Log your day 150 days in a row,100,Coach hub
 c-150-sales-calls,Roster growth,Sales and sign-ups,150 Sales Calls,Take 150 sales calls,100,Head coach
 c-inbox-zero-180,Athlete care,Client inbox,Inbox Zero 180,Clear your client inbox on 180 days,100,Coach hub
 c-two-hundred-posts,Daily work,Posts,Two Hundred Posts,Publish 200 posts,100,Coach hub
@@ -887,7 +887,7 @@ c-twenty-five-thousand,Daily work,Points and rankings,Twenty-Five Thousand,"Earn
 c-thirty-five-thousand-on-the-board,Daily work,Points and rankings,Thirty-Five Thousand on the Board,"Earn 35,000 lifetime points on the coach board",100,Coach hub
 c-champion-maker,Coaching mastery,Meet coaching,Champion Maker,Coach a national champion,200,Head coach
 c-coach-of-the-year,Business and leadership,Accelerator milestones,Coach of the Year,Be named Academy coach of the year,200,Head coach
-c-three-sixty-five,Daily work,Daily minimum,Three Sixty-Five,Hit the daily minimum every day for a year,200,Coach hub
+c-three-sixty-five,Daily work,Daily minimum,Three Sixty-Five,Log your day every day for a year,200,Coach hub
 c-world-class,Coaching mastery,Meet coaching,World Class,Coach an athlete at a world championship,200,Head coach
 c-five-coaches,Business and leadership,Leading a team,Five Coaches,Lead five assistant coaches,200,Head coach
 c-five-year-athlete,Hall of fame,Longevity,Five Year Athlete,Keep an athlete for five years,200,Head coach
@@ -922,28 +922,28 @@ c-hundred-handled,Coaching mastery,Meet coaching,Hundred Handled,Handle 100 athl
 c-perfect-exam,Certification,,Perfect Exam,Score 100% on a certification exam,200,Head coach
 c-100-perfect-days,Daily work,Perfect days,100 Perfect Days,Complete every daily task on 100 days,200,Coach hub
 c-100-pr-week,Coaching mastery,Meet coaching,100 PR Week,Have your roster hit 100 PRs in one week,200,Head coach
-c-130-day-run,Daily work,Daily minimum,130 Day Run,Hit the daily minimum 130 days in a row,200,Coach hub
-c-140-day-run,Daily work,Daily minimum,140 Day Run,Hit the daily minimum 140 days in a row,200,Coach hub
+c-130-day-run,Daily work,Daily minimum,130 Day Run,Log your day 130 days in a row,200,Coach hub
+c-140-day-run,Daily work,Daily minimum,140 Day Run,Log your day 140 days in a row,200,Coach hub
 c-dynasty,Roster growth,Roster size,Dynasty,Coach 150 athletes across your team,200,Head coach
 c-grandmaster,Collection,Badges,Grandmaster,Unlock 150 badges,200,Coach hub
 c-hundred-fifty-clean-days,Athlete care,Client inbox,Hundred Fifty Clean Days,Clear your client inbox 150 days in a row,200,Coach hub
-c-160-day-run,Daily work,Daily minimum,160 Day Run,Hit the daily minimum 160 days in a row,200,Coach hub
+c-160-day-run,Daily work,Daily minimum,160 Day Run,Log your day 160 days in a row,200,Coach hub
 c-one-seventy-five-coach-badges,Collection,Badges,One Seventy-Five Coach Badges,Unlock 175 badges,200,Coach hub
-c-half-year-streak,Daily work,Daily minimum,Half-Year Streak,Hit the daily minimum 180 days in a row,200,Coach hub
+c-half-year-streak,Daily work,Daily minimum,Half-Year Streak,Log your day 180 days in a row,200,Coach hub
 c-two-hundred-roster,Roster growth,Roster size,Two Hundred Roster,Coach 200 athletes across your team,200,Head coach
-c-two-hundred-day-minimum,Daily work,Daily minimum,Two Hundred Day Minimum,Hit the daily minimum 200 days in a row,200,Coach hub
+c-two-hundred-day-minimum,Daily work,Daily minimum,Two Hundred Day Minimum,Log your day 200 days in a row,200,Coach hub
 c-two-hundred-days-in-the-books,Coaching mastery,Daily education,Two Hundred Days in the Books,Log daily education 200 days in a row,200,Coach hub
 c-two-hundred-days-of-inbox-zero,Athlete care,Client inbox,Two Hundred Days of Inbox Zero,Clear your client inbox 200 days in a row,200,Coach hub
 c-two-hundred-coach-badges,Collection,Badges,Two Hundred Coach Badges,Unlock 200 badges,200,Coach hub
 c-200-sales-calls,Roster growth,Sales and sign-ups,200 Sales Calls,Take 200 sales calls,200,Head coach
-c-two-twenty-streak,Daily work,Daily minimum,Two Twenty Streak,Hit the daily minimum 220 days in a row,200,Coach hub
-c-two-fifty-day-minimum,Daily work,Daily minimum,Two Fifty Day Minimum,Hit the daily minimum 250 days in a row,200,Coach hub
+c-two-twenty-streak,Daily work,Daily minimum,Two Twenty Streak,Log your day 220 days in a row,200,Coach hub
+c-two-fifty-day-minimum,Daily work,Daily minimum,Two Fifty Day Minimum,Log your day 250 days in a row,200,Coach hub
 c-two-fifty-days-of-inbox-zero,Athlete care,Client inbox,Two Fifty Days of Inbox Zero,Clear your client inbox 250 days in a row,200,Coach hub
-c-three-hundred-day-minimum,Daily work,Daily minimum,Three Hundred Day Minimum,Hit the daily minimum 300 days in a row,200,Coach hub
+c-three-hundred-day-minimum,Daily work,Daily minimum,Three Hundred Day Minimum,Log your day 300 days in a row,200,Coach hub
 c-three-sixty-five-3-2-1s,Daily work,3-2-1s,Three Sixty-Five 3-2-1s,Send 365 3-2-1s,200,Coach hub
 c-365-days-of-learning,Coaching mastery,Daily education,365 Days of Learning,Log daily education on 365 days,200,Coach hub
 c-inbox-zero-365,Athlete care,Client inbox,Inbox Zero 365,Clear your client inbox on 365 days,200,Coach hub
-c-400-day-run,Daily work,Daily minimum,400 Day Run,Hit the daily minimum 400 days in a row,200,Coach hub
+c-400-day-run,Daily work,Daily minimum,400 Day Run,Log your day 400 days in a row,200,Coach hub
 c-five-hundred-posts,Daily work,Posts,Five Hundred Posts,Publish 500 posts,200,Coach hub
 c-five-hundred-3-2-1s,Daily work,3-2-1s,Five Hundred 3-2-1s,Send 500 3-2-1s,200,Coach hub
 c-seven-fifty-posts,Daily work,Posts,Seven Fifty Posts,Publish 750 posts,200,Coach hub
@@ -986,12 +986,12 @@ c-300-badge-coach,Collection,Badges,300 Badge Coach,Unlock 300 badges,500,Coach 
 c-three-sixty-five-days-of-inbox-zero,Athlete care,Client inbox,Three Sixty-Five Days of Inbox Zero,Clear your client inbox 365 days in a row,500,Coach hub
 c-400-badge-coach,Collection,Badges,400 Badge Coach,Unlock 400 badges,500,Coach hub
 c-five-hundred-handled,Hall of fame,Meets and titles,Five Hundred Handled,Handle 500 athletes at meets,500,Head coach
-c-five-hundred-day-minimum,Daily work,Daily minimum,Five Hundred Day Minimum,Hit the daily minimum 500 days in a row,500,Coach hub
+c-five-hundred-day-minimum,Daily work,Daily minimum,Five Hundred Day Minimum,Log your day 500 days in a row,500,Coach hub
 c-six-hundred-coach,Hall of fame,Strength,Six Hundred Coach,Coach an athlete to 600 Dots,500,Head coach
-c-600-day-run,Daily work,Daily minimum,600 Day Run,Hit the daily minimum 600 days in a row,500,Coach hub
-c-two-year-streak,Hall of fame,Longevity,Two Year Streak,Hit the daily minimum 730 days in a row,500,Coach hub
+c-600-day-run,Daily work,Daily minimum,600 Day Run,Log your day 600 days in a row,500,Coach hub
+c-two-year-streak,Hall of fame,Longevity,Two Year Streak,Log your day 730 days in a row,500,Coach hub
 c-thousand-posts,Hall of fame,Longevity,Thousand Posts,"Publish 1,000 posts",500,Coach hub
-c-1-000-day-run,Daily work,Daily minimum,"1,000 Day Run","Hit the daily minimum 1,000 days in a row",500,Coach hub
+c-1-000-day-run,Daily work,Daily minimum,"1,000 Day Run","Log your day 1,000 days in a row",500,Coach hub
 c-five-thousand-prs,Hall of fame,Business,Five Thousand PRs,"Coach your roster to 5,000 PRs",500,Head coach
 c-ten-thousand-point-coach,Collection,Points,Ten Thousand Point Coach,"Earn 10,000 points",500,Coach hub
 c-fifteen-thousand-dms,Daily work,DMs,Fifteen Thousand DMs,"Send 15,000 DMs",500,Coach hub
