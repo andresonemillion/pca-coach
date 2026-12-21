@@ -72,6 +72,10 @@
   #crewc .rec { display: flex; gap: 6px; margin-top: 8px; } #crewc .rec input, #crewc .rec select { flex: 1; min-width: 0; background: #0b1611; color: #e9fff2; border: 1px solid #2fe37a55; border-radius: 10px; padding: 9px; }
   #crewc .xpb { height: 5px; background: #1d2a24; border-radius: 3px; margin-top: 4px; overflow: hidden; } #crewc .xpb div { height: 100%; background: #2fe37a; }
   #pcalv .ul { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; margin-top: 8px; } #pcalv .ul b { color: #ffcc4d; }
+  #goldc .seg { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; margin-top: 8px; } #goldc .seg b { color: #ffcc4d; text-align: right; }
+  #yardc .yrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #ffffff12; } #yardc .yrow .who { flex: 1; min-width: 0; } #yardc .yrow button { padding: 7px 10px; font-size: 12px; }
+  #yardc .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; } #yardc .w { border: 1px solid #ffffff1a; border-radius: 10px; padding: 7px 8px; font-size: 12px; }
+  #yardc .w.own { border-color: #2fe37a88; } #yardc .w.lock { opacity: .55; } #yardc .w button { width: 100%; margin-top: 5px; padding: 6px; font-size: 12px; }
   #shipc .two { display: flex; gap: 8px; } #shipc .two button { flex: 1; }
   .evt { border-color: #ffcc4d; background: linear-gradient(90deg, #2a1d05, #0b0f0d); color: #ffe7a8; }
   .bnt { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #16301f; } .bnt b { font-size: 14px; } .bnt.claimed { opacity: .55; }
@@ -287,6 +291,8 @@
   <div class="card" id="econc" style="display:none"></div>
   </div>
   <div class="lgrp" data-g="shop" style="display:none">
+  <div class="card" id="goldc" style="display:none"></div>
+  <div class="card" id="yardc" style="display:none"></div>
   <div class="card" id="shopc" style="display:none"></div>
   <div class="card" id="superc" style="display:none"></div>
   </div>
@@ -301,6 +307,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261221d"></script>
+<script src="raid.js?v=20261221e"></script>
 </body>
 </html>
