@@ -113,6 +113,12 @@
   #specials { display: none; position: absolute; bottom: calc(100% + 10px); right: 14px; left: 14px; flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: 16px; background: rgba(4,10,8,.95); border: 1px solid #ffbf00; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
   #specials.open { display: flex; }
   #specials button.lo-hide { display: none !important; }
+  .rhead { text-align: center; } .rhead h2 { margin-bottom: 2px; } .rtiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; } .rtile { background: #ffffff0a; border: 1px solid #ffffff14; border-radius: 12px; padding: 8px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px; } .rtile b { font-size: 16px; } .rtile span { font-size: 10px; color: #9fb3ad; }
+  .rchips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 4px 0 8px; } .rchips span { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #ffcc4d18; border: 1px solid #ffcc4d44; color: #ffe08a; }
+  .rdet { margin: 6px 0; font-size: 13px; } .rdet summary { cursor: pointer; color: #9fb3ad; font-weight: 700; padding: 6px 0; } .rbtns { display: grid; gap: 8px; margin-top: 8px; } button.big.ghostbig { background: transparent !important; border: 1px solid #ffffff33 !important; color: #cfe !important; }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } .dgrid div { background: #ffffff08; border: 1px solid #ffffff12; border-radius: 10px; padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; } .dgrid span { font-size: 11px; color: #9fb3ad; } .dgrid b { font-size: 13px; }
+  #advice h3 { font-size: 14px; margin: 12px 0 2px; }
+  .howl p { margin: 8px 0; font-size: 13px; line-height: 1.4; }
   #flee { background: linear-gradient(90deg, #e9eef1 var(--p, 0%), #2a2f33 var(--p, 0%)) !important; color: #c9d3d8 !important; border: 1px dashed #6b777c !important; font-weight: 700; opacity: .8; touch-action: none; user-select: none; -webkit-user-select: none; }
   #flee.lure { opacity: 1; border-style: solid !important; border-color: #fff !important; color: #fff !important; animation: lure 1s infinite; } @keyframes lure { 50% { box-shadow: 0 0 12px #ffffff88; } }
   #rankstrip { cursor: pointer; padding: 10px 12px; } .rs1 { display: flex; gap: 10px; align-items: center; } .rsi { font-size: 26px; } .rs2 { display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; color: #cfe; }
@@ -231,7 +237,7 @@
   <p class="sub">Your coaching builds your base. Raid other coaches for gold, defend your own.</p>
   <p id="left"></p>
   <div class="card" id="rankstrip" style="display:none"></div>
-  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="rank">🎖️ Rank</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
+  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="rank">📈 Progress</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
   <div class="lgrp" data-g="raid">
   <div class="card evt" id="event" style="display:none"></div>
   <div id="launchb" style="display:none;margin:0 0 12px"></div>
@@ -245,17 +251,24 @@
   </div>
   <div class="card" id="bossc" style="display:none"></div>
   <div class="card" id="rangec" style="display:none"></div>
-  <h2 id="weekh" class="weekh" style="display:none">📅 This week <span class="sub">· swipe</span></h2>
-  <div id="weekc"><div class="card" id="warc" style="display:none"></div><div class="card" id="seasonc" style="display:none"></div><div class="card" id="chal" style="display:none"></div><div class="card" id="shout" style="display:none"></div></div>
   </div>
   <div class="lgrp" data-g="rank" style="display:none">
   <div class="card" id="rankc" style="display:none"></div>
   <div class="card" id="passc" style="display:none"></div>
   <div class="card" id="teamlvc" style="display:none"></div>
   <div class="card" id="masteryc" style="display:none"></div>
+  <h2 id="weekh" class="weekh" style="display:none">📅 This week <span class="sub">· swipe</span></h2>
+  <div id="weekc"><div class="card" id="warc" style="display:none"></div><div class="card" id="seasonc" style="display:none"></div><div class="card" id="chal" style="display:none"></div><div class="card" id="shout" style="display:none"></div></div>
+  <h2 id="cmdh" class="weekh" style="display:none">👑 Command <span class="sub">· head coaches</span></h2>
+  <div class="card" id="hcc" style="display:none"></div>
+  <div class="card" id="loanc" style="display:none"></div>
+  <div class="card" id="mentor" style="display:none"></div>
+  <div class="card" id="allyc" style="display:none"></div>
+  <div class="card" id="goldrep" style="display:none"></div>
   </div>
   <div class="lgrp" data-g="base" style="display:none">
   <div class="card" id="mine"></div>
+  <div class="card" id="defsum" style="display:none"></div>
   <div class="card" id="trainc" style="display:none"></div>
   <div class="card" id="shipc" style="display:none"></div>
   <div class="card" id="troopc" style="display:none"></div>
@@ -266,13 +279,6 @@
   <div class="lgrp" data-g="shop" style="display:none">
   <div class="card" id="shopc" style="display:none"></div>
   <div class="card" id="superc" style="display:none"></div>
-  </div>
-  <div class="lgrp" data-g="cmd" style="display:none">
-  <div class="card" id="hcc" style="display:none"></div>
-  <div class="card" id="loanc" style="display:none"></div>
-  <div class="card" id="mentor" style="display:none"></div>
-  <div class="card" id="allyc" style="display:none"></div>
-  <div class="card" id="goldrep" style="display:none"></div>
   </div>
 </div>
 <div id="rankup" style="display:none"></div>
@@ -285,6 +291,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261224i"></script>
+<script src="raid.js?v=20261224l"></script>
 </body>
 </html>
