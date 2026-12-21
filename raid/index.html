@@ -112,6 +112,22 @@
   #ltabs button.on { border-color: #2fe37a; color: #022010; background: #2fe37a; }
   #specials { display: none; position: absolute; bottom: calc(100% + 10px); right: 14px; left: 14px; flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: 16px; background: rgba(4,10,8,.95); border: 1px solid #ffbf00; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
   #specials.open { display: flex; }
+  #specials button.lo-hide { display: none !important; }
+  #rankstrip { cursor: pointer; padding: 10px 12px; } .rs1 { display: flex; gap: 10px; align-items: center; } .rsi { font-size: 26px; } .rs2 { display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; color: #cfe; }
+  .pbar { height: 7px; border-radius: 6px; background: #ffffff14; overflow: hidden; margin-top: 5px; } .pbar i { display: block; height: 100%; background: #2fe37a; border-radius: 6px; transition: width .6s; }
+  .ladder { display: grid; gap: 6px; margin-top: 10px; } .rk { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: #ffffff08; border: 1px solid #ffffff12; } .rk.cur { border-color: #2fe37a; background: #2fe37a14; } .rk.lock { opacity: .62; } .rki { font-size: 17px; min-width: 44px; text-align: center; white-space: nowrap; } .rk em { font-style: normal; font-weight: 800; font-size: 12px; color: #2fe37a; }
+  .ptrack { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scroll-behavior: smooth; } .plab { display: flex; flex-direction: column; justify-content: space-around; padding-top: 22px; font-size: 10px; min-width: 38px; }
+  .pcol { min-width: 82px; display: flex; flex-direction: column; gap: 5px; } .pcol.at .ptn { background: #ffcc4d; color: #241500; } .ptn { text-align: center; font-weight: 800; font-size: 11px; border-radius: 8px; padding: 2px; background: #ffffff10; }
+  .pt { border-radius: 10px; padding: 6px; font-size: 11px; min-height: 58px; display: flex; flex-direction: column; gap: 3px; background: #ffffff08; border: 1px solid #ffffff14; } .pt.elite { border-color: #ffcc4d44; background: #ffcc4d0d; } .pt.big { border-width: 2px; } .pt.can { border-color: #2fe37a; box-shadow: 0 0 10px #2fe37a55; } .pt.got { opacity: .5; } .pt.fut { opacity: .7; }
+  .pt button { margin-top: auto; padding: 4px; border-radius: 7px; border: 0; background: #2fe37a; color: #032; font-weight: 800; font-size: 10px; } .pt em { margin-top: auto; font-style: normal; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .mi { padding: 8px; border-radius: 12px; background: #ffffff08; border: 1px solid #ffffff12; display: flex; flex-direction: column; gap: 2px; } .stars { color: #ffcc4d; letter-spacing: 2px; } .stars i { color: #ffffff22; font-style: normal; }
+  #teamlvc h3, #rankc h3 { font-size: 14px; margin: 12px 0 4px; }
+  .lchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .lchip { padding: 7px 10px; border-radius: 999px; border: 1px solid #ffffff22; background: #ffffff08; color: #cfe; font-weight: 700; font-size: 12px; } .lchip.on { background: #ffcc4d; color: #241500; border-color: #ffcc4d; }
+  .branch { margin-top: 10px; border: 1px solid #ffffff14; border-radius: 14px; padding: 8px 10px; background: #ffffff05; } .branch summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; gap: 8px; } .branch summary::-webkit-details-marker { display: none; }
+  .si.rec { border-color: #ffcc4d !important; box-shadow: 0 0 10px #ffcc4d33; } .si.lockr { opacity: .55; }
+  button.big.sm { padding: 8px 12px; font-size: 13px; width: auto; }
+  #rankup { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.82); align-items: center; justify-content: center; } .rubox { text-align: center; padding: 26px; border-radius: 22px; border: 2px solid #ffcc4d; background: radial-gradient(circle at 50% 0, #3a2a00, #050c08 70%); max-width: 340px; animation: rupop .5s ease-out; } .rui { font-size: 64px; } .rut { letter-spacing: 6px; color: #ffcc4d; font-weight: 800; } .rubox h1 { margin: 4px 0 10px; font-size: 34px; }
+  @keyframes rupop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   #specials button { flex: 1 1 30%; }
   #spx { border-color: #ffbf00 !important; color: #ffe7b0 !important; }
   #spx.has { background: linear-gradient(#ffcf4d, #ff8a1f) !important; color: #2a0a00 !important; }
@@ -212,10 +228,12 @@
   <h1>⚔️ SPACEPORT RAIDS</h1>
   <p class="sub">Your coaching builds your base. Raid other coaches for gold, defend your own.</p>
   <p id="left"></p>
-  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
+  <div class="card" id="rankstrip" style="display:none"></div>
+  <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="rank">🎖️ Rank</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
   <div class="lgrp" data-g="raid">
   <div class="card evt" id="event" style="display:none"></div>
   <div id="launchb" style="display:none;margin:0 0 12px"></div>
+  <div class="card" id="loadc" style="display:none"></div>
   <div class="card" id="defend" style="display:none"></div>
   <div class="card" id="bounty" style="display:none"></div>
   <div class="card" id="replc" style="display:none"></div>
@@ -227,6 +245,12 @@
   <div class="card" id="rangec" style="display:none"></div>
   <h2 id="weekh" class="weekh" style="display:none">📅 This week <span class="sub">· swipe</span></h2>
   <div id="weekc"><div class="card" id="warc" style="display:none"></div><div class="card" id="seasonc" style="display:none"></div><div class="card" id="chal" style="display:none"></div><div class="card" id="shout" style="display:none"></div></div>
+  </div>
+  <div class="lgrp" data-g="rank" style="display:none">
+  <div class="card" id="rankc" style="display:none"></div>
+  <div class="card" id="passc" style="display:none"></div>
+  <div class="card" id="teamlvc" style="display:none"></div>
+  <div class="card" id="masteryc" style="display:none"></div>
   </div>
   <div class="lgrp" data-g="base" style="display:none">
   <div class="card" id="mine"></div>
@@ -249,6 +273,7 @@
   <div class="card" id="goldrep" style="display:none"></div>
   </div>
 </div>
+<div id="rankup" style="display:none"></div>
 <div id="battle">
   <canvas id="cv"></canvas>
   <div id="bname"></div><div id="tophud" style="display:none"><div class="thb"><span>🛡️ DOME</span><div class="thbar"><div id="thDome" class="thd"></div></div><b id="thDomeN"></b></div><div class="thb"><span>🏰 BASE</span><div class="thbar"><div id="thBase" class="thbase"></div></div><b id="thBaseN"></b></div></div><div id="tutbox" class="tutbox" style="display:none"></div>
@@ -258,6 +283,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261223u"></script>
+<script src="raid.js?v=20261223w"></script>
 </body>
 </html>
