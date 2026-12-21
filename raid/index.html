@@ -88,6 +88,12 @@
   #chal .prize div { flex: 1; border: 1px solid #3a3215; border-radius: 12px; padding: 10px; font-size: 13px; color: #e8dcb0; }
   #chal .prize b { display: block; font-size: 15px; color: #fff; } .pick { display: flex; gap: 8px; margin-top: 10px; } .pick button { flex: 1; }
   .cdn { font-size: 96px; font-weight: 900; text-align: center; color: #ffcc4d; line-height: 1; margin: 10px 0; text-shadow: 0 0 30px rgba(255,204,77,.5); }
+  #weekc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -4px 12px; padding: 0 4px; }
+  #weekc > .card { flex: 0 0 92%; scroll-snap-align: start; margin: 0; }
+  .weekh { margin: 14px 0 8px; font-size: 16px; }
+  .tutbox { position: fixed; left: 50%; top: 150px; transform: translateX(-50%); z-index: 30; max-width: 92vw; background: rgba(4,10,8,.94); border: 2px solid #2fe37a; border-radius: 16px; padding: 12px 16px; color: #eafff2; font-weight: 800; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .tutbox small { display: block; color: #9fb8a8; font-weight: 600; margin-top: 4px; }
+  #weap button.tut { animation: tutp 1s infinite; } @keyframes tutp { 50% { box-shadow: 0 0 0 6px rgba(47,227,122,.55); } }
   #ltabs { display: flex; gap: 6px; margin: 4px 0 12px; position: sticky; top: 0; z-index: 5; background: #050c08; padding: 6px 0; }
   #ltabs button { flex: 1; padding: 10px 4px; border-radius: 12px; border: 1px solid #1f3b2a; background: rgba(2,10,6,.7); color: #9fb8a8; font-weight: 800; font-size: 13px; }
   #ltabs button.on { border-color: #2fe37a; color: #022010; background: #2fe37a; }
@@ -191,7 +197,7 @@
 <div id="lobby">
   <div class="nav"><button id="exit">‹ Exit</button></div>
   <h1>⚔️ SPACEPORT RAIDS</h1>
-  <p class="sub">Your coaching powers your base: daily logs build walls and weapons, clients build armor, revenue charges shields, badges sharpen radar. Rocket fuel sets how many raids you get a day; your ammo stockpile defends you. Teammates can lend support or add firepower.</p>
+  <p class="sub">Your coaching builds your base. Raid other coaches for gold, defend your own.</p>
   <p id="left"></p>
   <div id="ltabs"><button data-lt="raid" class="on">⚔️ Raid</button><button data-lt="base">🏰 Base</button><button data-lt="shop">🛒 Shop</button><button data-lt="cmd" id="ltcmd" style="display:none">👑 Command</button></div>
   <div class="lgrp" data-g="raid">
@@ -206,10 +212,8 @@
   </div>
   <div class="card" id="bossc" style="display:none"></div>
   <div class="card" id="rangec" style="display:none"></div>
-  <div class="card" id="warc" style="display:none"></div>
-  <div class="card" id="seasonc" style="display:none"></div>
-  <div class="card" id="chal" style="display:none"></div>
-  <div class="card" id="shout" style="display:none"></div>
+  <h2 id="weekh" class="weekh" style="display:none">📅 This week <span class="sub">· swipe</span></h2>
+  <div id="weekc"><div class="card" id="warc" style="display:none"></div><div class="card" id="seasonc" style="display:none"></div><div class="card" id="chal" style="display:none"></div><div class="card" id="shout" style="display:none"></div></div>
   </div>
   <div class="lgrp" data-g="base" style="display:none">
   <div class="card" id="mine"></div>
@@ -233,13 +237,13 @@
 </div>
 <div id="battle">
   <canvas id="cv"></canvas>
-  <div id="bname"></div>
+  <div id="bname"></div><div id="tutbox" class="tutbox" style="display:none"></div>
   <div id="weap"><button id="dr">DRONES</button><button id="gt">GATLING</button><button id="rk">ROCKETS</button><button id="bm">BOMBS</button><button id="ms">MISSILE</button><button id="pc">PLASMA CASTER</button><button id="spx">⚡ SPECIALS</button><div id="specials"><button id="sd">💥 SELF-DESTRUCT</button><button id="rpd" style="display:none">🛠️ REPAIR DRONE</button><button id="mop" style="display:none">💣 MOP</button><button id="ic" style="display:none">☢ ICBM</button><button id="sb" style="display:none">🔊 SONIC BOMB</button><button id="ft" style="display:none">🎯 TARGET TRAIN</button><button id="sp1" style="display:none">⚡ SHIELD BREAKER</button><button id="sp2" style="display:none">💣 BUNKER BUSTER</button></div></div>
   <div id="def" style="display:none"><button id="dl">◀</button><button id="dfire">⚡ FIRE RAILGUN</button><button id="drr">▶</button><button id="demp" style="display:none">🌀 EMP</button><button id="dbk">📣 CALL BACKUP</button><span id="dhelp" style="display:none;color:#ffcc4d;font-weight:800;align-self:center;text-align:center;flex:1">🎯 Tap the sky to fire flak bursts</span></div>
   <div id="keys">Move: arrows / WASD · Plasma caster fires itself · K Self-destruct · 1 Drones · 2 Gatling · 3 Rockets (Space) · 4 Bombs · 5 Missile · 6 ICBM · J MOP · R Repair drone · E Specials menu · 7 Sonic bomb · 8 or T Target train · 9 Shield breaker · 0 Bunker buster · Z X C F Q superweapons</div>
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261222y"></script>
+<script src="raid.js?v=20261222z"></script>
 </body>
 </html>
