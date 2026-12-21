@@ -71,6 +71,7 @@
   #crewc .tiers { display: grid; gap: 4px; margin: 8px 0; font-size: 12.5px; } #crewc .tiers .on { color: #9dffc8; } #crewc .tiers .off { color: #6f8a7d; }
   #crewc .rec { display: flex; gap: 6px; margin-top: 8px; } #crewc .rec input, #crewc .rec select { flex: 1; min-width: 0; background: #0b1611; color: #e9fff2; border: 1px solid #2fe37a55; border-radius: 10px; padding: 9px; }
   #crewc .xpb { height: 5px; background: #1d2a24; border-radius: 3px; margin-top: 4px; overflow: hidden; } #crewc .xpb div { height: 100%; background: #2fe37a; }
+  #pcalv .ul { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; margin-top: 8px; } #pcalv .ul b { color: #ffcc4d; }
   #shipc .two { display: flex; gap: 8px; } #shipc .two button { flex: 1; }
   .evt { border-color: #ffcc4d; background: linear-gradient(90deg, #2a1d05, #0b0f0d); color: #ffe7a8; }
   .bnt { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #16301f; } .bnt b { font-size: 14px; } .bnt.claimed { opacity: .55; }
@@ -260,6 +261,7 @@
   <div class="card" id="rangec" style="display:none"></div>
   </div>
   <div class="lgrp" data-g="rank" style="display:none">
+  <div class="card" id="pcalv" style="display:none"></div>
   <div class="card" id="rankc" style="display:none"></div>
   <div class="card" id="passc" style="display:none"></div>
   <div class="card" id="teamlvc" style="display:none"></div>
@@ -299,6 +301,6 @@
 </div>
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
-<script src="raid.js?v=20261221c"></script>
+<script src="raid.js?v=20261221d"></script>
 </body>
 </html>
