@@ -1002,3 +1002,9 @@ c-million-dollar-coach,Hall of fame,Business,Million Dollar Coach,"Earn $1,000,0
 c-dm-demon,Daily work,DMs,DM Demon,Named for Kyle Wallenberg: out-DM the whole Accelerator,500,Head coach
 c-anti-larp,Just for fun,Named honors,The Anti Larp,"Named for Caden: make $100k and still live at home. Awarded by Andres.",500,Head coach
 c-uncancellable,Business and leadership,Named honors,Uncancellable,Get called out on social media and lose zero clients. Awarded by Andres with proof.,200,Head coach
+c-first-client-win,Daily work,Client wins,First Client Win,Log your first client win,25,Coach hub
+c-5-client-wins,Daily work,Client wins,Five Wins,Log 5 client wins,25,Coach hub
+c-10-client-wins,Daily work,Client wins,Ten Wins,Log 10 client wins,50,Coach hub
+c-25-client-wins,Daily work,Client wins,Winning Culture,Log 25 client wins,50,Coach hub
+c-50-client-wins,Daily work,Client wins,Fifty Wins,Log 50 client wins,100,Coach hub
+c-100-client-wins,Daily work,Client wins,Hundred Wins,Log 100 client wins,100,Coach hub
