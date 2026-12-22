@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>prewarm</title></head><body>
+<script>
+// Loaded invisibly by the PCA app while you're on the Spaceport: pulls the current Raids files into the cache
+// so Spaceport Raids opens instantly. It runs no game code and makes no database calls.
+fetch('/raid/?pw=' + Date.now(), { cache: 'no-store' }).then((r) => r.text()).then((html) => {
+  const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+  return Promise.all(srcs.map((s) => fetch(new URL(s, location.origin + '/raid/').href).catch(() => null)));
+}).catch(() => null);
+</script></body></html>
