@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- YouTube refuses to play (error 153) unless it can see which site the player is on. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PCA video</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#box{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+iframe{border:0;width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+p{color:#9fc7b0;font:15px/1.5 system-ui,sans-serif;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div id="box"></div>
+<script>
+// The PCA app's in-app video player. ?y=<YouTube id> or ?f=<Fathom share token>
+(function(){
+  var q=new URLSearchParams(location.search),y=q.get('y')||'',f=q.get('f')||'',s=parseInt(q.get('t'),10)||0,src='';
+  if(/^[\w-]{11}$/.test(y))src='https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&rel=0&playsinline=1'+(s?'&start='+s:'');
+  else if(/^[\w-]{20,80}$/.test(f))src='https://fathom.video/embed/'+f;
+  var box=document.getElementById('box');
+  if(!src){var p=document.createElement('p');p.textContent='This video link does not work. Ask your head coach to check it.';box.appendChild(p);return;}
+  var i=document.createElement('iframe');
+  i.title='Video';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;
+  i.referrerPolicy='strict-origin-when-cross-origin';i.src=src;box.appendChild(i);
+})();
+</script>
+</body>
+</html>
