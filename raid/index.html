@@ -110,7 +110,13 @@
   #fboost { background: linear-gradient(90deg, rgba(255,120,40,.35) var(--g,100%), rgba(2,10,6,.7) var(--g,100%)) !important; }
   #fflare:disabled { opacity: .45; }
   #weap button.tut { animation: tutp 1s infinite; } @keyframes tutp { 50% { box-shadow: 0 0 0 6px rgba(47,227,122,.55); } }
-  #tophud { position: fixed; top: calc(38px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(560px, 92vw); z-index: 12; flex-direction: column; gap: 5px; pointer-events: none; }
+  #tophud { position: fixed; top: calc(5px + env(safe-area-inset-top)); right: 8px; width: min(236px, 58vw); z-index: 12; gap: 5px; pointer-events: none; }
+  #tophud .thb { flex: 1; min-width: 0; gap: 4px; padding: 3px 6px; border-radius: 8px; }
+  #tophud .thb span { font-size: 9px; letter-spacing: 0; width: auto; white-space: nowrap; } #tophud .thb b { font-size: 10px; width: 30px; } #tophud .thbar { height: 7px; min-width: 12px; }
+  #tophud.low { top: auto; left: 8px; right: 8px; width: auto; }
+  #tophud.def { top: calc(28px + env(safe-area-inset-top)); } body.embed #tophud.def { top: calc(54px + env(safe-area-inset-top)); }
+  #tophud.land { top: auto; bottom: 34px; right: 146px; width: auto; }
+  #tophud.land .thb { background: none; border: 0; padding: 2px 4px; }
   .thb { display: flex; align-items: center; gap: 8px; background: rgba(2,8,6,.72); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 4px 8px; }
   .thb span { font-size: 11px; font-weight: 900; letter-spacing: .08em; color: #e9f6ff; width: 66px; }
   .thb b { font-size: 12px; color: #fff; width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -319,6 +325,6 @@
 <div id="modal"><div id="modalBody"></div></div>
 <div id="gate" style="display:flex"><div id="gateBox"><h2>Spaceport Raids</h2><p id="gateText">Loading your spaceport…</p><p class="sub"><a href="/app/">Open the PCA Coach app</a></p></div></div>
 <script src="vendor.js?v=sb21201"></script>
-<script src="raid.js?v=20261228m"></script>
+<script src="raid.js?v=20261228n"></script>
 </body>
 </html>
